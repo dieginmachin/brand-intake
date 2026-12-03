@@ -91,7 +91,8 @@ def fill(name, mode, rows, sha=None):
         css += "\n" + (ROOT / "src/flow.css").read_text()
         js += "\n" + (ROOT / "src/flow.js").read_text()
     if "%%RUN%%" in src:  # the run movie (opt-in loader, sales hero, how-it-works cards); every occurrence is its own window
-        src = src.replace("%%RUN%%", (ROOT / "src/run.html").read_text())
+        src = src.replace("%%RUN%%", '<div class="rn-slot"></div>')  # one <template>, cloned into each slot by run.js
+        src = src.replace("<script>", '<template id="runtpl">' + (ROOT / "src/run.html").read_text() + "</template>\n<script>", 1)
         css += "\n" + (ROOT / "src/run.css").read_text()
         js += "\n" + (ROOT / "src/run.js").read_text()
     if "%%RUNIMG%%" in src:  # the images the run movie plays with (anonymised showcase)

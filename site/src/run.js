@@ -2,7 +2,8 @@
    runStory(el,{loop,solo:<scene index>,skip:fn,onStep:fn(i),prompt}) -> Promise (resolves after one pass when loop is false).
    Images come from window.RUN = {mails:[5], photos:[groups of takes], ads:[...]} */
 (function(){
-  var R={};
+  var R={},tpl=document.getElementById('runtpl');
+  if(tpl)$$('.rn-slot').forEach(function(sl){sl.replaceWith(tpl.content.cloneNode(true))});
   function groups(){return (R.photos||[]).filter(function(a){return a&&a.length})}
   function fill(el){
     R=window.RUN||{mails:[],photos:[],ads:[]};
