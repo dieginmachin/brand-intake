@@ -2,7 +2,9 @@
 """Build the Brand Intake pages.
 
   python3 -I build.py            -> pages/optin.html, pages/index.html   (preview: links between artifacts)
-  python3 -I build.py --cf       -> cf/optin.html, cf/index.html         (ClickFunnels custom HTML: page token + SDK)
+  python3 -I build.py --cf       -> cf/optin.html, cf/index.html         (ClickFunnels custom HTML: page token + SDK, all inline)
+  python3 -I build.py --cf --cdn=<sha>  -> same, but CSS/JS go to site/assets/ and load from jsDelivr @<sha>
+     (commit + push site/assets first, then build again with that commit's sha, then upload cf/*.html)
 
 Sources: src/optin.html, src/index.html, src/base.css, src/base.js, src/icons.svg.
 Layouts come from ../plugins/brand-intake/skills/brand-intake/data/catalog.json (public, anonymised).
@@ -17,7 +19,7 @@ CF = ROOT / "cf-pages.json"  # written after the ClickFunnels pages exist
 
 URLS = {
     "preview": {
-        "NEXT_URL": "https://claude.ai/artifact/REPLACE_LANDING",
+        "NEXT_URL": "https://claude.ai/artifact/LmwQv1MHv9W6vY26dXhMU4",
         "REPO_URL": "https://github.com/dieginmachin/brand-intake",
         "STUDIO_URL": "https://www.halloftemplates.com/studio-founding",
     },
@@ -55,7 +57,8 @@ def fill(name, mode, rows):
     icons = (ROOT / "src/icons.svg").read_text()
     data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     src = src.replace("%%CSS%%", css).replace("%%JS%%", js).replace("%%ICONS%%", icons)
-    src = src.replace("%%LAYOUTS%%", data).replace("%%CATALOG%%", data)
+    slim = json.dumps([[r[0], r[1]] for r in rows], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    src = src.replace("%%LAYOUTS%%", slim).replace("%%CATALOG%%", data)
     urls = dict(URLS[mode])
     if mode == "preview" and CF.exists():
         pass
@@ -77,8 +80,36 @@ def doc(name, body, token=None, sdk=False):
     return out + "</body>\n</html>\n"
 
 
+def minify(html):
+    def css(m):
+        c = re.sub(r"/\*.*?\*/", "", m.group(2), flags=re.S)
+        c = re.sub(r"\s+", " ", c)
+        c = re.sub(r"\s*([{};,>])\s*", r"\1", c)
+        return m.group(1) + c.strip() + "</style>"
+    html = re.sub(r"(<style[^>]*>)(.*?)</style>", css, html, flags=re.S)
+    html = re.sub(r"<!--(?!\[if).*?-->", "", html, flags=re.S)
+    html = re.sub(r"\n[ \t]+", "\n", html)
+    html = re.sub(r"\n{2,}", "\n", html)
+    return html
+
+
+def split_assets(name, html, sha):
+    """CDN mode: move <style> and the page <script> into site/assets/, link them from jsDelivr pinned to sha."""
+    base = f"https://cdn.jsdelivr.net/gh/dieginmachin/brand-intake@{sha}/site/assets"
+    css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", html, flags=re.S))
+    scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
+    (ROOT / "assets").mkdir(exist_ok=True)
+    (ROOT / "assets" / f"{name}.css").write_text(css)
+    (ROOT / "assets" / f"{name}.js").write_text("\n".join(scripts))
+    html = re.sub(r"<style[^>]*>.*?</style>", f'<link rel="stylesheet" href="{base}/{name}.css">', html, count=1, flags=re.S)
+    html = re.sub(r"<style[^>]*>.*?</style>", "", html, flags=re.S)
+    html = re.sub(r"<script>.*?</script>", "", html, flags=re.S)
+    return html.replace("</body>", f'<script src="{base}/{name}.js"></script>\n</body>')
+
+
 def main():
     cf = "--cf" in sys.argv
+    sha = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--cdn=")), None)
     rows, sample = layouts()
     if sample:
         print("WARNING: catalog.json missing, using the generic sample layouts")
@@ -92,6 +123,10 @@ def main():
         if cf and not tok:
             print(f"WARNING {name}: no cf-page-token yet (create the page first, put the token in cf-pages.json)")
         html = doc(name, body, tok, sdk=cf)
+        if cf:
+            html = minify(html)
+            if sha:
+                html = split_assets(name, html, sha)
         (outdir / f"{name}.html").write_text(html)
         print(f"{outdir.name}/{name}.html  {len(html)//1024} KB  ({len(rows)} layouts)")
 

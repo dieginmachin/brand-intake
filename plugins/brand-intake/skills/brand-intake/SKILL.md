@@ -1,6 +1,6 @@
 ---
 name: brand-intake
-description: "Takes in a brand before anyone designs for it, in four gates: 1 Brand (colours, type, components, voice, words, assets from the website and the brand's Figma), 2 Understanding check (a Brand Card the human signs line by line; nothing moves on below 100%), 3 Templates (the brand's own approved emails read from Figma, gaps filled from a 250-template layout catalog), 4 Inspiration (reference brands turned into named moves mapped onto those templates). Writes brands/<slug>/ with BRAND.md, VOICE.md, ASSETS.md, BRAND-CARD.html, TEMPLATES.md, INSPO.md and INTAKE.json. Use for 'brand intake', 'onboard a new brand', 'new client', 'learn this brand', 'take in this brand', 'which templates fit this brand', 'use these brands as inspiration', or when someone pastes a brand's URL or Figma link and wants to design for it."
+description: "Takes in a brand before anyone designs for it, in four gates: 1 Brand (colours, type, components, voice, words, assets from the website and the brand's Figma), 2 Understanding check (a Brand Card the human signs line by line; nothing moves on below 100%), 3 Templates (the brand's own approved emails read from Figma, gaps filled from a 249-template layout catalog), 4 Inspiration (reference brands turned into named moves mapped onto those templates). Writes brands/<slug>/ with BRAND.md, VOICE.md, ASSETS.md, BRAND-CARD.html, TEMPLATES.md, INSPO.md and INTAKE.json. Use for 'brand intake', 'onboard a new brand', 'new client', 'learn this brand', 'take in this brand', 'which templates fit this brand', 'use these brands as inspiration', or when someone pastes a brand's URL or Figma link and wants to design for it."
 ---
 
 # Brand Intake
@@ -10,7 +10,7 @@ Design goes wrong when the brand was half understood. This skill makes understan
 ```
 1 BRAND  ──▶  2 UNDERSTOOD?  ──▶  3 TEMPLATES  ──▶  4 INSPIRATION  ──▶  ready to design
  website       Brand Card          their Figma        reference brands
- Figma         signed 100%         + 250 catalog      → named moves
+ Figma         signed 100%         + 249 catalog      → named moves
  voice/assets                                          on our templates
 ```
 
@@ -49,7 +49,7 @@ Walk the human through it **one section at a time** and ask: "Right, wrong, or m
 
 1. **Their own first.** From the brand's Figma emails file, list every email frame (`get_metadata`), keep approved/sent ones, and digest each into a module stack (`HERO-PHOTO-TITLE › PRODUCT-GRID-2x2 › REVIEW-CARD › FOOTER`) with what it fits. Write `templates.json` + `TEMPLATES.md`.
 2. **Coverage map.** Lay their library over the email types they will need (welcome, cart, browse, post-purchase, winback, launch, sale, educational, letter, newsletter, restock, gift, reviews). Each type is `covered` (their own approved layout), `thin` (one layout), or `gap`.
-3. **Fill gaps from the catalog.** `python3 scripts/match_templates.py brands/<slug>/INTAKE.json --top 3` ranks the 250 layouts in `data/catalog.json` for each thin/gap type, weighted by the brand's traits (product count, photo-led vs text-led, industry). Show the shortlist; the human picks. Picks are layouts to rebuild in the brand's own approved rows and tokens, never copied pixels.
+3. **Fill gaps from the catalog.** `python3 scripts/match_templates.py brands/<slug>/INTAKE.json --top 3` ranks the 249 layouts in `data/catalog.json` for each thin/gap type, weighted by the brand's traits (product count, photo-led vs text-led, industry). Show the shortlist; the human picks. Picks are layouts to rebuild in the brand's own approved rows and tokens, never copied pixels.
 4. Record picks in INTAKE.json `templates` with who and when.
 
 ## Phase 4 · Inspiration (`references/phase-4-inspiration.md`)
@@ -83,5 +83,5 @@ Walk the human through it **one section at a time** and ask: "Right, wrong, or m
 | `scripts/match_templates.py` | ranks catalog layouts for the brand's gaps |
 | `scripts/intake_status.py` | what's done, what's missing, READY or not |
 | `templates/` | BRAND.md, VOICE.md, ASSETS.md, INTAKE.json skeletons |
-| `data/catalog.json` | 250 email layouts (module stacks, category, fits, score), anonymised |
+| `data/catalog.json` | 249 email layouts (module stacks, category, fits, score), anonymised |
 | `data/fernhill.dembrandt.json` | a made-up extraction for the sample brand Fernhill, for a dry run |

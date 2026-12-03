@@ -29,7 +29,7 @@ Then connect the official Figma MCP server and say: *"brand intake for fernhill.
 - **Figma MCP server (required for gate 3, used in gate 1).** Read only: the skill never edits a brand's file. Without Figma, gates 1 and 2 run from the website and gate 3 tells you it's blocked.
 - Node 18+ for `npx dembrandt` (Claude Code), Python 3 for the scripts. No other dependencies.
 
-## The 250 layouts
+## The 249 layouts
 
 `plugins/brand-intake/skills/brand-intake/data/catalog.json` holds email layouts read from real, approved client emails, anonymised: module stack, email type, what it fits, industry and a score. **No brand names, copy, images or Figma links.** You rebuild a layout from the brand's own approved rows and tokens.
 

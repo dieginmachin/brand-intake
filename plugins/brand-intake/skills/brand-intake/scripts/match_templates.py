@@ -65,8 +65,16 @@ def main():
     out = {}
     for typ in types:
         ranked = sorted(((score(x, typ, d.get("traits", {}), own), x) for x in cat), key=lambda r: -r[0][0])
-        out[typ] = [{"id": x["id"], "score": sc, "why": why, "layout": x.get("layout") or " › ".join(x.get("mods", [])),
-                     "fits": x.get("fits")} for (sc, why), x in ranked[:a.top] if sc > 0]
+        seen, rows = set(), []
+        for (sc, why), x in ranked:
+            lay = x.get("layout") or " › ".join(x.get("mods", []))
+            if sc <= 0 or lay in seen:
+                continue
+            seen.add(lay)
+            rows.append({"id": x["id"], "score": sc, "why": why, "layout": lay, "fits": x.get("fits")})
+            if len(rows) == a.top:
+                break
+        out[typ] = rows
     if a.json:
         print(json.dumps(out, indent=2)); return
     for typ, rows in out.items():

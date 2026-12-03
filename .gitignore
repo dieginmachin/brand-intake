@@ -2,6 +2,7 @@
 __pycache__/
 site/pages/
 site/cf/
+
 site/cf-pages.json
 **/private/
 brands/
