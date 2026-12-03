@@ -108,7 +108,10 @@ def fill(name, mode, rows, sha=None):
         src = src.replace("%%SHOWCASE%%", (ROOT / "src/showcase.html").read_text())
         css += "\n" + (ROOT / "src/showcase.css").read_text()
         js += "\n" + (ROOT / "src/showcase.js").read_text()
-    src = src.replace("%%CSS%%", css).replace("%%JS%%", js).replace("%%ICONS%%", icons)
+    src = src.replace("%%CSS%%", css).replace("%%JS%%", js)
+    used = set(re.findall(r"#(i-[a-z]+|laurel)\b", src))  # keep only the icons this page uses
+    icons = re.sub(r'<symbol id="([\w-]+)".*?</symbol>\n?', lambda m: m.group(0) if m.group(1) in used else "", icons, flags=re.S)
+    src = src.replace("%%ICONS%%", icons)
     src = images(src, sha)
     slim = json.dumps([[r[0], r[1]] for r in rows], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     src = src.replace("%%LAYOUTS%%", slim).replace("%%CATALOG%%", data)
