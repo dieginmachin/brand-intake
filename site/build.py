@@ -146,8 +146,13 @@ def minify(html):
         return m.group(1) + c.strip() + "</style>"
     html = re.sub(r"(<style[^>]*>)(.*?)</style>", css, html, flags=re.S)
     html = re.sub(r"<!--(?!\[if).*?-->", "", html, flags=re.S)
+    pres = re.findall(r"<pre\b.*?</pre>", html, flags=re.S)  # keep <pre> whitespace (the install message)
+    for i, pre in enumerate(pres):
+        html = html.replace(pre, f"\x00PRE{i}\x00", 1)
     html = re.sub(r"\n[ \t]+", "\n", html)
     html = re.sub(r"\n{2,}", "\n", html)
+    for i, pre in enumerate(pres):
+        html = html.replace(f"\x00PRE{i}\x00", pre, 1)
     return html
 
 
