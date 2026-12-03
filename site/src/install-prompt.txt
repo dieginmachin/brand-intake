@@ -1,0 +1,13 @@
+Install Brand Intake for me. It's a free, open source Claude Code plugin from github.com/dieginmachin/brand-intake. Always get the latest version.
+
+1. Run these in my terminal, one at a time (if one says it's already added or installed, that's fine, keep going):
+   claude plugin marketplace add dieginmachin/brand-intake
+   claude plugin marketplace update brand-intake
+   claude plugin install brand-intake@brand-intake
+   claude plugin update brand-intake@brand-intake
+
+2. Check that Figma is connected with: claude mcp list
+   If there's no Figma server, add it with:
+   claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp
+
+3. When it's done, tell me in plain words what got installed, that I need to restart Claude Code (and sign in to Figma if it asks), and that after the restart I type /brand-run followed by a brand's website.

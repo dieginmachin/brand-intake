@@ -1,5 +1,5 @@
 <title>Brand Intake · how it works, and the Email Studio workshop</title>
-<meta name="description" content="Five free Claude skills that turn a brand's website into an AI photo shoot, 5 emails, 10 ads and a Figma file. Install them in three steps, or install the whole Email Studio with Diego in the $100 workshop.">
+<meta name="description" content="Five free Claude skills that turn a brand's website into an AI photo shoot, 5 emails, 10 ads and a Figma file. Install them with one message you paste into Claude Code, or install the whole Email Studio with Diego in the $100 workshop.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@900&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
@@ -91,8 +91,31 @@ h1{font:600 clamp(42px,7vw,88px)/.98 var(--sans);letter-spacing:-.05em;text-wrap
 .ask .chips span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:#fff;font:500 12px var(--sans);color:#121110;box-shadow:0 0 0 1px rgba(0,0,0,.06);opacity:.4;transition:opacity .4s}
 .ask .chips span.on{opacity:1}.ask .chips .gi{--s:16px}
 .ask .bx{padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 20px 40px -24px rgba(0,0,0,.45);font:500 14.5px var(--sans);color:#121110;min-height:46px}
+.isub{max-width:62ch;margin:14px auto 0;color:var(--ink2);font-size:17px}
+.paste{max-width:860px;margin:0 auto 22px;border-radius:24px;background:#121110;color:#efeae0;box-shadow:var(--sh2);overflow:hidden}
+.pw-top{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-bottom:1px solid #2a2926;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8f897e}
+.pdots{display:flex;gap:6px}.pdots i{width:10px;height:10px;border-radius:50%;background:#3a3834}.pdots i:first-child{background:#ff5f57}.pdots i:nth-child(2){background:#febc2e}.pdots i:nth-child(3){background:#28c840}
+.pcopy{margin-left:auto;border:0;border-radius:10px;background:#2a2926;color:#efeae0;font:600 13px var(--sans);padding:8px 14px;cursor:pointer}
+.pcopy.ok,.pw-go .btn.ok{background:var(--lime);color:#1d2a00}
+#ipr{margin:0;padding:18px 20px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:400 13.5px/1.6 var(--mono);color:#d8d2c6}
+.pw-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 20px 20px;border-top:1px solid #2a2926}
+.pw-go span{color:#a9a397;font-size:14px}
+.clipv{width:78%;border-radius:14px;background:#fff;padding:16px 16px 52px;position:relative;box-shadow:0 20px 40px -24px rgba(0,0,0,.45);display:grid;gap:8px}
+.clipv .l{display:block;height:8px;border-radius:4px;background:#e7e2d8}
+.cbtn{position:absolute;right:14px;bottom:12px;padding:7px 12px;border-radius:9px;background:#121110;color:#fff;font:600 12px var(--sans);transition:background .25s,color .25s}
+.cbtn.ok{background:var(--lime);color:#1d2a00}
+.ccur{position:absolute;width:18px;height:18px;right:60px;bottom:-10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 8-6 1.5L10 19z' fill='%23121110' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .7s var(--ease)}
+.ccur.go{transform:translate(28px,-22px)}
+.term{width:86%;font:400 12.5px/1.7 var(--mono);color:#d8d2c6}
+.term .tl1{color:#fff;margin-bottom:6px;min-height:1.7em}.term .tl1 b{color:var(--lime);font-weight:400}
+.term .tlx{opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}.term .tlx.on{opacity:1;transform:none}
+.term .tlx:last-child{color:var(--lime)}
+.alt{max-width:760px;margin:18px auto 0;text-align:center;color:var(--ink2);font-size:14.5px}
+.alt summary{cursor:pointer;color:var(--mute);text-decoration:underline;text-underline-offset:3px;list-style:none}
+.alt summary::-webkit-details-marker{display:none}
+.alt p{margin:10px 0 0}
 .needs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
-.needs span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:14px}
+.needs>span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:14px}
 .needs .gi{--s:20px}
 .cc{display:block;margin:18px auto 0;border:0;background:none;color:var(--mute);font:500 13.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cc.ok{color:var(--green);text-decoration:none}
@@ -177,18 +200,23 @@ h1{font:600 clamp(42px,7vw,88px)/.98 var(--sans);letter-spacing:-.05em;text-wrap
 </section>
 
 <section class="sec w" id="install" style="padding-top:0">
-  <div class="head center"><span class="lab rv">Install</span><h2 class="big rv">Three steps. <em>Nothing to code.</em></h2></div>
-  <div class="inst">
-    <div class="ic rv" id="ic1"><div class="vis" style="--bgc:linear-gradient(150deg,#e6e1f7,#f4f0fb)"><div class="zips"><span class="zip"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span></span><span class="zip"><span class="gi cam"><svg><use href="#i-cam"/></svg></span></span><span class="zip"><span class="gi mail"><svg><use href="#i-mail"/></svg></span></span><span class="zip"><span class="gi ad"><svg><use href="#i-ad"/></svg></span></span><span class="zip"><span class="gi fig"><svg><use href="#i-fig"/></svg></span></span></div></div>
-      <div class="tx"><span class="n">01</span><h3>Download the five skills</h3><p>Five small files, one per skill. The link is also in the email we just sent you.</p><a class="pill" href="%%RELEASE_URL%%" target="_blank" rel="noopener">Download the skills <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div></div>
-    <div class="ic rv d1" id="ic2"><div class="vis" style="--bgc:linear-gradient(150deg,#d7efe6,#eef7f2)"><div class="sets"><small>Settings › Capabilities › Skills</small><div>Brand Intake<i class="tg"></i></div><div>Photo shoot<i class="tg"></i></div><div>Lead design<i class="tg"></i></div><div>Static ads<i class="tg"></i></div><div>Brand dossier<i class="tg"></i></div></div></div>
-      <div class="tx"><span class="n">02</span><h3>Add them to Claude</h3><p>In the Claude app, open Settings, then Capabilities, then Skills. Upload each one and switch it on.</p></div></div>
-    <div class="ic rv d2" id="ic3"><div class="vis" style="--bgc:linear-gradient(150deg,#dbe6f0,#eef3f8)"><div class="ask"><div class="chips"><span data-c><span class="gi fig"><svg><use href="#i-fig"/></svg></span>Figma</span><span data-c><span class="gi cam"><svg><use href="#i-cam"/></svg></span>Claude in Chrome</span></div><div class="bx" id="askbx"></div></div></div>
-      <div class="tx"><span class="n">03</span><h3>Connect Figma and ask</h3><p>Turn on the Figma connector, then type "Run Brand Intake on" and the brand's website.</p></div></div>
+  <div class="head center"><span class="lab rv">Install</span><h2 class="big rv">Copy one message. <em>Paste it into Claude Code.</em></h2>
+    <p class="isub rv">That's the whole install. Claude Code gets the five free skills from the public repo, always the latest version, connects Figma and tells you what to type next. No GitHub, nothing to download.</p></div>
+  <div class="paste rv" id="paste">
+    <div class="pw-top"><span class="pdots"><i></i><i></i><i></i></span><span>Your message to Claude Code</span><button class="pcopy" type="button" data-copy>Copy</button></div>
+    <pre id="ipr">%%INSTALL_PROMPT%%</pre>
+    <div class="pw-go"><button class="btn btn-go" type="button" data-copy>Copy the install message <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><use href="#i-copy"/></svg></button><span>Then paste it into Claude Code and press Enter.</span></div>
   </div>
-  <div class="needs rv"><span><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span>A paid Claude plan with Skills</span><span><span class="gi fig"><svg><use href="#i-fig"/></svg></span>A Figma account</span><span><span class="gi cam"><svg><use href="#i-cam"/></svg></span>Claude in Chrome, for the shoot</span><span><span class="gi asset"><svg><use href="#i-asset"/></svg></span>A Google account, for Pomelli</span></div>
-  <button class="cc" type="button" id="cc" data-copy="/plugin marketplace add dieginmachin/brand-intake
-/plugin install brand-intake@brand-intake">Use Claude Code instead? Copy the install for it</button>
+  <div class="inst">
+    <div class="ic rv" id="ic1"><div class="vis" style="--bgc:linear-gradient(150deg,#e6e1f7,#f4f0fb)"><div class="clipv"><i class="l" style="width:86%"></i><i class="l" style="width:70%"></i><i class="l" style="width:78%"></i><i class="l" style="width:52%"></i><span class="cbtn" id="cbtn">Copy</span><span class="ccur" id="ccur"></span></div></div>
+      <div class="tx"><span class="n">01</span><h3>Copy the message</h3><p>One click on the button above. It's also in the email we just sent you.</p></div></div>
+    <div class="ic rv d1" id="ic2"><div class="vis" style="--bgc:linear-gradient(150deg,#1b1a18,#2a2824)"><div class="term" id="term"><div class="tl1"><b>&gt;</b> <span id="tq"></span></div><div class="tlx" data-t>✓ Brand Intake added</div><div class="tlx" data-t>✓ Latest version installed</div><div class="tlx" data-t>✓ Figma connected</div><div class="tlx" data-t>Restart Claude Code, then type /brand-run</div></div></div>
+      <div class="tx"><span class="n">02</span><h3>Paste it into Claude Code</h3><p>Press Enter. Claude Code runs the install for you and says when it's done.</p></div></div>
+    <div class="ic rv d2" id="ic3"><div class="vis" style="--bgc:linear-gradient(150deg,#dbe6f0,#eef3f8)"><div class="ask"><div class="chips"><span data-c><span class="gi fig"><svg><use href="#i-fig"/></svg></span>Figma</span><span data-c><span class="gi cam"><svg><use href="#i-cam"/></svg></span>Claude in Chrome</span></div><div class="bx" id="askbx"></div></div></div>
+      <div class="tx"><span class="n">03</span><h3>Restart and give it a brand</h3><p>Type /brand-run and the brand's website. It asks before every step and you approve each one.</p></div></div>
+  </div>
+  <div class="needs rv"><span><span class="gi code"><svg><use href="#i-code"/></svg></span>Claude Code on a paid Claude plan</span><span><span class="gi fig"><svg><use href="#i-fig"/></svg></span>A Figma account</span><span><span class="gi cam"><svg><use href="#i-cam"/></svg></span>Claude in Chrome, for the shoot</span><span><span class="gi asset"><svg><use href="#i-asset"/></svg></span>A Google account, for Pomelli</span></div>
+  <details class="alt rv"><summary>No Claude Code? Use the Claude app instead</summary><p>Download the five skill files, upload each one in Settings › Capabilities › Skills and switch it on. Turn on the Figma connector, then type "Run Brand Intake on" and the brand's website. <a href="%%RELEASE_URL%%" target="_blank" rel="noopener">Download the skill files</a></p></details>
 </section>
 
 %%WORKSHOP%%
@@ -227,9 +255,13 @@ new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting;dk()}).observe
 new IntersectionObserver(function(e){wsIn=e[0].isIntersecting;dk()},{threshold:.15}).observe($('#workshop'));
 once($('.ngrid'),function(g){if(RM)return;$$('[data-n]',g).forEach(function(b){var to=+b.dataset.n,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})});
 $$('.ic').forEach(function(c){new IntersectionObserver(function(e){c.classList.toggle('in-view',e[0].isIntersecting)},{threshold:.3}).observe(c)});
-scene($('#ic2'),async function(ok){var t=$$('#ic2 .tg');t.forEach(function(x){x.classList.remove('on')});await wait(500);for(var i=0;i<t.length&&ok();i++){t[i].classList.add('on');await wait(380)}await wait(2400)});
+function copyInstall(btn){var t=$('#ipr').textContent,done=function(){$$('[data-copy]').forEach(function(x){x.classList.remove('ok')});btn.classList.add('ok');var o=btn.dataset.lbl||(btn.dataset.lbl=btn.innerHTML);btn.textContent='Copied. Now paste it into Claude Code';if(btn.classList.contains('pcopy'))btn.textContent='Copied';setTimeout(function(){btn.classList.remove('ok');btn.innerHTML=o},4000)};
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(function(){var r=document.createRange();r.selectNodeContents($('#ipr'));var sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');done()}catch(e){}})}
+$$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copyInstall(b)})});
+scene($('#ic1'),async function(ok){var c=$('#ccur'),b=$('#cbtn');c.classList.remove('go');b.classList.remove('ok');b.textContent='Copy';await wait(500);c.classList.add('go');await wait(800);if(!ok())return;b.classList.add('ok');b.textContent='Copied';await wait(2400)});
+scene($('#ic2'),async function(ok){var q=$('#tq'),l=$$('#term [data-t]'),m='Install Brand Intake for me…';q.textContent='';l.forEach(function(x){x.classList.remove('on')});await wait(400);
+  for(var j=0;j<m.length&&ok();j++){q.textContent+=m[j];await wait(35)}await wait(400);for(var i=0;i<l.length&&ok();i++){l[i].classList.add('on');await wait(650)}await wait(2600)});
 scene($('#ic3'),async function(ok){var b=$('#askbx'),c=$$('#ic3 [data-c]');b.textContent='';c.forEach(function(x){x.classList.remove('on')});await wait(400);
-  for(var i=0;i<c.length;i++){c[i].classList.add('on');await wait(450)}var p='Run Brand Intake on yourbrand.com';for(var j=0;j<p.length&&ok();j++){b.textContent+=p[j];await wait(45)}await wait(2600)});
-$('#cc').addEventListener('click',function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy):Promise.reject()).then(function(){b.classList.add('ok');b.textContent='Copied. Paste it into Claude Code.'}).catch(function(){prompt('Copy this into Claude Code:',b.dataset.copy)})});
+  for(var i=0;i<c.length;i++){c[i].classList.add('on');await wait(450)}var p='/brand-run yourbrand.com';for(var j=0;j<p.length&&ok();j++){b.textContent+=p[j];await wait(55)}await wait(2600)});
 </script>
 </body>

@@ -11,7 +11,7 @@ Sources: src/optin.html, src/index.html, src/base.css, src/base.js, src/icons.sv
 Layouts come from ../plugins/brand-intake/skills/brand-intake/data/catalog.json (public, anonymised).
 URLs live at the top of this file. No dependencies.
 """
-import base64, json, re, sys
+import base64, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -108,6 +108,8 @@ def fill(name, mode, rows, sha=None):
         src = src.replace("%%SHOWCASE%%", (ROOT / "src/showcase.html").read_text())
         css += "\n" + (ROOT / "src/showcase.css").read_text()
         js += "\n" + (ROOT / "src/showcase.js").read_text()
+    if "%%INSTALL_PROMPT%%" in src:  # the one message people paste into Claude Code (installs the latest public repo)
+        src = src.replace("%%INSTALL_PROMPT%%", html.escape((ROOT / "src/install-prompt.txt").read_text().strip(), quote=False))
     src = src.replace("%%CSS%%", css).replace("%%JS%%", js)
     used = set(re.findall(r"#(i-[a-z]+|laurel)\b", src))  # keep only the icons this page uses
     icons = re.sub(r'<symbol id="([\w-]+)".*?</symbol>\n?', lambda m: m.group(0) if m.group(1) in used else "", icons, flags=re.S)
