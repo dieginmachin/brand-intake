@@ -1,0 +1,130 @@
+<title>Brand Intake · give Claude a website, get the pitch back</title>
+<meta name="description" content="Free Claude skills: give it a brand's website and get back an AI product photo shoot, 5 on-brand emails, 10 static ads and a Figma file to present.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@900&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+%%CSS%%
+/* ---- opt-in (Openside calm: soft blurred field, grain, one form) ---- */
+.field{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#e9eef3}
+.field b{position:absolute;border-radius:50%;filter:blur(70px);opacity:.9;animation:blob 18s ease-in-out infinite alternate}
+.field b:nth-child(1){width:60vmax;height:60vmax;left:-18vmax;top:-26vmax;background:#c9d8e6}
+.field b:nth-child(2){width:46vmax;height:46vmax;right:-14vmax;top:4vmax;background:#dfe3f3;animation-duration:22s}
+.field b:nth-child(3){width:50vmax;height:40vmax;left:20vmax;bottom:-24vmax;background:#f3ece2;animation-duration:26s}
+.field b:nth-child(4){width:22vmax;height:22vmax;right:18vmax;bottom:10vmax;background:#ffd9e2;opacity:.55;animation-duration:15s}
+@keyframes blob{to{transform:translate(4vmax,3vmax) scale(1.08)}}
+.grain{position:absolute;inset:-50%;opacity:.22;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .field{background:#12161c}:root:not([data-theme="light"]) .field b{opacity:.18}}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px var(--gut);font:600 15px var(--sans)}
+.top .lg{display:flex;align-items:center;gap:10px;text-decoration:none}
+.top .lg .gi{--s:28px}
+.top small{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.hero{position:relative;isolation:isolate;min-height:100svh;display:grid;place-items:center;padding:110px var(--gut) 56px;overflow:hidden}
+.hb{width:min(760px,100%);display:grid;justify-items:center;text-align:center;gap:22px}
+.mark{display:flex;gap:8px}.mark .gi{--s:46px;animation:bob 5s ease-in-out infinite}
+.mark .gi:nth-child(2){animation-delay:-1s}.mark .gi:nth-child(3){animation-delay:-2s}.mark .gi:nth-child(4){animation-delay:-3s}.mark .gi:nth-child(5){animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(var(--r,0deg))}}
+h1{font:600 clamp(40px,6.6vw,76px)/1.0 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+h1 em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.02em}
+.sub{margin:0;max-width:600px;font-size:clamp(16px,1.9vw,19px);line-height:1.5;color:var(--ink2)}
+.form{display:flex;gap:6px;width:min(600px,100%);padding:6px;border-radius:99px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(18,17,16,.08),0 24px 50px -28px rgba(18,17,16,.45)}
+.form input{flex:1;min-width:0;border:0;background:transparent;font:500 16px var(--sans);color:var(--ink);padding:12px 16px;outline:0}
+.form input+input{border-left:1px solid var(--line)}
+.form button{flex:none;border:0;border-radius:99px;background:var(--ink);color:var(--paper);font:600 15.5px var(--sans);padding:14px 22px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:transform .25s var(--spring)}
+.form button:hover{transform:translateY(-1px)}
+.form button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .form{background:rgba(28,28,26,.75)}}
+.fine{margin:-6px 0 0;font-size:13px;color:var(--mute)}
+.ticks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font:400 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.ticks span::before{content:"✓ ";color:var(--green)}
+.peek{position:relative;width:min(1100px,100%);margin:26px auto 0;height:clamp(220px,30vw,360px);-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
+.peek img{position:absolute;bottom:-60%;width:clamp(110px,15vw,190px);border-radius:12px;box-shadow:0 30px 60px -30px rgba(18,17,16,.55),0 0 0 1px rgba(18,17,16,.06);animation:peek 1.2s var(--ease) both}
+.peek img:nth-child(1){left:6%;transform:rotate(-8deg);animation-delay:.5s}
+.peek img:nth-child(2){left:24%;bottom:-48%;transform:rotate(-3deg);animation-delay:.6s}
+.peek img:nth-child(3){left:42.5%;bottom:-40%;z-index:2;animation-delay:.7s}
+.peek img:nth-child(4){left:61%;bottom:-48%;transform:rotate(3deg);animation-delay:.8s}
+.peek img:nth-child(5){left:79%;transform:rotate(8deg);animation-delay:.9s}
+@keyframes peek{from{opacity:0;translate:0 80px}}
+@media(max-width:640px){
+  .form{flex-direction:column;border-radius:22px;padding:8px}.form input+input{border-left:0;border-top:1px solid var(--line)}.form button{justify-content:center}
+  .peek img{width:30vw}.peek img:nth-child(1),.peek img:nth-child(5){display:none}.peek img:nth-child(2){left:4%}.peek img:nth-child(3){left:35%}.peek img:nth-child(4){left:66%}
+}
+
+/* ---- loader: the whole run, full screen, after submit ---- */
+.ld{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px var(--gut);background:#0f0f0e;color:#f3f0e8;opacity:0;visibility:hidden;clip-path:circle(0 at var(--cx,50%) var(--cy,50%));transition:clip-path .9s var(--ease),opacity .2s,visibility 0s .9s}
+.ld.show{opacity:1;visibility:visible;clip-path:circle(150vmax at var(--cx,50%) var(--cy,50%));transition:clip-path .9s var(--ease),opacity .2s}
+.ld-in{width:min(1040px,100%);display:grid;gap:18px;justify-items:center}
+.ld-cap{min-height:3.2em;text-align:center;display:grid;gap:6px;justify-items:center}
+.ld-cap small{font:400 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#c9f135}
+.ld-cap b{font:600 clamp(20px,3vw,32px)/1.15 var(--sans);letter-spacing:-.02em;animation:capin .5s var(--ease)}
+.ld-cap b em{font:italic 400 1.08em var(--serif)}
+@keyframes capin{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
+.ld .rn{max-width:min(1040px,calc((100svh - 230px) * 1.6))}
+.ld .dots5{display:flex;gap:8px}.ld .dots5 i{width:28px;height:4px;border-radius:9px;background:#2d2b27;transition:background .4s}.ld .dots5 i.on{background:#c9f135}
+.ld .skip{position:absolute;top:16px;right:18px;border:0;background:rgba(255,255,255,.08);color:#b9b3a7;border-radius:99px;padding:8px 14px;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.ld .end{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#0f0f0e;opacity:0;visibility:hidden;transition:opacity .6s}
+.ld .end.on{opacity:1;visibility:visible}
+.ld .end h2{font:600 clamp(32px,5vw,58px)/1.02 var(--sans);letter-spacing:-.04em;color:#f3f0e8}
+.ld .end h2 em{font:italic 400 1.08em var(--serif);color:#c9f135}
+.ld .end p{color:#b9b3a7;max-width:520px;margin:14px auto 0}
+.ld .end .go{margin-top:24px}
+@media (prefers-reduced-motion:reduce){.field b,.mark .gi,.peek img{animation:none}}
+</style>
+<body>
+<main>
+<section class="hero" id="hero">
+  <div class="field"><b></b><b></b><b></b><b></b><div class="grain"></div></div>
+  <div class="top"><a class="lg" href="#"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span>Brand Intake</a><small>by The Hall Of Templates</small></div>
+  <div class="hb">
+    <div class="mark" aria-hidden="true"><span class="gi stamp" style="--r:-4deg"><svg><use href="#i-stamp"/></svg></span><span class="gi cam" style="--r:5deg"><svg><use href="#i-cam"/></svg></span><span class="gi mail" style="--r:-3deg"><svg><use href="#i-mail"/></svg></span><span class="gi ad" style="--r:4deg"><svg><use href="#i-ad"/></svg></span><span class="gi fig" style="--r:-5deg"><svg><use href="#i-fig"/></svg></span></div>
+    <h1>Give Claude a website.<br><em>Get the pitch back.</em></h1>
+    <p class="sub">Five free Claude skills. They learn a brand from its site, shoot its products with AI, design 5 emails on those photos, make 10 ads and lay it all out in a Figma file you can present.</p>
+    <form class="form" id="optin" novalidate>
+      <input id="fn" name="first_name" data-cf-element="first-name" autocomplete="given-name" placeholder="First name" aria-label="First name" required>
+      <input id="em" name="email" type="email" data-cf-element="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+      <button type="submit" id="go">Send me the skills <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+    </form>
+    <p class="fine">One email with the download and how to add it to Claude. Unsubscribe anytime.</p>
+    <div class="ticks"><span>Free</span><span>Works in the Claude app</span><span>Nothing to code</span></div>
+  </div>
+  <div class="peek" aria-hidden="true"><img alt="" src="%%IMG:showcase/emails/we-02-producto.jpg%%"><img alt="" src="%%IMG:showcase/emails/we-03-bundle.jpg%%"><img alt="" src="%%IMG:showcase/emails/we-01-bienvenida.jpg%%"><img alt="" src="%%IMG:showcase/emails/we-04-resenas.jpg%%"><img alt="" src="%%IMG:showcase/emails/nav-01-navidad.jpg%%"></div>
+</section>
+</main>
+%%LEGAL%%
+<div class="ld" id="ld" aria-live="polite">
+  <button class="skip" id="skip" type="button">skip</button>
+  <div class="ld-in">
+    <div class="ld-cap" id="cap"><small>&nbsp;</small><b>&nbsp;</b></div>
+    %%RUN%%
+    <div class="dots5" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="end" id="end"><div><h2 id="endh">You're in.<br><em>Check your inbox.</em></h2><p>The skills are on their way. Next: how each one works, and how to install it in three clicks.</p><a class="btn btn-go go" id="endgo" href="%%NEXT_URL%%">See how it works <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4"><use href="#i-arrow"/></svg></a></div></div>
+</div>
+%%ICONS%%
+<script>
+%%JS%%
+window.RUN=%%RUNIMG%%;
+var NEXT='%%NEXT_URL%%';
+var CAPS=[['Step 1 · Brand','It reads the site. <em>You sign the Brand Card.</em>'],['Step 2 · Photo shoot','A reference from Pinterest, <em>the real pack in Pomelli.</em>'],['Step 3 · Emails','5 emails, <em>built on those photos.</em>'],['Step 4 · Ads','10 static ads <em>from the same shoot.</em>'],['Step 5 · Figma','A file you can <em>present tomorrow.</em>']];
+var played=false,skip=false;
+function cap(i,name){var c=$('#cap');if(i<0){c.innerHTML='<small>Hi'+(name?', '+name.replace(/[<&>"]/g,''):'')+'</small><b>Here\'s what you just got. <em>One website in.</em></b>';return}
+  if(i>4)return;c.innerHTML='<small>'+CAPS[i][0]+'</small><b>'+CAPS[i][1]+'</b>';$$('#dots i').forEach(function(d,j){d.classList.toggle('on',j<=i)})}
+window.addEventListener('submit',function(e){
+  if(e.target.id!=='optin')return;var f=e.target;
+  if(!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}
+  if(played)return; // second pass: the ClickFunnels SDK takes it and redirects to the next step
+  e.preventDefault();e.stopImmediatePropagation();
+  var name=$('#fn').value.trim();keep('bi-name',name);
+  var r=$('#go').getBoundingClientRect();play(r.left+r.width/2,r.top+r.height/2,name).then(function(){played=true;
+    if(window.CfSdk||document.querySelector('meta[name="cf-page-token"]')){f.requestSubmit?f.requestSubmit():f.submit()}
+    else{var a=$('#endgo');if(/claude\.ai/.test(NEXT)){a.target='_blank';a.rel='noopener'}}})
+},true);
+async function play(x,y,name){
+  var ld=$('#ld');ld.style.setProperty('--cx',x+'px');ld.style.setProperty('--cy',y+'px');ld.classList.add('show');document.body.style.overflow='hidden';
+  $('#skip').onclick=function(){skip=true};
+  if(name)$('#endh').innerHTML='You\'re in, '+name.replace(/[<&>"]/g,'')+'.<br><em>Check your inbox.</em>';
+  cap(-1,name);await wait(skip?0:900);
+  await runStory($('#ld .rn'),{skip:function(){return skip},onStep:function(i){cap(i)},prompt:'Run Brand Intake on yourbrand.com'});
+  $('#end').classList.add('on');$('#skip').remove();await wait(skip?300:1600);
+}
+</script>
+</body>
