@@ -1,0 +1,13 @@
+{
+  "name": "brand-intake",
+  "owner": { "name": "Diego Garza" },
+  "metadata": { "description": "Make Claude understand a brand before it designs anything: brand, a signed understanding check, templates from Figma plus 250 layouts, inspiration as moves." },
+  "plugins": [
+    {
+      "name": "brand-intake",
+      "source": "./plugins/brand-intake",
+      "description": "Brand Intake: four gates before design. Brand (colours, type, voice, assets), Understood at 100% (Brand Card signed line by line), Templates (the brand's Figma emails + a 250-layout catalog), Inspiration (reference brands as named moves).",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+<title>Brand Intake · make Claude get the brand</title>
+<meta name="description" content="Free, open source Claude skill. Four gates before anyone designs: brand, understood at 100%, templates from Figma plus 250 layouts, inspiration as moves.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+%%CSS%%
+html{scroll-behavior:smooth}
+.sec{padding-block:clamp(90px,12vw,160px);position:relative}
+.head{display:grid;gap:16px;justify-items:center;text-align:center;margin:0 auto clamp(40px,5vw,70px);max-width:920px}
+.head h2{font-size:clamp(44px,6.6vw,92px);line-height:.95}
+.head h2 .gi{--s:.8em;vertical-align:-.06em}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:58ch;margin:0 auto;text-wrap:pretty}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.rv.shown{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+/* ---------- loader ---------- */
+.ld{position:fixed;inset:0;z-index:80;background:#0c0c0b;color:#f3f0e8;display:grid;place-items:center;clip-path:circle(150vmax at 50% 50%);transition:clip-path 1s cubic-bezier(.6,0,.2,1)}
+.ld.out{clip-path:circle(0 at 50% 46%)}
+.ld .lin{display:grid;gap:16px;justify-items:center;text-align:center}
+.ld .gi{--s:84px;--g:linear-gradient(145deg,#e4ff8a,#9ccc12);}
+.ld .gi svg{stroke:#1d2a00}
+.ld .gi{transform:scale(0);animation:pop .8s var(--spring) .2s forwards}
+@keyframes pop{to{transform:scale(1)}}
+.ld .ring{position:absolute;width:84px;height:84px;border-radius:26px;border:2px solid rgba(201,241,53,.6);animation:ring 1.6s .6s var(--ease) infinite;opacity:0}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.ld h3{font:400 clamp(34px,5vw,54px)/1 var(--serif)}
+.ld h3 span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(10px);animation:let .6s var(--ease) forwards}
+@keyframes let{to{opacity:1;transform:none;filter:none}}
+.ld p{margin:0;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8f897e;opacity:0;animation:let .6s 1.2s forwards}
+.ld .pb{width:200px;height:3px;border-radius:9px;background:#24231f;overflow:hidden}.ld .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7b61ff,#c9f135);animation:pb 2.6s .6s var(--ease) forwards}
+@keyframes pb{to{width:100%}}
+.ld .stp{margin-top:14px;font:700 22px/1 var(--mono);letter-spacing:.1em;color:#c9f135;border:3px solid #c9f135;border-radius:10px;padding:8px 14px;transform:rotate(-10deg) scale(2.6);opacity:0;animation:stamp .5s 2.4s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{to{opacity:1;transform:rotate(-10deg) scale(1)}}
+.ld .skip{position:absolute;bottom:22px;right:22px;background:none;border:1px solid #3a3934;color:#8f897e;border-radius:999px;padding:8px 14px;font:400 12px var(--mono);cursor:pointer}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:120px var(--gut) 40px;isolation:isolate;overflow:hidden;min-height:100svh}
+.hero .sky{z-index:-2}
+.hero .hin{max-width:1180px;margin:0 auto;display:grid;justify-items:center;text-align:center;gap:22px}
+.hello{font:500 14px var(--sans);color:var(--ink2);display:inline-flex;gap:8px;align-items:center;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--glass-line);backdrop-filter:blur(10px)}
+.hello .gi{--s:22px;border-radius:7px}
+.frase{font-size:clamp(48px,8.4vw,124px);line-height:.92;letter-spacing:-.04em;max-width:13ch}
+.frase .t{color:color-mix(in srgb,var(--ink) 22%,transparent);transition:color .5s}
+.frase .t.vivo{color:var(--ink)}
+.frase .gi{--s:.78em;vertical-align:-.04em;transform:scale(0) rotate(-20deg);transition:transform .7s var(--spring)}
+.frase .gi.vivo{transform:scale(1) rotate(var(--r,-6deg))}
+.frase em{font-style:italic}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.cmd{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:var(--ink);color:#f3f0e8;font:400 14px var(--mono);box-shadow:0 14px 30px -16px rgba(18,17,16,.7);max-width:100%}
+.cmd code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd .p{color:#c9f135}
+.cp{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:0;background:#2a2926;color:#f3f0e8;cursor:pointer;flex:none;transition:background .2s,transform .2s var(--spring)}
+.cp:hover{background:#3a3934}.cp:active{transform:scale(.9)}
+.cp svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.cp.ok{background:var(--green)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.fl{position:absolute;z-index:-1;animation:flo 10s ease-in-out infinite;opacity:0;transition:opacity 1s}
+.ready .fl{opacity:1}
+.fl .gi{--s:var(--z)}
+@keyframes flo{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-20px) rotate(calc(var(--r) + 7deg))}}
+@media(max-width:760px){.fl.hm{display:none}}
+/* phone safety */
+.inst>*,.stp2>div,.gates>*,.fig>*,.next>*{min-width:0}
+.stp2 .cmd code{min-width:0}
+.hin>*{max-width:100%;min-width:0}
+.cta-row{max-width:100%}.cta-row .cmd{min-width:0}
+.hello{max-width:100%;text-align:left}
+@media(max-width:560px){.frase{font-size:clamp(40px,12.5vw,60px)}.hello{font-size:12.5px}.cmd{font-size:12px}}
+/* machine */
+.mwrap{width:100%;max-width:1120px;margin-top:26px;position:relative}
+.mach{width:1120px;height:640px;transform-origin:0 0;position:absolute;left:0;top:0;border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 50px 100px -50px rgba(18,17,16,.55);overflow:hidden;display:grid;grid-template-columns:430px 1fr;text-align:left}
+.term{background:#0f0f0e;color:#d9d4c8;font:400 13px/1.7 var(--mono);padding:0;display:flex;flex-direction:column}
+.tbar{display:flex;gap:7px;padding:14px 16px;border-bottom:1px solid #22211e}.tbar i{width:11px;height:11px;border-radius:50%;background:#3a3934}.tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:10px;font-size:11.5px;color:#7a756b}
+.tlog{padding:16px 18px;flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.tlog div{white-space:pre-wrap;word-break:break-word}
+.tlog .u{color:#fff}.tlog .u::before{content:"› ";color:#c9f135}
+.tlog .g{color:#6be3a9}.tlog .m{color:#8f897e}.tlog .v{color:#b6a6ff}.tlog .y{color:#f5e6a3}
+.caret{display:inline-block;width:8px;height:15px;background:#c9f135;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bc{position:relative;padding:22px 26px;background:var(--paper);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.2px);background-size:22px 22px;overflow:hidden}
+.bch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bch b{font:400 34px/1 var(--serif)}
+.url{font:400 12px var(--mono);color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-width:180px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;position:relative;transition:box-shadow .3s}
+.pane .lab{font-size:10px;margin-bottom:9px;display:flex;justify-content:space-between}
+.pane.ok{box-shadow:0 0 0 2px var(--green)}
+.pane .tick{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--green);transform:scale(0);transition:transform .4s var(--spring)}
+.pane .tick::after{content:"";position:absolute;left:5px;top:5px;width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg)}
+.pane.ok .tick{transform:scale(1)}
+.sws{display:flex;gap:7px}
+.sws i{display:block;width:44px;height:44px;border-radius:10px;border:1px solid rgba(0,0,0,.06);transform:translateY(-60px) scale(.6);opacity:0;transition:transform .6s var(--spring),opacity .3s}
+.sws i.in{transform:none;opacity:1}
+.sws small{display:block;font:400 9.5px var(--mono);color:var(--ink2);margin-top:4px;text-align:center}
+.spec{font-size:40px;line-height:1;transition:font-family .01s}
+.spec small{display:block;font:400 10px var(--mono);color:var(--mute);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;align-content:flex-start}
+.chips span{font:500 12px var(--sans);padding:6px 10px;border-radius:999px;background:var(--mint);color:#11653a;opacity:0;transform:scale(.6);transition:all .4s var(--spring)}
+.chips span.no{background:#fdeceb;color:#b42318;text-decoration:line-through}
+.chips span.in{opacity:1;transform:none}
+.sample{font:400 24px/1.15 var(--serif);min-height:56px}
+.sample .btnm{display:inline-block;margin-top:8px;font:600 12px var(--sans);padding:8px 14px;border-radius:999px;background:#2F5D46;color:#fff;opacity:0;transition:opacity .4s}
+.meter2{display:flex;align-items:center;gap:12px;margin-top:12px;font:400 11px var(--mono);color:var(--ink2)}
+.meter2 .bar{flex:1;height:8px;border-radius:9px;background:var(--paper2);overflow:hidden}.meter2 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--green));transition:width .6s var(--ease)}
+.meter2 b{font:400 22px var(--serif);color:var(--ink);min-width:3.2ch;text-align:right}
+.ustamp{position:absolute;right:34px;bottom:30px;font:700 30px/1 var(--mono);letter-spacing:.08em;color:var(--green);border:4px solid var(--green);border-radius:12px;padding:10px 16px;transform:rotate(-12deg) scale(2.4);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.ustamp.hit{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) forwards}
+.view{position:absolute;inset:76px 26px 22px;transition:opacity .5s,transform .6s var(--ease)}
+.view.off{opacity:0;transform:translateY(20px);pointer-events:none}
+.cov{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px;display:grid;gap:6px;justify-items:center;font:500 11px var(--sans);position:relative;min-height:120px}
+.cell .st{font:400 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px}
+.cell.c .st{background:var(--mint);color:#11653a}.cell.t .st{background:#fbf3e1;color:#8a5b00}.cell.g .st{background:#fdeceb;color:#b42318}
+.cell .sk{--sw:40px;transition:transform .6s var(--spring),opacity .4s}
+.cell.g .slot{width:40px;height:62px;border-radius:6px;border:2px dashed #e2a8a4}
+.cell.fill .st{background:#efebff;color:var(--purple)}
+.cur{position:absolute;left:0;top:0;z-index:5;transition:transform 1s var(--ease);pointer-events:none}
+.cur svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.cur span{position:absolute;left:16px;top:18px;font:600 11px var(--sans);color:#fff;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.click{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px solid var(--green);animation:clk .5s forwards;pointer-events:none;z-index:4}
+@keyframes clk{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
+.insp{display:grid;grid-template-columns:1fr 60px 1fr;gap:14px;align-items:center;height:100%}
+.ref{height:300px;border-radius:14px;background:linear-gradient(160deg,#f3d9c4,#e2b48f);position:relative;overflow:hidden;filter:saturate(.8)}
+.ref::before{content:"";position:absolute;left:18%;top:16%;width:64%;height:48%;border-radius:12px;background:linear-gradient(145deg,#fff8ef,#f0d2b4);box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.ref::after{content:"-30%";position:absolute;right:16%;top:12%;width:70px;height:70px;border-radius:50%;background:#e8447a;color:#fff;display:grid;place-items:center;font:700 18px var(--sans);transform:rotate(12deg)}
+.ref small{position:absolute;left:12px;bottom:10px;font:400 10px var(--mono);color:#6b4a2f}
+.mv{display:grid;place-items:center;gap:8px}
+.mv .gi{--s:44px}
+.mvchip{position:absolute;font:600 12px var(--sans);padding:8px 12px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap;z-index:3;transition:transform 1.2s var(--ease),opacity .4s}
+.tgt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;justify-items:center;gap:8px}
+.tgt .sk{--sw:130px;gap:5px;padding:7px}
+.tgt .sk .hp{height:80px;position:relative}
+.tgt .sk .hp.st::after{content:"";position:absolute;right:10px;top:8px;width:26px;height:26px;border-radius:50%;background:#e8447a;animation:pop .5s var(--spring)}
+/* ---------- problem ---------- */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc3{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
+.pc3 .vis{height:240px;background:var(--paper2);position:relative;display:grid;place-items:center;overflow:hidden}
+.pc3 .tx{padding:20px 22px 24px}
+.pc3 h3{font-size:30px;line-height:1.02}
+.pc3 p{margin:8px 0 0;color:var(--ink2);font-size:15.5px}
+@media(max-width:900px){.cards3{grid-template-columns:1fr}}
+.fswap{font-size:64px;line-height:1;text-align:center}
+.fswap small{display:block;font:400 11px var(--mono);margin-top:12px;color:var(--ink2)}
+.pc3 .flag{position:absolute;top:18px;right:18px;font:600 11px var(--sans);padding:5px 9px;border-radius:999px;background:#fdeceb;color:#b42318;opacity:0;transition:opacity .3s}
+.vline{font:400 26px/1.15 var(--serif);text-align:center;padding:0 22px;position:relative}
+.vline s{text-decoration-color:#b42318;text-decoration-thickness:3px}
+.mis{display:flex;gap:18px;align-items:flex-end}
+.mis .sk{--sw:86px;transition:box-shadow .3s}
+.mis .sk.bad{box-shadow:0 0 0 3px #b42318}
+.mis .sk.good{box-shadow:0 0 0 3px var(--green)}
+/* ---------- gates ---------- */
+.gates{display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:start}
+.gnav{position:sticky;top:110px;display:grid;gap:8px}
+.gnav a{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;padding:12px;border-radius:16px;text-decoration:none;color:var(--mute);transition:background .3s,color .3s}
+.gnav a .n{font:400 46px/1 var(--serif);text-align:center}
+.gnav a b{display:block;font:600 16px var(--sans);color:inherit}
+.gnav a small{font-size:13px}
+.gnav a.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.gnav .prog{height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 12px 0}.gnav .prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;margin-bottom:22px;box-shadow:var(--sh);scroll-margin-top:100px}
+.gate .gh{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.gate .gh .gi{--s:46px}
+.gate h3{font-size:clamp(32px,3.6vw,46px);line-height:1}
+.gate p{color:var(--ink2);margin:6px 0 16px;max-width:60ch}
+.gate .vis{height:310px;border-radius:16px;background:var(--paper2);position:relative;overflow:hidden}
+.gate ul{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14.5px;color:var(--ink2)}
+.gate li{display:flex;gap:8px}.gate li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--green);margin-top:8px}
+@media(max-width:900px){.gates{grid-template-columns:1fr}.gnav{display:none}.gate ul{grid-template-columns:1fr}}
+.mini-term{position:absolute;inset:16px;background:#0f0f0e;border-radius:12px;padding:14px 16px;color:#d9d4c8;font:400 12.5px/1.75 var(--mono);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.mini-term .g{color:#6be3a9}.mini-term .v{color:#b6a6ff}.mini-term .m{color:#7a756b}.mini-term .u{color:#fff}
+.tok{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.proof{position:absolute;inset:14px;display:grid;gap:6px;align-content:center}
+.prow{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;background:var(--card);border-radius:10px;padding:7px 12px;font-size:13px;border:1px solid var(--line)}
+.prow b{font:400 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.prow .yn{display:flex;gap:6px}
+.prow .yn span{font:600 11px var(--sans);padding:5px 9px;border-radius:999px;background:var(--paper2);color:var(--ink2);transition:all .25s}
+.prow .yn span.ok{background:var(--green);color:#fff}.prow .yn span.no{background:#b42318;color:#fff}
+.prow .val{transition:color .3s}.prow .val.fix{color:var(--green)}
+.pmeter{display:flex;align-items:center;gap:10px;font:400 12px var(--mono);margin-top:4px}
+.pmeter .bar{flex:1;height:8px;border-radius:9px;background:var(--card);overflow:hidden}.pmeter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--green));transition:width .5s}
+.cov2{position:absolute;inset:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:7px;align-content:center}
+.cov2 .cell{min-height:88px;padding:6px;font-size:10px;gap:4px}
+.cov2 .cell .sk{--sw:26px;padding:2px;gap:2px}.cov2 .cell .sk .hp{height:14px}.cov2 .cell .sk .g2{height:12px}
+.cov2 .cell .slot{width:26px;height:40px;border-radius:6px;border:2px dashed #e2a8a4}
+.flyer{position:absolute;z-index:3;transition:transform .9s var(--ease)}
+.flyer .sk{--sw:34px}
+.ins2{position:absolute;inset:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center}
+.refc{height:200px;border-radius:12px;position:relative;overflow:hidden}
+.refc small{position:absolute;left:10px;bottom:8px;font:400 10px var(--mono);color:rgba(0,0,0,.55)}
+.movelist{display:grid;gap:7px}
+.movelist span{font:600 12px var(--sans);padding:8px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);opacity:0;transform:translateX(-14px);transition:all .45s var(--ease)}
+.movelist span.in{opacity:1;transform:none}
+.movelist span.rej{text-decoration:line-through;color:#b42318}
+/* ---------- wall ---------- */
+.wall2{background:var(--ink);color:var(--paper);border-radius:36px;margin:0 var(--gut);padding:clamp(60px,8vw,110px) clamp(16px,4vw,60px)}
+.wall2 .head h2{color:#f3f0e8}.wall2 .lede{color:#b9b3a7}.wall2 .lab{color:#8f897e}
+.count{font:400 clamp(120px,20vw,260px)/.8 var(--serif);letter-spacing:-.05em;background:linear-gradient(180deg,#f3f0e8,#c9f135);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.filt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 30px;max-width:900px}
+.filt button{border:1px solid #2d2b27;background:#1a1a18;color:#d9d4c8;border-radius:999px;padding:8px 13px;font:500 13.5px var(--sans);cursor:pointer;transition:all .2s}
+.filt button b{font:400 11px var(--mono);color:#8f897e;margin-left:5px}
+.filt button.on{background:#c9f135;color:#121110;border-color:#c9f135}.filt button.on b{color:#3a4a00}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:14px;max-height:620px;overflow:auto;padding:6px;scrollbar-width:thin;-webkit-mask:linear-gradient(180deg,#000 85%,transparent);mask:linear-gradient(180deg,#000 85%,transparent)}
+.lib .sk{--sw:100%;cursor:pointer;transition:transform .35s var(--spring),opacity .3s;background:#f3f0e8}
+.lib .sk:hover{transform:translateY(-4px) scale(1.05)}
+.lib .sk.hide{display:none}
+.lib .sk.pop{animation:popin .45s var(--spring) both}
+@keyframes popin{from{transform:scale(.4);opacity:0}}
+.peek{position:fixed;z-index:60;max-width:300px;background:#f3f0e8;color:#121110;border-radius:14px;padding:12px 14px;font-size:13px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .2s}
+.peek b{display:block;font:400 11px var(--mono);margin-bottom:4px;color:#4b4741}
+.note{text-align:center;margin-top:22px;font-size:13.5px;color:#8f897e}
+/* ---------- figma ---------- */
+.fig{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.canvas{height:520px;border-radius:22px;background:#e9e9e9;background-image:radial-gradient(#cfcfcf 1px,transparent 1.2px);background-size:18px 18px;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--line),var(--sh2)}
+.canvas .fr{position:absolute;display:grid;gap:4px}
+.canvas .fr small{font:500 10px var(--sans);color:#6b6b6b}
+.canvas .fr .sk{--sw:84px;transition:box-shadow .3s}
+.canvas .fr.sel .sk{box-shadow:0 0 0 2px var(--blue)}
+.canvas .ro{position:absolute;top:14px;left:14px;display:inline-flex;gap:7px;align-items:center;font:600 12px var(--sans);background:#fff;border-radius:999px;padding:6px 11px 6px 6px;box-shadow:var(--sh)}
+.canvas .ro .gi{--s:22px;border-radius:7px}
+.canvas .readout{position:absolute;left:14px;right:14px;bottom:14px;background:#0f0f0e;color:#d9d4c8;border-radius:12px;padding:10px 12px;font:400 11px/1.6 var(--mono);min-height:86px}
+.needs{display:grid;gap:12px}
+.need{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.need .gi{--s:40px}
+.need b{display:block;font-size:16px}.need span{font-size:14.5px;color:var(--ink2)}
+.tag{display:inline-block;font:400 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.tag.req{background:#efebff;color:var(--purple)}.tag.opt{background:var(--paper2);color:var(--ink2)}
+@media(max-width:900px){.fig{grid-template-columns:1fr}}
+/* ---------- install ---------- */
+.inst{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.tabs{display:inline-flex;background:var(--paper2);border-radius:12px;padding:4px;margin-bottom:14px}
+.tabs button{border:0;background:none;padding:9px 14px;border-radius:9px;font:600 14px var(--sans);cursor:pointer;color:var(--ink2)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.steps{display:grid;gap:12px}
+.stp2{display:grid;grid-template-columns:38px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stp2 .n{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:400 20px var(--serif)}
+.stp2 b{display:block;margin-bottom:8px}
+.stp2 .cmd{width:100%;justify-content:space-between}
+.stp2 p{margin:0;color:var(--ink2);font-size:15px}
+.tree{background:#0f0f0e;color:#d9d4c8;border-radius:20px;padding:20px 22px;font:400 13.5px/1.9 var(--mono);box-shadow:var(--sh2);position:sticky;top:100px}
+.tree .f{opacity:0;transform:translateX(-10px);transition:all .4s var(--ease)}
+.tree .f.in{opacity:1;transform:none}
+.tree .f i{font-style:normal;color:#7a756b}
+.tree .rd{margin-top:12px;display:inline-block;padding:6px 12px;border-radius:8px;background:#c9f135;color:#121110;font-weight:700;opacity:0;transform:scale(.6);transition:all .5s var(--spring)}
+.tree .rd.in{opacity:1;transform:none}
+@media(max-width:900px){.inst{grid-template-columns:1fr}.tree{position:static}}
+/* ---------- next + faq ---------- */
+.next{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.nx{border-radius:28px;padding:34px;position:relative;overflow:hidden;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end}
+.nx.a{background:linear-gradient(160deg,var(--sky1),var(--sky3));border:1px solid var(--line)}
+.nx.b{background:#0f0f0e;color:#f3f0e8}
+.nx h3{font-size:clamp(34px,4vw,54px);line-height:1}
+.nx p{color:var(--ink2);margin:10px 0 18px;max-width:46ch}.nx.b p{color:#b9b3a7}
+.nx .art{position:absolute;inset:0;display:flex;gap:14px;justify-content:flex-end;align-items:flex-start;padding:26px;filter:blur(1px);opacity:.9}
+.nx.b .art{filter:blur(2.5px);opacity:.5;transform:rotate(-4deg)}
+.nx .art .sk{--sw:96px;animation:flo 8s ease-in-out infinite;--r:0deg}
+.soon{display:inline-flex;gap:8px;align-items:center;border:1px dashed #4b4741;border-radius:999px;padding:6px 12px;font:400 11px var(--mono);color:#b9b3a7;width:max-content}
+@media(max-width:900px){.next{grid-template-columns:1fr}}
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:18px 4px}
+.faq summary{cursor:pointer;list-style:none;font:400 26px/1.15 var(--serif);display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";font:300 28px var(--sans);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--ink2);margin:10px 0 0}
+footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-size:14px}
+/* dock */
+.dock{position:fixed;left:50%;bottom:18px;z-index:40;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid var(--glass-line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 40px -20px rgba(18,17,16,.45);transform:translate(-50%,140%);transition:transform .8s var(--spring)}
+.dock.in{transform:translate(-50%,0)}.dock.away{transform:translate(-50%,140%)}
+.dock a{padding:10px 15px;border-radius:999px;text-decoration:none;font:600 14px var(--sans);color:var(--ink);white-space:nowrap}
+.dock a:last-child{background:var(--ink);color:var(--paper)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dock,:root:not([data-theme="light"]) .hello{background:rgba(28,28,26,.7)}}
+@media(max-width:480px){.dock a{padding:9px 11px;font-size:13px}}
+</style>
+<body>
+%%ICONS%%
+<div class="ld" id="ld"><div class="lin">
+  <div style="position:relative;display:grid;place-items:center"><span class="ring"></span><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span></div>
+  <h3 id="ldh"></h3><p id="ldp">reading the brand · checking the templates</p><span class="pb"><i></i></span><span class="stp">UNDERSTOOD</span></div>
+  <button class="skip" id="ldskip" type="button">skip</button></div>
+
+<header class="top"><a class="logo" href="#"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span>Brand Intake</a>
+<a class="btn btn-white" style="padding:10px 14px;font-size:14px" href="%%REPO_URL%%" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg>GitHub</a></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="sky"><i class="sun"></i>
+    <i class="cl" style="width:560px;height:180px;top:14%;animation-duration:100s;animation-delay:-30s"></i>
+    <i class="cl" style="width:420px;height:140px;top:38%;animation-duration:130s;animation-delay:-80s"></i>
+    <i class="cl" style="width:700px;height:220px;top:58%;animation-duration:150s;animation-delay:-10s"></i>
+    <i class="dots"></i></div>
+  <span class="fl hm" style="left:4%;top:20%;--r:-12deg;filter:blur(3px)"><span class="gi pal" style="--z:70px"><svg><use href="#i-pal"/></svg></span></span>
+  <span class="fl" style="right:5%;top:16%;--r:12deg;animation-delay:-4s;filter:blur(1.5px)"><span class="gi fig" style="--z:60px"><svg><use href="#i-fig"/></svg></span></span>
+  <span class="fl hm" style="left:8%;top:52%;--r:8deg;animation-delay:-6s;filter:blur(7px)"><span class="gi voice" style="--z:84px"><svg><use href="#i-voice"/></svg></span></span>
+  <span class="fl" style="right:8%;top:50%;--r:-9deg;animation-delay:-2s;filter:blur(4px)"><span class="gi spark" style="--z:54px"><svg><use href="#i-spark"/></svg></span></span>
+  <div class="hin">
+    <span class="hello" id="hello"><span class="gi ok"><svg><use href="#i-ok"/></svg></span><span id="hellot">Free and open source · works with Claude Code and the Claude app</span></span>
+    <h1 class="frase" id="frase">
+      <span class="t">Make</span> <span class="t">Claude</span> <em class="t">get</em> <span class="t">the</span> <span class="gi pal" style="--r:-8deg"><svg><use href="#i-pal"/></svg></span> <span class="t">brand</span>
+      <span class="t">before</span> <span class="t">it</span> <span class="t">designs</span> <span class="t">a</span> <span class="gi tpl" style="--r:7deg"><svg><use href="#i-tpl"/></svg></span> <span class="t">thing.</span></h1>
+    <p class="lede rv">Four gates, in order: the brand, a signed <b>understood at 100%</b>, the templates from its Figma plus 250 proven layouts, and the inspiration you love turned into moves. Then you design.</p>
+    <div class="cta-row rv d1">
+      <span class="cmd"><code><span class="p">/plugin</span> marketplace add dieginmachin/brand-intake</code><button class="cp" data-copy="/plugin marketplace add dieginmachin/brand-intake" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span>
+      <a class="btn btn-ink" href="#install">How to install <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="mwrap rv d2" id="mwrap">
+      <div class="mach" id="mach">
+        <div class="term"><div class="tbar"><i></i><i></i><i></i><span>claude · ~/studio</span></div><div class="tlog" id="tlog"></div></div>
+        <div class="bc" id="bc">
+          <div class="bch"><b id="bcn">Brand Card</b><span class="url" id="url">&nbsp;</span></div>
+          <div class="view" id="vCard">
+            <div class="grid2">
+              <div class="pane" id="pPal"><div class="lab"><span>Palette</span><span>site + Figma vars</span></div><div class="sws" id="sws"></div><i class="tick"></i></div>
+              <div class="pane" id="pType"><div class="lab"><span>Type</span><span>display · body</span></div><div class="spec" id="spec" style="font-family:Times New Roman,serif">Slow oats.<small id="specs">Times New Roman · default</small></div><i class="tick"></i></div>
+              <div class="pane" id="pVoice"><div class="lab"><span>Voice</span><span>words yes · never</span></div><div class="chips" id="chips"></div><i class="tick"></i></div>
+              <div class="pane" id="pSample"><div class="lab"><span>Would you send this?</span><span>sample line</span></div><div class="sample"><span id="samp"></span><br><span class="btnm" id="sbtn">Fill the pantry</span></div><i class="tick"></i></div>
+            </div>
+            <div class="meter2"><span>understood</span><span class="bar"><i id="m2"></i></span><b id="m2t">0%</b></div>
+          </div>
+          <div class="view off" id="vTpl"><div class="lab" style="margin-bottom:10px">Coverage · their Figma + the 250</div><div class="cov" id="cov"></div></div>
+          <div class="view off" id="vIns"><div class="insp"><div class="ref"><small>reference · a skincare launch</small></div><div class="mv"><span class="gi spark"><svg><use href="#i-spark"/></svg></span></div><div class="tgt"><span class="lab">sale · hero row</span><div id="tgt"></div></div></div></div>
+          <div class="ustamp" id="stamp">UNDERSTOOD</div>
+          <div class="cur" id="cy"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#14AE5C" stroke="#fff" stroke-width="1.5"/></svg><span style="background:#14AE5C">You</span></div>
+          <div class="cur" id="cc" style="transform:translate(560px,40px)"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#7B61FF" stroke="#fff" stroke-width="1.5"/></svg><span style="background:#7B61FF">Claude</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="why">
+  <div class="head"><span class="lab rv">The problem</span><h2 class="rv">AI met your brand <em>five minutes ago.</em></h2><p class="lede rv d1">It guesses the font, invents the voice and drops a layout that was never theirs. You fix it in feedback round two. Then again on the next brand.</p></div>
+  <div class="cards3">
+    <div class="pc3 rv"><div class="vis" id="vf"><div class="fswap"><span id="fsw" style="font-family:'Instrument Serif',serif">Aa Bb Cc</span><small id="fsl">Instrument Serif · their display face</small></div><span class="flag" id="ffl">fallback guessed</span></div><div class="tx"><h3>The wrong font, confidently.</h3><p>Web fonts that never render in inboxes, colours picked off a hover state. Nobody checked.</p></div></div>
+    <div class="pc3 rv d1"><div class="vis"><div class="vline" id="vl"></div></div><div class="tx"><h3>A voice that isn't theirs.</h3><p>"Insane deal" for a brand that has never shouted in its life. The words they'd never use, used.</p></div></div>
+    <div class="pc3 rv d2"><div class="vis"><div class="mis" id="mis"></div></div><div class="tx"><h3>Layouts from nowhere.</h3><p>A 9-product grid for a one-product brand. Their approved emails were sitting in Figma the whole time.</p></div></div>
+  </div>
+</section>
+
+<section class="sec w" id="how" style="padding-top:0">
+  <div class="head"><span class="lab rv">How it works</span><h2 class="rv">Four gates. <em>No skipping.</em></h2><p class="lede rv d1">Each gate writes a file you can read. The next one doesn't open until a human says yes to the last.</p></div>
+  <div class="gates">
+    <nav class="gnav" id="gnav">
+      <a href="#g1" data-g="0"><span class="n">1</span><span><b>Brand</b><small>elements, words, assets</small></span></a>
+      <a href="#g2" data-g="1"><span class="n">2</span><span><b>Understood?</b><small>signed at 100%</small></span></a>
+      <a href="#g3" data-g="2"><span class="n">3</span><span><b>Templates</b><small>their Figma + the 250</small></span></a>
+      <a href="#g4" data-g="3"><span class="n">4</span><span><b>Inspiration</b><small>moves, not copies</small></span></a>
+      <div class="prog"><i id="gp"></i></div>
+    </nav>
+    <div>
+      <article class="gate rv" id="g1"><div class="gh"><span class="gi pal"><svg><use href="#i-pal"/></svg></span><h3>Brand</h3></div>
+        <p>Reads the website with dembrandt and the brand's Figma for real tokens, then reads 5 sent emails for the voice. Every value keeps its source. Website guesses stay <b>Proposed</b> until a human says otherwise.</p>
+        <div class="vis"><div class="mini-term" id="t1"></div></div>
+        <ul><li>BRAND.md: the Rules File + style guide</li><li>VOICE.md: real sentences as evidence</li><li>ASSETS.md: logos, packshots, fonts by node</li><li>Inbox font fallbacks flagged</li></ul></article>
+      <article class="gate rv" id="g2"><div class="gh"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span><h3>Understood?</h3></div>
+        <p>A Brand Card you walk one section at a time: right, wrong or missing. Wrong gets fixed at the source, not on the card. Three sample lines in their voice are the real test: if you wouldn't send them, it isn't understood yet.</p>
+        <div class="vis"><div class="proof" id="t2"></div></div>
+        <ul><li>21 required fields, each signed with who and when</li><li>Below 100%, phase 3 won't start</li><li>Approved rules move into Hard or Soft</li><li>BRAND-CARD.html to share with the client</li></ul></article>
+      <article class="gate rv" id="g3"><div class="gh"><span class="gi tpl"><svg><use href="#i-tpl"/></svg></span><h3>Templates</h3></div>
+        <p>Reads the brand's approved emails from Figma and turns each into a module stack. A coverage map shows which email types are covered, thin or missing, and the matcher ranks the 250 catalog layouts for every gap.</p>
+        <div class="vis"><div class="cov2" id="t3"></div></div>
+        <ul><li>templates.json: every approved email as a stack</li><li>Coverage across 13 email types</li><li>Top 3 catalog layouts per gap, with why</li><li>Rebuilt in their rows, never copied pixels</li></ul></article>
+      <article class="gate rv" id="g4"><div class="gh"><span class="gi spark"><svg><use href="#i-spark"/></svg></span><h3>Inspiration</h3></div>
+        <p>Name 3 to 5 brands you love. It writes down the <b>move</b>, not the look: "price as a sticker on the packshot", "founder note set like a letter". Each move lands on a template row in this brand's tokens, or gets rejected by a Hard rule.</p>
+        <div class="vis"><div class="ins2" id="t4">
+          <div class="refc" style="background:linear-gradient(160deg,#dfe7d2,#a9c08e)"><small>ref 1 · a tea brand</small></div>
+          <div class="movelist" id="ml"><span>Price as a sticker on the packshot</span><span>Founder note, hand-signed</span><span>Reviews as a short strip</span><span class="rej">Neon gradient hero · breaks Hard rule</span></div>
+          <div class="refc" style="background:linear-gradient(160deg,#f3d9c4,#e2b48f)"><small>ref 2 · a skincare launch</small></div></div></div>
+        <ul><li>INSPO.md: move → template → row → tokens</li><li>Hard rules reject moves out loud</li><li>Every mapping approved by a human</li><li>Then the intake prints READY</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lib" style="padding-top:0">
+  <div class="wall2">
+    <div class="head"><span class="lab rv">The template database</span><div class="count rv" id="count">0</div><h2 class="rv d1">email layouts, <em>sorted and scored.</em></h2><p class="lede rv d2">Read from real client Figma files: welcome flows, launches, sales, founder letters, restocks. Each one is a module stack with what it fits and a score. Click a type.</p></div>
+    <div class="filt" id="filt"></div>
+    <div class="lib" id="libg"></div>
+    <p class="note">These are layouts, not client work: no names, copy, photos or links. You rebuild them in the brand's own rows and tokens.</p>
+  </div>
+</section>
+
+<section class="sec w" id="figma">
+  <div class="fig">
+    <div class="rv"><span class="lab">Requirements</span><h2 style="font-size:clamp(44px,6vw,84px);line-height:.95;margin:14px 0 18px">Yes, it needs <em>Figma.</em></h2>
+      <p class="lede" style="margin:0 0 24px">The templates live there, so the intake reads them there. It connects through the official Figma MCP server, read only. It never edits a brand's file.</p>
+      <div class="needs">
+        <div class="need"><span class="gi fig"><svg><use href="#i-fig"/></svg></span><div><b>Figma MCP connected <span class="tag req">required</span></b><span>Phase 3 reads approved emails; phase 1 pulls colour variables, logos and fonts.</span></div></div>
+        <div class="need"><span class="gi code"><svg><use href="#i-code"/></svg></span><div><b>Claude Code or the Claude app <span class="tag req">required</span></b><span>Claude Code runs everything. The app works too: you attach the website extraction yourself.</span></div></div>
+        <div class="need"><span class="gi asset"><svg><use href="#i-asset"/></svg></span><div><b>Node 18+ and Python 3 <span class="tag opt">Claude Code</span></b><span>For <code>npx dembrandt</code> and the four small scripts. No other dependencies.</span></div></div>
+        <div class="need"><span class="gi lock"><svg><use href="#i-lock"/></svg></span><div><b>No Figma yet?</b><span>Phases 1 and 2 still run from the website. Phase 3 stops and tells you what's blocked.</span></div></div>
+      </div></div>
+    <div class="canvas rv d1" id="canvas"><span class="ro"><span class="gi lock"><svg><use href="#i-lock"/></svg></span>read only</span><div class="readout" id="ro"></div>
+      <div class="cur" id="cf" style="transform:translate(40px,60px)"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#7B61FF" stroke="#fff" stroke-width="1.5"/></svg><span style="background:#7B61FF">Claude</span></div></div>
+  </div>
+</section>
+
+<section class="sec w" id="install" style="padding-top:0">
+  <div class="head"><span class="lab rv">Install</span><h2 class="rv">Two minutes. <em>Then point it at a brand.</em></h2></div>
+  <div class="inst">
+    <div class="rv"><div class="tabs" id="tabs"><button class="on" data-t="code">Claude Code</button><button data-t="app">Claude app</button></div>
+      <div class="steps" id="s-code">
+        <div class="stp2"><span class="n">1</span><div><b>Add the marketplace</b><span class="cmd"><code><span class="p">/plugin</span> marketplace add dieginmachin/brand-intake</code><button class="cp" data-copy="/plugin marketplace add dieginmachin/brand-intake" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span></div></div>
+        <div class="stp2"><span class="n">2</span><div><b>Install the skill</b><span class="cmd"><code><span class="p">/plugin</span> install brand-intake@brand-intake</code><button class="cp" data-copy="/plugin install brand-intake@brand-intake" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span></div></div>
+        <div class="stp2"><span class="n">3</span><div><b>Connect Figma</b><p>Add the official Figma MCP server in Claude Code and sign in. The skill checks the connection before phase 3.</p></div></div>
+        <div class="stp2"><span class="n">4</span><div><b>Run it on a brand</b><span class="cmd"><code>brand intake for fernhill.com, emails in Figma</code><button class="cp" data-copy="Run brand intake for <brand website>. Their emails are in Figma: <figma link>" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span></div></div>
+      </div>
+      <div class="steps" id="s-app" hidden>
+        <div class="stp2"><span class="n">1</span><div><b>Download the skill zip</b><p>From the repo's Releases page: <code>brand-intake.zip</code>.</p></div></div>
+        <div class="stp2"><span class="n">2</span><div><b>Upload it in Settings › Capabilities › Skills</b><p>Turn on the Figma connector in the same place.</p></div></div>
+        <div class="stp2"><span class="n">3</span><div><b>Attach the website extraction</b><p>The app can't run <code>npx</code>. Run <code>npx dembrandt &lt;url&gt; --save-output</code> once on your computer and attach the JSON.</p></div></div>
+        <div class="stp2"><span class="n">4</span><div><b>Say "brand intake"</b><p>It walks the four gates with you in the chat.</p></div></div>
+      </div></div>
+    <div class="tree rv d1" id="tree">
+      <div class="f"><i>~/studio/</i>brands/fernhill/</div>
+      <div class="f">&nbsp;&nbsp;BRAND.md <i>· rules + style</i></div>
+      <div class="f">&nbsp;&nbsp;VOICE.md <i>· words, with quotes</i></div>
+      <div class="f">&nbsp;&nbsp;ASSETS.md <i>· by Figma node</i></div>
+      <div class="f">&nbsp;&nbsp;BRAND-CARD.html <i>· signed 100%</i></div>
+      <div class="f">&nbsp;&nbsp;templates.json <i>· 14 approved</i></div>
+      <div class="f">&nbsp;&nbsp;TEMPLATES.md <i>· coverage + picks</i></div>
+      <div class="f">&nbsp;&nbsp;INSPO.md <i>· 6 moves mapped</i></div>
+      <div class="f">&nbsp;&nbsp;INTAKE.json</div>
+      <span class="rd" id="rd">READY</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="next" style="padding-top:0">
+  <div class="next">
+    <div class="nx a rv"><div class="art" id="art1"></div><span class="lab">Free · MIT</span><h3>Brand Intake</h3><p>The four gates, the scripts, the Brand Card and the 250 layouts. Fork it, change it, use it on every client.</p>
+      <div class="cta-row" style="justify-content:flex-start"><a class="btn btn-ink" href="%%REPO_URL%%" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg>Get it on GitHub</a></div></div>
+    <div class="nx b rv d1"><div class="art" id="art2"></div><span class="soon"><span class="live"></span>the next step</span><h3 style="margin-top:12px">Email Studio</h3><p>Brand understood. Now a crew of Claude agents designs the emails in Figma from those approved rows, and a Reviewer checks every one before you see it.</p>
+      <a class="btn btn-go" href="%%STUDIO_URL%%" style="align-self:flex-start">See the Studio <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sec w" id="faq" style="padding-top:0">
+  <div class="head"><h2 class="rv" style="font-size:clamp(40px,5vw,64px)">Questions</h2></div>
+  <div class="faq rv">
+    <details><summary>Is it really free?</summary><p>Yes. MIT licence. Use it on your own brands and your clients', fork it, ship it inside your own tools.</p></details>
+    <details><summary>What does "understood at 100%" mean?</summary><p>21 required fields (palette, type, button, logo, photo style, voice, words yes and never, CTA verbs, sign-off, products) plus three sample lines. Each one has a source and a human "right" with a name and a date. Below 100%, the templates phase doesn't start. It's a checklist you can audit, not a promise.</p></details>
+    <details><summary>Do I need Figma?</summary><p>For the templates phase, yes: it reads the brand's approved emails there through the official Figma MCP server, read only. Phases 1 and 2 run from the website alone.</p></details>
+    <details><summary>Are the 250 templates someone's client work?</summary><p>They're layouts: module stacks like "hero photo with title, story, 2x2 product grid, reviews, footer", with the email type, what it fits and a score. No brand names, copy, photos or Figma links ship in the repo.</p></details>
+    <details><summary>Does it work in the Claude app?</summary><p>Yes. Upload the skill zip and turn on the Figma connector. The app can't run npx, so you attach the website extraction JSON once.</p></details>
+    <details><summary>Only emails?</summary><p>Phases 1, 2 and 4 work for any brand work. The template catalog and coverage map are email-first for now.</p></details>
+  </div>
+</section>
+</main>
+<footer>Brand Intake · open source by Hall Of Templates · MIT</footer>
+<nav class="dock" id="dock"><a href="#how">How it works</a><a href="#lib">250 layouts</a><a href="#install">Install</a></nav>
+<div class="peek" id="peek"></div>
+
+<script>
+%%JS%%
+var CAT=%%CATALOG%%;
+var LBL={welcome:'Welcome',cart:'Cart',browse:'Browse','post-purchase':'Post-purchase',winback:'Winback',launch:'Launch',sale:'Sale',educational:'Educational',letter:'Letter',newsletter:'Newsletter',restock:'Restock',gift:'Gift',reviews:'Reviews',other:'Other'};
+var ANS={};try{ANS=JSON.parse(keep('bi-answers')||'{}')}catch(e){}
+/* copy buttons */
+$$('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()});b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1400)})});
+/* personal hello */
+if(ANS.name){$('#hellot').textContent='Welcome in, '+ANS.name+'. The repo is on its way to your inbox.'}
+/* loader */
+function start(){document.body.classList.add('ready');var w=$$('#frase .t, #frase .gi');w.forEach(function(el,i){setTimeout(function(){el.classList.add('vivo')},250+i*120)});setTimeout(function(){$('#dock').classList.add('in')},1400);reveals()}
+(function(){var ld=$('#ld');var from=store('bi-intro');var seen=store('bi-ld');
+  if(RM||(seen&&from!=='optin')){ld.remove();start();return}
+  store('bi-ld','1');store('bi-intro','');
+  var t=(from==='optin'&&ANS.name)?('Welcome in, '+ANS.name+'.'):'Meet the brand.';
+  t.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?' ':c;s.style.animationDelay=(.5+i*.05)+'s';$('#ldh').appendChild(s)});
+  var done=false;function out(){if(done)return;done=true;ld.classList.add('out');start();setTimeout(function(){ld.remove()},1100)}
+  $('#ldskip').onclick=out;addEventListener('keydown',function(e){if(e.key==='Escape')out()});setTimeout(out,3400)})();
+/* machine: scale */
+var mach=$('#mach'),mw=$('#mwrap'),SC=1;function fit(){SC=Math.min(1,mw.clientWidth/1120);mach.style.transform='scale('+SC+')';mw.style.height=(640*SC)+'px'}fit();addEventListener('resize',fit);
+function at(el,cur,dx,dy){var b=$('#bc').getBoundingClientRect(),r=el.getBoundingClientRect();cur.style.transform='translate('+((r.left-b.left)/SC+(dx||r.width/SC/2))+'px,'+((r.top-b.top)/SC+(dy||r.height/SC/2))+'px)'}
+function clickAt(cur){var m=/translate\(([-\d.]+)px,\s*([-\d.]+)px/.exec(cur.style.transform);if(!m)return;var c=document.createElement('i');c.className='click';c.style.left=m[1]+'px';c.style.top=m[2]+'px';$('#bc').appendChild(c);setTimeout(function(){c.remove()},500)}
+var tl=$('#tlog');function log(cls,txt){var d=document.createElement('div');d.className=cls;d.textContent=txt;tl.appendChild(d);while(tl.children.length>17)tl.firstChild.remove();return d}
+async function typeLog(txt,vivo){var d=log('u','');var c=document.createElement('span');c.className='caret';for(var i=0;i<txt.length;i++){if(!vivo())return;d.textContent=txt.slice(0,i+1);d.appendChild(c);await wait(28)}c.remove()}
+var PAL=[['#2F5D46','primary'],['#E9B44C','accent'],['#FBF7EE','paper'],['#1D2420','ink'],['#C9643B','clay']];
+var COVT=[['welcome','c'],['cart','t'],['browse','g'],['post-purchase','c'],['winback','g'],['launch','c'],['sale','g'],['educational','t'],['letter','c'],['restock','g']];
+function pickLayout(cat){var x=CAT.filter(function(t){return t[0]===cat});x=x.length?x:CAT;return x[Math.floor(Math.random()*x.length)][1]}
+scene(mach,async function(vivo){
+  var cy=$('#cy'),cc=$('#cc');tl.innerHTML='';$('#sws').innerHTML='';$('#chips').innerHTML='';$('#samp').textContent='';$('#sbtn').style.opacity=0;$('#url').innerHTML='&nbsp;';$('#bcn').textContent='Brand Card';
+  $$('.pane').forEach(function(p){p.classList.remove('ok')});$('#m2').style.width='0';$('#m2t').textContent='0%';$('#stamp').classList.remove('hit');
+  var sp=$('#spec');sp.style.fontFamily='Times New Roman,serif';$('#specs').textContent='Times New Roman · default';
+  $('#vCard').classList.remove('off');$('#vTpl').classList.add('off');$('#vIns').classList.add('off');cy.style.transform='translate(700px,620px)';
+  await typeLog('brand intake for fernhill.com, emails in Figma',vivo);if(!vivo())return;
+  log('m','figma whoami ✓ connected');await wait(300);
+  log('v','phase 1 · npx dembrandt fernhill.com');var u='fernhill.com';for(var i=0;i<u.length;i++){$('#url').textContent=u.slice(0,i+1);await wait(30)}
+  at($('#pPal'),cc);
+  for(var j=0;j<PAL.length;j++){if(!vivo())return;var s=document.createElement('div');s.innerHTML='<i style="background:'+PAL[j][0]+'"></i><small>'+PAL[j][1]+'</small>';$('#sws').appendChild(s);var ii=s.firstChild;requestAnimationFrame(function(x){return function(){x.classList.add('in')}}(ii));log('m','  '+PAL[j][1].padEnd(8)+PAL[j][0]);await wait(260)}
+  at($('#pType'),cc);await wait(500);log('v','  figma vars › display: Fraunces → Instrument Serif');
+  sp.style.fontFamily="'Instrument Serif',serif";$('#specs').textContent='Instrument Serif · Figtree · inbox: Georgia';await wait(500);
+  log('v','  reading 5 sent emails for voice');at($('#pVoice'),cc);
+  var W=[['small batch',0],['slow',0],['pantry',0],['cheap',1],['hurry',1],['Fill the pantry',0]];for(var k=0;k<W.length;k++){if(!vivo())return;var c=document.createElement('span');if(W[k][1])c.className='no';c.textContent=W[k][0];$('#chips').appendChild(c);(function(x){requestAnimationFrame(function(){x.classList.add('in')})})(c);await wait(220)}
+  at($('#pSample'),cc);var ln='Slow oats, made in small batches.';for(var q=0;q<ln.length;q++){$('#samp').textContent=ln.slice(0,q+1);await wait(26)}$('#sbtn').style.opacity=1;
+  log('g','phase 1 ✓ 20/20 fields sourced');await wait(300);log('y','phase 2 · walk the Brand Card with you');cc.style.transform='translate(560px,40px)';
+  var P=['#pPal','#pType','#pVoice','#pSample'];
+  for(var p=0;p<P.length;p++){if(!vivo())return;at($(P[p]),cy,null,24);await wait(950);clickAt(cy);$(P[p]).classList.add('ok');var pc=[30,58,81,100][p];$('#m2').style.width=pc+'%';$('#m2t').textContent=pc+'%';log('g','  '+['palette','type','voice','sample lines'][p]+' · confirmed by you');await wait(380)}
+  $('#stamp').classList.add('hit');cy.style.transform='translate(700px,620px)';await wait(1500);if(!vivo())return;$('#stamp').classList.remove('hit');
+  log('v','phase 3 · figma get_metadata · 14 approved emails');$('#vCard').classList.add('off');$('#vTpl').classList.remove('off');$('#bcn').textContent='Templates';
+  var cov=$('#cov');cov.innerHTML='';COVT.forEach(function(c,i){var d=document.createElement('div');d.className='cell '+c[1];d.innerHTML='<span>'+LBL[c[0]]+'</span>';if(c[1]==='g'){var s=document.createElement('div');s.className='slot';d.appendChild(s)}else d.appendChild(skel(pickLayout(c[0]),i));var st=document.createElement('span');st.className='st';st.textContent=c[1]==='c'?'covered':c[1]==='t'?'thin':'gap';d.appendChild(st);cov.appendChild(d)});
+  await wait(900);log('m','  gaps: browse, winback, sale, restock');log('v','  match_templates.py --top 3');
+  var gaps=$$('.cell.g',cov);for(var g=0;g<gaps.length;g++){if(!vivo())return;at(gaps[g],cc);await wait(700);var sl=$('.slot',gaps[g]);var nk=skel(pickLayout(COVT.filter(function(c){return c[1]==='g'})[g][0]),g+3);nk.style.cssText+='transform:scale(.3);opacity:0';sl.replaceWith(nk);requestAnimationFrame(function(x){return function(){x.style.transform='';x.style.opacity=1}}(nk));gaps[g].classList.add('fill');$('.st',gaps[g]).textContent='picked';log('g','  '+LBL[COVT.filter(function(c){return c[1]==='g'})[g][0]].toLowerCase()+' ← catalog layout');await wait(300)}
+  await wait(900);if(!vivo())return;
+  log('v','phase 4 · inspiration → moves');$('#vTpl').classList.add('off');$('#vIns').classList.remove('off');$('#bcn').textContent='Inspiration';
+  var tg=$('#tgt');tg.innerHTML='';var sk=skel('HEADER › HERO-PHOTO › TITLE › PRODUCT-GRID › CTA › FOOTER',2);tg.appendChild(sk);
+  var chip=document.createElement('span');chip.className='mvchip';chip.textContent='price as a sticker';$('#vIns').appendChild(chip);chip.style.transform='translate(60px,150px)';chip.style.opacity=0;await wait(300);chip.style.opacity=1;await wait(600);
+  chip.style.transform='translate(470px,120px)';await wait(1300);chip.style.opacity=0;$('.hp',sk).classList.add('st');log('g','  sale · hero row ← sticker move (brand tokens)');
+  await wait(600);log('g','READY · brands/fernhill/');await wait(2600)});
+/* problem cards */
+scene($('#vf'),async function(vivo){var f=$('#fsw'),l=$('#fsl'),fl=$('#ffl');f.style.fontFamily="'Instrument Serif',serif";l.textContent='Instrument Serif · their display face';fl.style.opacity=0;await wait(1600);if(!vivo())return;f.style.fontFamily='Arial,sans-serif';l.textContent='Arial · what the inbox showed';fl.style.opacity=1;await wait(1800)});
+scene($('#vl'),async function(vivo){var v=$('#vl');v.innerHTML='';var a='INSANE DEAL!!! Hurry 🔥';for(var i=0;i<a.length;i++){if(!vivo())return;v.textContent=a.slice(0,i+1);await wait(45)}await wait(700);v.innerHTML='<s>'+a+'</s>';await wait(900);var b='A slow morning, 20% lighter.';v.innerHTML='<s style="opacity:.35;font-size:.6em">'+a+'</s><br>';var sp=document.createElement('span');v.appendChild(sp);for(var j=0;j<b.length;j++){if(!vivo())return;sp.textContent=b.slice(0,j+1);await wait(35)}await wait(1800)});
+scene($('#mis'),async function(vivo){var m=$('#mis');m.innerHTML='';var a=skel('HEADER › HERO-PRODUCT › TXT-STORY › CTA › FOOTER',0),b=skel('PROMO › HEADER › PRODUCT-GRID-3UP › PRODUCT-GRID-3UP › PRODUCT-GRID-3UP › FOOTER',1);m.appendChild(a);m.appendChild(b);await wait(900);if(!vivo())return;b.classList.add('bad');await wait(1300);b.style.opacity=0;await wait(400);var c=skel('HEADER › HERO-PHOTO-TITLE › PRODUCT-CARD › REVIEW-CARD › CTA › FOOTER',4);b.replaceWith(c);c.classList.add('good');await wait(2000)});
+/* gates */
+var G=$$('.gate'),GN=$$('#gnav a');G.forEach(function(g,i){new IntersectionObserver(function(es){if(es[0].isIntersecting){GN.forEach(function(a,j){a.classList.toggle('on',j===i)});$('#gp').style.width=((i+1)*25)+'%'}},{rootMargin:'-45% 0px -45% 0px'}).observe(g)});
+scene($('#t1'),async function(vivo){var t=$('#t1');t.innerHTML='';var L=[['u','$ npx dembrandt fernhill.com --save-output'],['m','  crawling 3 pages…'],['', '<span class="tok" style="background:#2F5D46"></span>primary   #2F5D46   button bg, 14 uses'],['', '<span class="tok" style="background:#E9B44C"></span>accent    #E9B44C   badges'],['', '<span class="tok" style="background:#FBF7EE;outline:1px solid #555"></span>paper     #FBF7EE   body'],['v','  fonts: Fraunces 600 · Inter 400'],['u','$ figma get_variable_defs 12:40'],['v','  color/brand/green = #2F5D46 ✓ matches'],['v','  type/display = Fraunces → inbox: Georgia'],['g','BRAND.md written · 8 Proposed rules wait for you']];for(var i=0;i<L.length;i++){if(!vivo())return;var d=document.createElement('div');d.className=L[i][0];d.innerHTML=L[i][1];t.appendChild(d);await wait(420)}await wait(2400)});
+var PR=[['palette','#2F5D46 · #E9B44C · #FBF7EE',0],['display font','Fraunces 600',0],['photo style','studio white packshots',1,'warm daylight flatlays, linen'],['words never','cheap · hurry · insane',0],['sample CTA','"Fill the pantry"',0]];
+scene($('#t2'),async function(vivo){var t=$('#t2');t.innerHTML='';PR.forEach(function(p){var r=document.createElement('div');r.className='prow';r.innerHTML='<b>'+p[0]+'</b><span class="val">'+p[1]+'</span><span class="yn"><span>right</span><span>wrong</span></span>';t.appendChild(r)});var m=document.createElement('div');m.className='pmeter';m.innerHTML='<span>understood</span><span class="bar"><i></i></span><b>0%</b>';t.appendChild(m);var rows=$$('.prow',t);
+  for(var i=0;i<rows.length;i++){if(!vivo())return;await wait(650);var y=$$('.yn span',rows[i]);if(PR[i][2]){y[1].classList.add('no');await wait(900);$('.val',rows[i]).textContent=PR[i][3];$('.val',rows[i]).classList.add('fix');y[1].classList.remove('no');await wait(500)}y[0].classList.add('ok');var pc=Math.round((i+1)/rows.length*100);$('i',m).style.width=pc+'%';$('b',m).textContent=pc+'%'}await wait(2600)});
+var C3=[['welcome','c'],['cart','c'],['browse','g'],['post-purchase','t'],['winback','g'],['launch','c'],['sale','g'],['educational','c'],['letter','t'],['restock','g'],['gift','g'],['reviews','c']];
+scene($('#t3'),async function(vivo){var t=$('#t3');t.innerHTML='';C3.forEach(function(c,i){var d=document.createElement('div');d.className='cell '+c[1];d.innerHTML='<span>'+LBL[c[0]]+'</span>';if(c[1]==='g'){var s=document.createElement('div');s.className='slot';d.appendChild(s)}else d.appendChild(skel(pickLayout(c[0]),i));var st=document.createElement('span');st.className='st';st.textContent=c[1]==='c'?'covered':c[1]==='t'?'thin':'gap';d.appendChild(st);t.appendChild(d)});
+  var gaps=$$('.cell.g',t);await wait(900);for(var i=0;i<gaps.length;i++){if(!vivo())return;var sl=$('.slot',gaps[i]);var k=skel(pickLayout(C3.filter(function(c){return c[1]==='g'})[i][0]),i+2);k.style.cssText+='transform:translateY(-120px) scale(.4);opacity:0';sl.replaceWith(k);await wait(30);k.style.transform='';k.style.opacity=1;gaps[i].classList.add('fill');$('.st',gaps[i]).textContent='picked';await wait(520)}await wait(2600)});
+scene($('#t4'),async function(vivo){var s=$$('#ml span');s.forEach(function(x){x.classList.remove('in')});for(var i=0;i<s.length;i++){if(!vivo())return;await wait(700);s[i].classList.add('in')}await wait(3000)});
+/* library */
+(function(){var lib=$('#libg'),f=$('#filt'),peek=$('#peek');var counts={};CAT.forEach(function(t){counts[t[0]]=(counts[t[0]]||0)+1});
+  var cats=['all'].concat(Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}));
+  cats.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=(c==='all'?'All':(LBL[c]||c))+'<b>'+(c==='all'?CAT.length:counts[c])+'</b>';if(!i)b.className='on';b.onclick=function(){$$('button',f).forEach(function(x){x.classList.remove('on')});b.classList.add('on');var n=0;$$('.sk',lib).forEach(function(k){var show=c==='all'||k.dataset.c===c;k.classList.toggle('hide',!show);k.classList.remove('pop');if(show){void k.offsetWidth;k.style.animationDelay=Math.min(n++,40)*12+'ms';k.classList.add('pop')}})};f.appendChild(b)});
+  CAT.forEach(function(t,i){var k=skel(t[1],i);k.dataset.c=t[0];k.dataset.i=i;lib.appendChild(k)});
+  lib.addEventListener('mousemove',function(e){var k=e.target.closest('.sk');if(!k){peek.style.opacity=0;return}var t=CAT[+k.dataset.i];peek.innerHTML='<b>'+(t[4]||'T'+(+k.dataset.i+1))+' · '+(LBL[t[0]]||t[0])+(t[3]?' · '+t[3]:'')+'</b>'+t[1].replace(/ › /g,' › ')+(t[2]?'<br><i style="color:#4b4741">fits: '+t[2]+'</i>':'');peek.style.left=Math.min(e.clientX+16,innerWidth-316)+'px';peek.style.top=(e.clientY+16)+'px';peek.style.opacity=1});
+  lib.addEventListener('mouseleave',function(){peek.style.opacity=0});
+  once($('#count'),function(el){var n=0,T=CAT.length;var t=setInterval(function(){n+=Math.max(1,Math.ceil((T-n)/10));if(n>T)n=T;el.textContent=n;if(n>=T)clearInterval(t)},40)});
+  var a1=$('#art1'),a2=$('#art2');for(var i=0;i<3;i++){var s=skel(CAT[(i*37)%CAT.length][1],i);s.style.animationDelay=(-i*2)+'s';a1.appendChild(s);var s2=skel(CAT[(i*53+7)%CAT.length][1],i+3);s2.style.animationDelay=(-i*3)+'s';a2.appendChild(s2)}})();
+/* figma canvas */
+(function(){var cv=$('#canvas');var F=[];for(var i=0;i<6;i++){var fr=document.createElement('div');fr.className='fr';fr.style.left=(6+(i%3)*33)+'%';fr.style.top=(60+Math.floor(i/3)*180)+'px';fr.innerHTML='<small>'+['Welcome 1','Launch · Mar','BFCM · v3','Restock','Founder note','Cart 2'][i]+'</small>';fr.appendChild(skel(CAT[(i*41+5)%CAT.length][1],i));cv.appendChild(fr);F.push(fr)}
+  var cur=$('#cf'),ro=$('#ro');
+  scene(cv,async function(vivo){for(var i=0;i<F.length;i++){if(!vivo())return;var r=F[i].getBoundingClientRect(),b=cv.getBoundingClientRect();cur.style.transform='translate('+(r.left-b.left+70)+'px,'+(r.top-b.top+50)+'px)';await wait(900);F.forEach(function(f){f.classList.remove('sel')});F[i].classList.add('sel');var t=CAT[(i*41+5)%CAT.length];ro.innerHTML='<span style="color:#b6a6ff">get_metadata</span> '+F[i].firstChild.textContent+'<br>'+t[1].split(' › ').slice(0,4).join(' › ')+'…<br><span style="color:#6be3a9">✓ '+(LBL[t[0]]||t[0]).toLowerCase()+' · stack saved</span>';await wait(900)}})})();
+/* install tabs + tree */
+$$('#tabs button').forEach(function(b){b.onclick=function(){$$('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});$('#s-code').hidden=b.dataset.t!=='code';$('#s-app').hidden=b.dataset.t!=='app'}});
+once($('#tree'),async function(t){var f=$$('.f',t);for(var i=0;i<f.length;i++){f[i].classList.add('in');await wait(260)}$('#rd').classList.add('in')},.3);
+/* dock hides on the next/footer */
+new IntersectionObserver(function(es){$('#dock').classList.toggle('away',es[0].isIntersecting)},{threshold:.2}).observe($('#next'));
+</script>
+</body>

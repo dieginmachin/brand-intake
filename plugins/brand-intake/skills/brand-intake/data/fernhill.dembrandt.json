@@ -1,0 +1,43 @@
+{
+  "_note": "Made-up example in dembrandt's JSON shape for the fictional brand Fernhill Outfitters. Not a real extraction, not a real site.",
+  "url": "https://fernhill.example/",
+  "extractedAt": "2026-09-01T10:00:00.000Z",
+  "meta": {"dembrandtVersion": "0.39.2", "requestedUrl": "https://fernhill.example"},
+  "siteName": "Fernhill Outfitters",
+  "logo": {"url": "https://fernhill.example/logo.svg"},
+  "colors": {
+    "semantic": {"background": "rgb(244, 239, 230)", "text": "rgb(29, 31, 28)", "primary": "rgb(47, 74, 58)", "accent": "#6b7f4e"},
+    "palette": [
+      {"color": "rgb(244, 239, 230)", "normalized": "#f4efe6", "count": 140, "confidence": "high", "role": "surface"},
+      {"color": "rgb(29, 31, 28)", "normalized": "#1d1f1c", "count": 120, "confidence": "high", "role": "text"},
+      {"color": "rgb(47, 74, 58)", "normalized": "#2f4a3a", "count": 64, "confidence": "high", "role": "primary"},
+      {"color": "rgb(232, 228, 221)", "normalized": "#e8e4dd", "count": 40, "confidence": "medium", "role": "surface"},
+      {"color": "rgb(107, 127, 78)", "normalized": "#6b7f4e", "count": 18, "confidence": "medium", "role": "accent"}
+    ],
+    "cssVariables": {"--forest": {"value": "#2f4a3a", "hex": "#2f4a3a"}, "--cream": {"value": "#f4efe6", "hex": "#f4efe6"}, "--moss": {"value": "#6b7f4e", "hex": "#6b7f4e"}}
+  },
+  "typography": {
+    "styles": [
+      {"context": "display", "count": 6, "family": "Work Sans", "size": "48px (3.00rem)", "weight": 600, "lineHeight": "1.05", "spacing": "-0.96px", "transform": null},
+      {"context": "heading-2", "count": 9, "family": "Work Sans", "size": "28px (1.75rem)", "weight": 600, "lineHeight": "1.15", "spacing": null, "transform": null},
+      {"context": "body", "count": 40, "family": "Work Sans", "size": "16px (1.00rem)", "weight": 400, "lineHeight": "1.55", "spacing": null, "transform": null},
+      {"context": "caption", "count": 22, "family": "Work Sans", "size": "12px (0.75rem)", "weight": 400, "lineHeight": "1.4", "spacing": "0.6px", "transform": "uppercase"},
+      {"context": "ui", "count": 8, "family": "Work Sans", "size": "14px (0.88rem)", "weight": 600, "lineHeight": "1", "spacing": "0.4px", "transform": "uppercase"}
+    ],
+    "sources": {"googleFonts": ["Work Sans"], "customFonts": []}
+  },
+  "spacing": {"commonValues": [{"px": "8px", "count": 30}, {"px": "16px", "count": 44}, {"px": "24px", "count": 38}, {"px": "48px", "count": 12}]},
+  "borderRadius": {"values": [{"value": "2px", "count": 20}, {"value": "999px", "count": 6}]},
+  "components": {
+    "buttons": [{"states": {"default": {"backgroundColor": "rgb(47, 74, 58)", "color": "rgb(244, 239, 230)", "padding": "14px 28px", "borderRadius": "2px", "fontSize": "14px", "fontWeight": "600", "border": "0px none"}, "hover": {"backgroundColor": "rgb(29, 31, 28)"}}}],
+    "links": [{"color": "rgb(29, 31, 28)", "textDecoration": "underline", "states": {"hover": {"color": "rgb(47, 74, 58)", "textDecoration": "none"}}}],
+    "badges": {"all": [{"backgroundColor": "rgb(107, 127, 78)", "color": "rgb(244, 239, 230)", "borderRadius": "999px"}]}
+  },
+  "motion": {
+    "durations": [{"value": "0.2s", "ms": 200, "count": 30}, {"value": "0.4s", "ms": 400, "count": 8}],
+    "easings": [{"value": "ease-out", "type": "keyword", "count": 26}],
+    "animations": [],
+    "interactiveDeltas": [{"tag": "a", "pattern": "color-shift"}]
+  },
+  "breakpoints": [{"px": "640px"}, {"px": "1024px"}]
+}

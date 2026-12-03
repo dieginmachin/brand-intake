@@ -1,0 +1,257 @@
+{
+  "brand": "Fernhill",
+  "slug": "fernhill",
+  "website": "https://fernhill.example",
+  "figma": {
+    "state": "connected",
+    "emails_file": "<sample>",
+    "brand_file": null
+  },
+  "traits": {
+    "industry": "food",
+    "products": "few",
+    "photo_led": true,
+    "text_led": false,
+    "lang": "en"
+  },
+  "phase1": {
+    "palette.primary": {
+      "value": "#2F5D46",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "palette.secondary": {
+      "value": "#E9B44C",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "palette.background": {
+      "value": "#FBF7EE",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "palette.text": {
+      "value": "#1D2420",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "type.display": {
+      "value": "Fraunces",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "type.body": {
+      "value": "Inter",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "type.email_fallback": {
+      "value": "Georgia / Arial",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "button.shape": {
+      "value": "pill",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "button.colour": {
+      "value": "#2F5D46",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "logo.light": {
+      "value": "Figma 2:14",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "logo.dark": {
+      "value": "Figma 2:15",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "photo.style": {
+      "value": "warm daylight flatlays, linen, hands in frame",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "voice.greeting": {
+      "value": "Morning, friend.",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "voice.person": {
+      "value": "we to you",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "voice.length": {
+      "value": "short, 6 to 12 words",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "voice.words_yes": {
+      "value": [
+        "small batch",
+        "slow",
+        "pantry"
+      ],
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "voice.words_no": {
+      "value": [
+        "cheap",
+        "hurry",
+        "insane"
+      ],
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "voice.cta_verbs": {
+      "value": [
+        "Fill the pantry",
+        "Taste it"
+      ],
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "voice.signoff": {
+      "value": "From our kitchen, Fernhill",
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    },
+    "assets.products": {
+      "value": [
+        "Oat Jar 2:40",
+        "Honey 2:41"
+      ],
+      "source": "sample extraction (data/fernhill.dembrandt.json)"
+    }
+  },
+  "samples": {
+    "subject": "The pantry's full again",
+    "headline": "Slow oats, made in small batches.",
+    "cta": "Fill the pantry",
+    "not_us": [
+      "INSANE DEAL ends tonight!!!",
+      "Cheap oats, hurry"
+    ]
+  },
+  "proof": {
+    "palette.primary": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "palette.secondary": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "palette.background": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "palette.text": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "type.display": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "type.body": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "type.email_fallback": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "button.shape": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "button.colour": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "logo.light": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "logo.dark": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "photo.style": {
+      "state": "wrong",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "voice.greeting": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "voice.person": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "voice.length": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "voice.words_yes": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "voice.words_no": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "voice.cta_verbs": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "voice.signoff": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "assets.products": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    },
+    "samples": {
+      "state": "confirmed",
+      "by": "sample",
+      "at": "2026-12-03"
+    }
+  },
+  "templates": {
+    "own": [
+      {
+        "mods": [
+          "HERO-PHOTO-TITLE",
+          "TXT-STORY",
+          "PRODUCT-GRID-2x2",
+          "FOOTER"
+        ]
+      }
+    ],
+    "coverage": {
+      "welcome": "covered",
+      "sale": "gap",
+      "restock": "thin"
+    },
+    "needed": [
+      "welcome",
+      "sale",
+      "restock"
+    ],
+    "picks": []
+  },
+  "inspo": {
+    "refs": [],
+    "moves": [],
+    "state": "open"
+  }
+}

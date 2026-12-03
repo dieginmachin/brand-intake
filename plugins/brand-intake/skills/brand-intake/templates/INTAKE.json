@@ -1,0 +1,33 @@
+{
+  "brand": "<Brand>",
+  "slug": "<slug>",
+  "website": "<url>",
+  "figma": { "state": "connected | missing", "emails_file": null, "brand_file": null },
+  "traits": { "industry": null, "products": "1 | few | many", "photo_led": null, "text_led": null, "lang": "en" },
+  "phase1": {
+    "palette.primary":   { "value": null, "source": null },
+    "palette.secondary": { "value": null, "source": null },
+    "palette.background":{ "value": null, "source": null },
+    "palette.text":      { "value": null, "source": null },
+    "type.display":      { "value": null, "source": null },
+    "type.body":         { "value": null, "source": null },
+    "type.email_fallback":{ "value": null, "source": null },
+    "button.shape":      { "value": null, "source": null },
+    "button.colour":     { "value": null, "source": null },
+    "logo.light":        { "value": null, "source": null },
+    "logo.dark":         { "value": null, "source": null },
+    "photo.style":       { "value": null, "source": null },
+    "voice.greeting":    { "value": null, "source": null },
+    "voice.person":      { "value": null, "source": null },
+    "voice.length":      { "value": null, "source": null },
+    "voice.words_yes":   { "value": [],   "source": null },
+    "voice.words_no":    { "value": [],   "source": null },
+    "voice.cta_verbs":   { "value": [],   "source": null },
+    "voice.signoff":     { "value": null, "source": null },
+    "assets.products":   { "value": [],   "source": null }
+  },
+  "samples": { "subject": null, "headline": null, "cta": null, "not_us": [] },
+  "proof": {},
+  "templates": { "own": [], "coverage": {}, "needed": [], "picks": [] },
+  "inspo": { "refs": [], "moves": [], "state": "open" }
+}
