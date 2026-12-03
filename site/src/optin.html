@@ -22,7 +22,7 @@
 .qhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .qback{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);box-shadow:0 0 0 1px var(--glass-line),0 2px 6px rgba(15,23,42,.08);cursor:pointer;display:grid;place-items:center;flex:none;visibility:hidden}
 .qback svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;transform:rotate(180deg)}
-.qbar{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qbar{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .qbar i{height:4px;border-radius:9px;background:rgba(18,17,16,.12);overflow:hidden;position:relative}
 .qbar i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .qbar i.on::after{transform:scaleX(1)}
@@ -41,6 +41,11 @@
 .fld input{width:100%;padding:15px 16px;border-radius:14px;border:0;background:var(--card);font:500 16px var(--sans);color:var(--ink);box-shadow:0 0 0 1px var(--glass-line),inset 0 1px 2px rgba(15,23,42,.06);outline:none;transition:box-shadow .2s}
 .fld input:focus{box-shadow:0 0 0 2px var(--purple),0 0 0 6px rgba(123,97,255,.18)}
 .go{width:100%;margin-top:4px}
+.skipq{display:block;margin:14px auto 0;background:none;border:0;font:500 14px var(--sans);color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.skipq:hover{color:var(--ink)}
+.flowwrap{max-width:1240px;margin:64px auto 0;padding-inline:var(--gut)}
+.flowwrap .t{text-align:center;display:grid;gap:10px;justify-items:center;margin-bottom:26px}
+.flowwrap h3{font-size:clamp(30px,4vw,48px);line-height:1}
 .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .3s var(--spring)}
 .go:hover svg{transform:translateX(4px)}
 .fine{font-size:12.5px;color:var(--ink2);text-align:center;margin:12px 0 0}
@@ -133,7 +138,7 @@
       <span class="gi fig"   style="--x:140px;--y:22px;--z:44px;--r:10deg;--b:.6px;--d:.5s"><svg><use href="#i-fig"/></svg></span>
       <span class="gi spark" style="--x:210px;--y:44px;--z:34px;--r:16deg;--b:2px;--d:.58s"><svg><use href="#i-spark"/></svg></span>
     </div>
-    <div class="laurel fade f1"><svg><use href="#laurel"/></svg><span>Free Claude skill<small>open source · MIT</small></span><svg style="transform:scaleX(-1)"><use href="#laurel"/></svg></div>
+    <div class="laurel fade f1"><svg><use href="#laurel"/></svg><span>Free GitHub repo<small>a Claude skill you can copy · MIT</small></span><svg style="transform:scaleX(-1)"><use href="#laurel"/></svg></div>
 
     <div id="intro" style="display:grid;gap:18px;justify-items:center">
       <h1 class="hero-h" id="hh"><span class="wd">Your</span> <span class="wd">AI</span> <span class="wd">has</span> <span class="wd">never</span> <span class="wd">met</span> <span class="wd">your</span> <span class="wd"><em>brand.</em></span></h1>
@@ -141,11 +146,12 @@
     </div>
 
     <form class="quiz fade f3" id="quiz" novalidate>
-      <div class="qhead" id="qhead" hidden><button class="qback" type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button><div class="qbar"><i></i><i></i><i></i><i></i></div><span class="qn" id="qn">1 / 4</span></div>
+      <div class="qhead" id="qhead" hidden><button class="qback" type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button><div class="qbar"><i></i><i></i><i></i><i></i><i></i></div><span class="qn" id="qn">1 / 5</span></div>
 
       <div class="q act" data-q="0">
         <h2>Do you design for brands in Figma?</h2>
         <div class="opts"><button type="button" class="opt c" data-v="yes">Yes</button><button type="button" class="opt c" data-v="not yet">Not yet</button></div>
+        <button type="button" class="skipq" id="skipq">Skip the questions, just send me the repo</button>
       </div>
       <div class="q" data-q="1"><span class="hint">Let's set up your intake.</span>
         <h2>What do you design for them?</h2>
@@ -169,26 +175,28 @@
           <button type="button" class="opt" data-v="layouts"><span class="gi tpl"><svg><use href="#i-tpl"/></svg></span>Layouts don't fit the brand</button>
           <button type="button" class="opt" data-v="references"><span class="gi spark"><svg><use href="#i-spark"/></svg></span>References get copied, not adapted</button></div>
       </div>
-      <div class="q" data-q="4" id="qform">
-        <h2>Your intake is ready. Where do we send the repo?</h2>
+      <div class="q" data-q="4" id="qname"><span class="hint">The repo is free. Two quick things.</span>
+        <h2>First, what should we call you?</h2>
         <label class="fld"><input id="fn" name="first_name" data-cf-element="first-name" autocomplete="given-name" placeholder="First name" required></label>
+        <button class="btn btn-ink go" type="button" id="nextn">Next <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="q" data-q="5" id="qform">
+        <h2 id="qeh">Where do we send the repo?</h2>
         <label class="fld"><input id="em" name="email" type="email" data-cf-element="email" autocomplete="email" placeholder="Email" required></label>
-        <button class="btn btn-ink go" type="submit">Send me the skill <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
-        <p class="fine">One email with the repo and the install steps. Unsubscribe anytime.</p>
+        <button class="btn btn-ink go" type="submit" id="gosub">Send me the repo <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+        <p class="fine">One email with the GitHub link and the install steps. Unsubscribe anytime.</p>
       </div>
     </form>
-    <div class="checks fade f4"><span class="chk"><i></i>100% free</span><span class="chk"><i></i>MIT licensed</span><span class="chk"><i></i>Installs in 2 min</span></div>
+    <div class="checks fade f4"><span class="chk"><i></i>Free GitHub repo</span><span class="chk"><i></i>MIT: copy it, fork it</span><span class="chk"><i></i>Installs in 2 min</span></div>
   </div>
 </section>
 
 <section class="wall" id="wall">
   <div class="t"><span class="lab">Inside the repo</span><h3><span class="big" id="cnt">0</span> email layouts,<br><em>read from real Figma files.</em></h3><span class="hand">sorted by type, scored, ready to rebuild in any brand</span></div>
   <div class="rows"><div class="row" id="r1" style="--t:80s"></div><div class="row rev" id="r2" style="--t:95s"></div><div class="row" id="r3" style="--t:70s"></div></div>
-  <div class="phases">
-    <div class="ph"><span class="gi pal"><svg><use href="#i-pal"/></svg></span><b>1 · Brand</b><p>Colours, type, voice, words and assets, each with its source.</p></div>
-    <div class="ph"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span><b>2 · Understood?</b><p>A Brand Card you sign line by line. Nothing moves below 100%.</p></div>
-    <div class="ph"><span class="gi tpl"><svg><use href="#i-tpl"/></svg></span><b>3 · Templates</b><p>Their approved emails from Figma. Gaps filled from the 249.</p></div>
-    <div class="ph"><span class="gi spark"><svg><use href="#i-spark"/></svg></span><b>4 · Inspiration</b><p>Reference brands turned into moves, mapped onto your templates.</p></div>
+  <div class="flowwrap">
+    <div class="t"><span class="lab">How it moves</span><h3>From a URL to <em>ready to design.</em></h3></div>
+    %%FLOW%%
   </div>
 </section>
 </main>
@@ -218,10 +226,15 @@ requestAnimationFrame(function(){setTimeout(function(){$('#stage').classList.add
 // quiz
 var cur=0,qs=$$('.q'),bars=$$('.qbar i');
 function show(n){qs.forEach(function(q){q.classList.toggle('act',+q.dataset.q===n)});cur=n;
-  $('#qhead').hidden=n===0;$('#back').style.visibility=n>0?'visible':'hidden';$('#qn').textContent=Math.min(n,4)+' / 4';
+  $('#qhead').hidden=n===0;$('#back').style.visibility=n>0?'visible':'hidden';$('#qn').textContent=Math.min(n,5)+' / 5';
   bars.forEach(function(b,i){b.classList.toggle('on',i<n)});
   $('#intro').style.display=n===0?'grid':'none';
-  if(n===4)setTimeout(function(){$('#fn').focus({preventScroll:true})},300)}
+  if(n===4)setTimeout(function(){$('#fn').focus({preventScroll:true})},300);
+  if(n===5){var nm=$('#fn').value.trim();$('#qeh').textContent=nm?('Where do we send the repo, '+nm+'?'):'Where do we send the repo?';setTimeout(function(){$('#em').focus({preventScroll:true})},300)}}
+function nameNext(){var f=$('#fn');if(!f.value.trim()){f.reportValidity();return}A.name=f.value.trim();keep('bi-answers',JSON.stringify(A));show(5)}
+$('#nextn').addEventListener('click',nameNext);
+$('#fn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nameNext()}});
+$('#skipq').addEventListener('click',function(){A.skipped='yes';keep('bi-answers',JSON.stringify(A));show(4)});
 $$('.opt').forEach(function(o){o.addEventListener('click',function(){var q=o.closest('.q');$$('.opt',q).forEach(function(x){x.classList.remove('pick')});o.classList.add('pick');A['q'+q.dataset.q]=o.dataset.v;keep('bi-answers',JSON.stringify(A));setTimeout(function(){show(+q.dataset.q+1)},260)})});
 $('#back').addEventListener('click',function(){show(Math.max(0,cur-1))});
 // wall
@@ -232,11 +245,12 @@ once($('#wall'),function(){var n=0,T=LAYOUTS.length,el=$('#cnt');var t=setInterv
 var played=false;
 window.addEventListener('submit',function(e){
   if(e.target.id!=='quiz')return;
-  var f=e.target;if(!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}
+  var f=e.target;if(cur!==5){e.preventDefault();e.stopImmediatePropagation();if(cur===4)nameNext();return}
+  if(!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}
   if(played)return; // second pass: let the SDK take it
   e.preventDefault();e.stopImmediatePropagation();
   A.name=$('#fn').value.trim();keep('bi-answers',JSON.stringify(A));store('bi-intro','optin');
-  var r=$('.go').getBoundingClientRect();play(r.left+r.width/2,r.top+r.height/2).then(function(){played=true;
+  var r=$('#gosub').getBoundingClientRect();play(r.left+r.width/2,r.top+r.height/2).then(function(){played=true;
     if(window.CfSdk||document.querySelector('meta[name="cf-page-token"]')){f.requestSubmit?f.requestSubmit():f.submit()}
     else if(/claude\.ai/.test(NEXT)){var a=document.createElement('a');a.href=NEXT;a.target='_blank';a.rel='noopener';a.className='btn btn-go';a.textContent='Open the repo page →';a.style.cssText='position:absolute;bottom:22px;left:50%;transform:translateX(-50%)';$('#ld').appendChild(a);$('#skip').remove()}
     else if(NEXT.indexOf('%%')<0)location.href=NEXT})

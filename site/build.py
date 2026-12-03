@@ -56,6 +56,10 @@ def fill(name, mode, rows):
     js = (ROOT / "src/base.js").read_text()
     icons = (ROOT / "src/icons.svg").read_text()
     data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    if "%%FLOW%%" in src:  # the looping process visual, shared by both pages
+        src = src.replace("%%FLOW%%", (ROOT / "src/flow.html").read_text())
+        css += "\n" + (ROOT / "src/flow.css").read_text()
+        js += "\n" + (ROOT / "src/flow.js").read_text()
     src = src.replace("%%CSS%%", css).replace("%%JS%%", js).replace("%%ICONS%%", icons)
     slim = json.dumps([[r[0], r[1]] for r in rows], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     src = src.replace("%%LAYOUTS%%", slim).replace("%%CATALOG%%", data)
