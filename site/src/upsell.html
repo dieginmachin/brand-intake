@@ -5,33 +5,166 @@
 <style>
 %%CSS%%
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .9s var(--ease)}.rv.shown{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px var(--gut);background:var(--ink);color:var(--paper);font:500 14px var(--sans);text-align:center}
-.bar .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(201,241,53,.25)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px var(--gut);background:var(--ink);color:var(--paper);font:500 14px var(--sans);text-align:center}
+.bar .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(201,241,53,.25)}
 .steps3{display:flex;justify-content:center;gap:8px;margin:28px auto 0;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .steps3 span{display:flex;align-items:center;gap:6px}.steps3 i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-style:normal;color:var(--ink)}
 .steps3 .ok i{background:var(--green);color:#fff}.steps3 .now{color:var(--ink)}.steps3 .now i{background:var(--ink);color:var(--paper)}
-.uhead{text-align:center;padding:clamp(40px,7vw,80px) var(--gut) 30px;max-width:900px;margin:0 auto}
 h1{font:600 clamp(38px,6vw,74px)/1 var(--sans);letter-spacing:-.05em;text-wrap:balance}
+h2{font:600 clamp(30px,4.2vw,52px)/1.04 var(--sans);letter-spacing:-.045em;text-wrap:balance;margin:10px 0 0}
 h1 em,h2 em{font:italic 400 1.08em var(--serif);letter-spacing:-.02em}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:60ch;margin:18px auto 0}
-.wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);max-width:1160px;margin:30px auto 0;padding:0 var(--gut) 90px;align-items:start}
+.sec{max-width:1160px;margin:0 auto;padding:clamp(56px,8vw,110px) var(--gut) 0}
+.sec>.t{text-align:center;max-width:780px;margin:0 auto clamp(28px,4vw,48px)}
+.sec>.t p{color:var(--ink2);font-size:17px;margin:14px auto 0;max-width:58ch}
+
+/* ---- hero: the studio's week, running */
+.uhead{text-align:center;padding:clamp(40px,7vw,80px) var(--gut) 0;max-width:940px;margin:0 auto}
+.hchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 0}
+.hchips>span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line);font:500 14px var(--sans)}
+.hchips .gi{--s:20px}
+.week{max-width:860px;margin:clamp(30px,5vw,52px) auto 0;border-radius:26px;background:#0f0f0e;color:#efeae0;padding:clamp(16px,2.4vw,24px);box-shadow:var(--sh2);text-align:left;position:relative;overflow:hidden}
+.week::after{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;height:120%;background:radial-gradient(closest-side,rgba(201,241,53,.18),transparent);pointer-events:none}
+.wk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8f897e}
+.wk-top b{color:#efeae0;font-weight:400}
+.wk-days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.wk-days div{border-radius:14px;padding:10px 12px;background:#1b1a18;transition:background .4s,box-shadow .4s}
+.wk-days small{display:block;font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8f897e}
+.wk-days b{font:600 15px var(--sans)}
+.wk-days div.on{background:#24261a;box-shadow:inset 0 0 0 1.5px var(--lime)}
+.q{display:grid;gap:6px}
+.qr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#171614}
+.qr .sk{--sw:30px;padding:2px;gap:2px;border-radius:5px}.qr .sk .hp{height:14px}.qr .sk .tx{height:6px}.qr .sk .h{height:3px}
+.qr b{font:600 14.5px var(--sans);display:block}.qr small{color:#8f897e;font-size:12.5px}
+.st{font:600 12px var(--sans);padding:6px 10px;border-radius:99px;white-space:nowrap;background:#2a2926;color:#cfc9bc;transition:background .35s,color .35s}
+.st[data-s="2"],.st[data-s="3"]{background:#1d2b44;color:#9cc8ff}
+.st[data-s="4"]{background:#2e2a12;color:#f5e6a3}
+.st[data-s="5"]{background:#21310a;color:#c9f135}
+.st[data-s="6"]{background:var(--lime);color:#1d2a00}
+.wk-foot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:#8f897e}
+.wk-foot b{color:#efeae0}
+
+/* ---- bento: everything you get */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bx{grid-column:span 3;border-radius:24px;background:var(--card);box-shadow:var(--sh);padding:22px;display:flex;flex-direction:column;gap:6px;overflow:hidden;min-width:0}
+.bx.s2{grid-column:span 2}.bx.s4{grid-column:span 4}
+.bx h3{font:600 21px/1.2 var(--sans);letter-spacing:-.02em;margin:2px 0 0}
+.bx p{margin:0;color:var(--ink2);font-size:15px}
+.bx .vis{margin-top:auto;padding-top:16px;min-height:170px;display:flex;align-items:center;justify-content:center;position:relative}
+.bx .hd{display:flex;align-items:center;gap:10px}.bx .hd .gi{--s:34px}
+/* 1:1 install: the first email assembles */
+.mk{display:flex;align-items:center;gap:18px}
+.mk .clk{font:400 30px var(--mono);letter-spacing:-.02em;min-width:4.2ch}
+.mk .clk small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.imail{width:120px;border-radius:12px;background:var(--paper);padding:7px;display:flex;flex-direction:column;gap:4px;box-shadow:0 0 0 1px var(--line),0 16px 30px -18px rgba(18,17,16,.45);position:relative}
+.imail i{display:block;border-radius:4px;opacity:0;transform:translateY(-8px) scale(.96);transition:opacity .35s,transform .45s var(--spring)}
+.imail i.in{opacity:1;transform:none}
+.imail .r1{height:7px;width:44%;margin:2px auto;background:var(--ink)}
+.imail .r2{height:54px;background:linear-gradient(135deg,#ff9f6b,#e8447a)}
+.imail .r3{height:16px;background:repeating-linear-gradient(180deg,var(--line) 0 3px,transparent 3px 6px)}
+.imail .r4{height:34px;background:linear-gradient(90deg,#b6a6ff 0 48%,transparent 48% 52%,#7fd3ff 52%)}
+.imail .r5{height:12px;width:56%;margin:0 auto;background:var(--ink);border-radius:99px}
+.imail .r6{height:12px;background:var(--paper2)}
+.istamp{position:absolute;right:-26px;top:38%;padding:5px 9px;border:2px solid var(--green);border-radius:8px;color:var(--green);font:700 12px var(--mono);letter-spacing:.06em;transform:rotate(-12deg) scale(1.6);opacity:0;transition:opacity .25s,transform .35s var(--spring);background:rgba(255,255,255,.85)}
+.istamp.in{opacity:1;transform:rotate(-12deg) scale(1)}
+/* calls: 12 weeks with two calls */
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%;max-width:330px}
+.cal div{aspect-ratio:1;border-radius:10px;background:var(--paper2);display:grid;place-items:center;font:400 11px var(--mono);color:var(--mute);position:relative;transition:background .3s,color .3s}
+.cal div.on{background:var(--ink);color:var(--paper)}
+.cal div.call::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--card)}
+.cal div.call.on::after{animation:ping 1.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 2px var(--card),0 0 0 2px rgba(201,241,53,.9)}100%{box-shadow:0 0 0 2px var(--card),0 0 0 12px rgba(201,241,53,0)}}
+.cal-key{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.cal-key i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lime);margin-right:6px;vertical-align:-1px}
+/* six moves */
+.mvs{list-style:none;margin:0;padding:0;display:grid;gap:7px;width:100%}
+.mvs li{display:flex;align-items:center;gap:10px;font:600 14px var(--sans);padding:8px 12px;border-radius:12px;background:var(--paper);transition:background .3s}
+.mvs li i{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--dot);transition:background .3s,box-shadow .3s}
+.mvs li small{margin-left:auto;font:400 10.5px var(--mono);color:var(--mute)}
+.mvs li.on{background:#f1fbd2}.mvs li.on i{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:none}
+/* nine stages */
+.nine9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.nine9 div{border-radius:14px;padding:10px 12px;background:var(--paper);transition:background .35s,color .35s,transform .35s var(--spring)}
+.nine9 em{font:400 10.5px var(--mono);font-style:normal;color:var(--mute);letter-spacing:.1em}
+.nine9 b{display:block;font:600 14.5px/1.2 var(--sans)}
+.nine9 small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nine9 div.on{background:#0f0f0e;color:#efeae0;transform:translateY(-3px)}.nine9 div.on em,.nine9 div.on small{color:#c9f135}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.stats b{font:600 20px var(--sans);color:var(--ink);margin-right:4px}
+/* DMs */
+.chat{width:100%;max-width:330px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:82%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--spring)}
+.bub.in{opacity:1;transform:none}
+.bub.me{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:5px}
+.bub.dg{align-self:flex-start;background:var(--paper2);border-bottom-left-radius:5px}
+.bub .ln{display:block;height:7px;border-radius:4px;background:rgba(18,17,16,.16);margin:5px 0}.bub.me .ln{background:rgba(255,255,255,.28)}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:var(--paper2);opacity:0;transition:opacity .2s}
+.typing.in{opacity:1}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+/* new skills */
+.toasts{width:100%;max-width:330px;height:170px;position:relative}
+.toast{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 30px -18px rgba(18,17,16,.5);transition:transform .55s var(--spring),opacity .4s}
+.toast .gi{--s:34px}.toast b{display:block;font:600 14.5px var(--sans)}.toast small{color:var(--mute);font-size:12.5px}
+.toast .fr{margin-left:auto;font:700 11px var(--mono);color:#11653a;background:var(--mint);padding:5px 8px;border-radius:8px;letter-spacing:.04em}
+
+/* ---- before the install */
+.prep{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.pcard{border-radius:24px;background:var(--card);box-shadow:var(--sh);padding:24px}
+.pcard h3{font:600 21px/1.2 var(--sans);letter-spacing:-.02em;margin:4px 0 14px}
+.need{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.need li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--paper);font-size:15px;opacity:.45;transition:opacity .4s,background .4s}
+.need li .gi{--s:30px}.need li.in{opacity:1}
+.need li::after{content:"";margin-left:auto;flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--dot);transition:background .3s,box-shadow .3s}
+.need li.in::after{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:none}
+.three{display:grid;gap:10px;counter-reset:t}
+.three div{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#0f0f0e;color:#efeae0}
+.three div::before{counter-increment:t;content:counter(t);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#1d2a00;font:700 13px var(--sans)}
+.three b{display:block;font:600 15.5px var(--sans)}.three small{color:#a9a397;font-size:13.5px}
+.tip{margin:14px 0 0;padding:14px;border-radius:16px;background:var(--y);font-size:14.5px;color:#4a3d06}
+
+/* ---- the install, minute by minute */
+.mins{border-radius:28px;background:#0f0f0e;color:#efeae0;padding:clamp(18px,3vw,34px);box-shadow:var(--sh2);display:grid;grid-template-columns:200px 1fr;gap:clamp(18px,3vw,40px);align-items:center}
+.dial{position:relative;width:180px;height:180px;margin:0 auto}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:10}.dial .bg{stroke:#2a2926}.dial .fg{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:502.65;stroke-dashoffset:502.65}
+.dial .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dial .num b{font:400 38px var(--mono);letter-spacing:-.03em;display:block}.dial .num small{font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8f897e}
+.mrow{display:grid;grid-template-columns:76px 1fr 1fr;gap:14px;padding:13px 0;border-top:1px solid #262522;align-items:start;opacity:.35;transition:opacity .4s}
+.mrow:first-child{border-top:0}.mrow.on{opacity:1}
+.mrow em{font:400 13px var(--mono);font-style:normal;color:#c9f135}
+.mrow b{font:600 15px/1.35 var(--sans)}
+.mrow span{font-size:14px;color:#a9a397}.mrow span::before{content:"You get: ";color:#6f6a61}
+.mhead{display:grid;grid-template-columns:76px 1fr 1fr;gap:14px;font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6f6a61;padding-bottom:6px}
+
+/* ---- timeline + offer */
+.wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);max-width:1160px;margin:0 auto;padding:0 var(--gut);align-items:start}
 .wrap>*{min-width:0}
-/* timeline that fills as you scroll */
 .tl{position:relative;padding-left:46px}
 .tl::before,.tl .fill{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
 .tl .fill{background:linear-gradient(var(--lime),var(--green));bottom:auto;height:0;transition:height .2s linear}
-.mv{position:relative;padding:0 0 34px}
+.mv{position:relative;padding:0 0 38px}
 .mv .n{position:absolute;left:-46px;top:0;width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 0 0 1px var(--line);font:600 13px var(--sans);transition:background .4s,color .4s,box-shadow .4s}
 .mv.lit .n{background:var(--ink);color:var(--paper);box-shadow:0 0 0 4px rgba(201,241,53,.5)}
 .mv small{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .mv h3{font:600 22px/1.2 var(--sans);letter-spacing:-.02em;margin:4px 0 6px}
 .mv p{margin:0;color:var(--ink2);font-size:15.5px}
-.mv .call{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:var(--mint);color:#11653a;font:600 12.5px var(--sans)}
-/* offer card */
+.mv .call{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:99px;background:var(--mint);color:#11653a;font:600 12.5px var(--sans)}
+.mv .sk2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mv .sk2 code{font:400 12px var(--mono);padding:3px 8px;border-radius:8px;background:var(--paper2);color:var(--ink2)}
+.dw{list-style:none;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line);display:grid;gap:7px;font-size:14.5px}
+.dw::before{content:"Done when";font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.dw li{display:flex;gap:10px;align-items:flex-start}
+.dw li::before{content:"";flex:none;width:17px;height:17px;margin-top:2px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--dot);transition:background .3s,box-shadow .3s}
+.mv.lit .dw li::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:none}
+.mv.lit .dw li:nth-child(2)::before{transition-delay:.25s}.mv.lit .dw li:nth-child(3)::before{transition-delay:.5s}
 .offer{position:sticky;top:70px;border-radius:28px;background:#0f0f0e;color:#f3f0e8;padding:clamp(22px,3vw,32px);box-shadow:var(--sh2);display:grid;gap:16px}
 .offer .lab{color:#8f897e}
-.offer h2{font:600 30px/1.08 var(--sans);letter-spacing:-.03em}
+.offer h2{font:600 30px/1.08 var(--sans);letter-spacing:-.03em;margin:0}
+.riel{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
+.riel i{height:8px;border-radius:4px;background:#2a2926;transition:background .3s}
+.riel i.on{background:var(--lime)}
+.riel-l{display:flex;justify-content:space-between;font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8f897e;margin-top:-8px}
+.riel-l b{color:#efeae0;font-weight:400}
 .inc{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;color:#d8d2c6}
 .inc li{display:flex;gap:10px}.inc li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%231d2a00' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -42,37 +175,224 @@ h1 em,h2 em{font:italic 400 1.08em var(--serif);letter-spacing:-.02em}
 .yes{width:100%;border:0;border-radius:16px;background:var(--lime);color:#1d2a00;font:700 17px var(--sans);padding:18px;cursor:pointer;transition:transform .25s var(--spring)}
 .yes:hover{transform:translateY(-2px)}.yes:disabled{opacity:.6;cursor:wait}
 .no{width:100%;border:0;background:none;color:#8f897e;font:500 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
-.fine{margin:0;font-size:12.5px;color:#8f897e;text-align:center}
+.offer .fine{margin:0;font-size:12.5px;color:#8f897e;text-align:center}
 .err{padding:12px;border-radius:12px;background:#3a1218;color:#ffb3c1;font-size:14px}
 #oto-shipping{display:none}
 #oto-shipping:has([data-cf-element="shipping"] *):not(:has([data-cf-element="shipping"][hidden])){display:block}
-@media(max-width:900px){.wrap{grid-template-columns:1fr}.offer{position:static}}
+
+/* ---- week 12: the box opens */
+.gift{overflow-x:clip;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,50px);align-items:center}
+.box{position:relative;width:min(260px,70vw);height:300px;margin:0 auto}
+.box .base{position:absolute;left:10%;right:10%;bottom:0;height:52%;border-radius:10px 10px 18px 18px;background:linear-gradient(160deg,#b6a6ff,#5a3fe0);box-shadow:var(--sh2)}
+.box .lid{position:absolute;left:5%;right:5%;top:40%;height:14%;border-radius:12px;background:linear-gradient(160deg,#c9b9ff,#6a4ff0);transition:transform .9s var(--spring);transform-origin:20% 100%;z-index:2}
+.box .rib{position:absolute;left:50%;top:40%;bottom:0;width:26px;transform:translateX(-50%);background:var(--lime);z-index:3;transition:opacity .4s}
+.box .cnt{position:absolute;left:50%;top:46%;transform:translate(-50%,0) scale(.6);opacity:0;font:600 64px/1 var(--sans);letter-spacing:-.05em;color:var(--ink);transition:transform .8s var(--spring),opacity .5s;z-index:4;text-align:center}
+.box .cnt small{display:block;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.box.open .lid{transform:translate(30%,-18px) rotate(20deg)}.box.open .rib{opacity:0}
+.box.open .cnt{transform:translate(-50%,-136px) scale(1);opacity:1}
+.outs{display:grid;gap:12px}
+.out{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:20px;background:var(--card);box-shadow:var(--sh);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s var(--spring)}
+.out .gi{--s:40px}.out b{display:block;font:600 18px/1.25 var(--sans);letter-spacing:-.015em}.out small{color:var(--ink2);font-size:14.5px}
+.gift.open .out{opacity:1;transform:none}.gift.open .out:nth-child(2){transition-delay:.15s}.gift.open .out:nth-child(3){transition-delay:.3s}
+.gift-fine{margin:12px 0 0;font-size:13px;color:var(--mute)}
+
+/* ---- workshop vs + 12 weeks */
+.vs{border-radius:24px;background:var(--card);box-shadow:var(--sh);overflow:hidden}
+.vs-r{display:grid;grid-template-columns:1fr 130px 130px;align-items:center;border-top:1px solid var(--line)}
+.vs-r:first-child{border-top:0}
+.vs-r>*{padding:14px 18px}
+.vs-r>span:not(:first-child){text-align:center}
+.vs-h{font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.vs-h span:last-child{color:#1d2a00;background:var(--lime)}
+.vs-r span:last-child{background:#f6fbe3}
+.vs-r:first-child span:last-child{background:var(--lime)}
+.y,.x{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle}
+.y{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat}
+.x{background:var(--paper2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 12h8' fill='none' stroke='%238C867D' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* ---- FAQ + close */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq details{border-radius:18px;background:var(--card);box-shadow:var(--sh);padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;font:600 17px var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--mute);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--ink2)}
+.close{text-align:center;padding-bottom:clamp(70px,10vw,120px)}
+.close .btn{margin-top:22px}
+/* dock */
+.dock{position:fixed;left:50%;bottom:16px;z-index:25;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;border-radius:99px;background:rgba(15,15,14,.86);color:#efeae0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);font:500 14px var(--sans);transform:translate(-50%,140%);transition:transform .5s var(--spring);white-space:nowrap}
+.dock.on{transform:translate(-50%,0)}
+.dock b{color:var(--lime);font-weight:600}
+.dock button{border:0;border-radius:99px;background:var(--lime);color:#1d2a00;font:700 14px var(--sans);padding:11px 16px;cursor:pointer}
+
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr}.offer{position:static}
+  .bento{grid-template-columns:1fr}.bx,.bx.s2,.bx.s4{grid-column:auto}
+  .prep,.gift{grid-template-columns:1fr}
+  .mins{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wk-days b{font-size:13px}.wk-days div{padding:8px 9px}
+  .qr{grid-template-columns:1fr auto}.qr .sk{display:none}
+  .mrow,.mhead{grid-template-columns:58px 1fr}.mrow span{grid-column:2}.mhead span:last-child{display:none}
+  .nine9{grid-template-columns:repeat(2,1fr)}
+  .vs-r{grid-template-columns:1fr 64px 76px}.vs-r>*{padding:12px 10px}.vs-h{font-size:9.5px;letter-spacing:.06em}
+  .dock{font-size:13px;gap:10px;padding-left:14px}.dock .dl{display:none}
+}
+@media(prefers-reduced-motion:reduce){.imail i,.bub,.need li,.mrow,.out{opacity:1!important;transform:none!important}.istamp{opacity:1;transform:rotate(-12deg)}}
 </style>
 <body>
 %%ICONS%%
 <div class="bar"><span class="dot"></span>Your workshop seat is saved. One more thing before you go.</div>
 <div class="steps3"><span class="ok"><i>✓</i>Seat</span><span class="now"><i>2</i>12 weeks</span><span><i>3</i>Done</span></div>
+
 <header class="uhead">
   <h1 class="rv">The workshop installs it. <em>Twelve weeks make it stick.</em></h1>
   <p class="lede rv d1">Add the 12-week Email Studio program and I stay with you after the workshop: a 1:1 install on your own client, two follow-up calls, and one move every two weeks until every brand you design for runs on the studio.</p>
+  <div class="hchips rv d2"><span><span class="gi fig"><svg><use href="#i-fig"/></svg></span>1:1 install on your client</span><span><span class="gi voice"><svg><use href="#i-voice"/></svg></span>2 follow-up calls</span><span><span class="gi tpl"><svg><use href="#i-tpl"/></svg></span>6 moves · 12 weeks</span><span><span class="gi mail"><svg><use href="#i-mail"/></svg></span>Skool DMs</span></div>
+  <div class="week rv d3" id="week" aria-label="A week on the studio by week 12">
+    <div class="wk-top"><span>Your studio · <b>week 12</b></span><span id="wkClock">Monday</span></div>
+    <div class="wk-days"><div data-d="0"><small>Monday</small><b>Plan the week</b></div><div data-d="1"><small>Every day</small><b>Run the queue</b></div><div data-d="2"><small>Friday · 15 min</small><b>Feedback → rules</b></div></div>
+    <div class="q" id="queue">
+      <div class="qr"><span class="sk"><b class="h"></b><b class="hp" style="--c1:#ff9f6b;--c2:#e8447a"></b><b class="tx"></b></span><span><b>Brand A · Welcome 1</b><small>Brief from the board</small></span><span class="st" data-s="1">Intake</span></div>
+      <div class="qr"><span class="sk"><b class="h"></b><b class="hp" style="--c1:#7fd3ff;--c2:#0d7fe0"></b><b class="tx"></b></span><span><b>Brand B · Weekend sale</b><small>Last year's matching send</small></span><span class="st" data-s="3">Build in Figma</span></div>
+      <div class="qr"><span class="sk"><b class="h"></b><b class="hp" style="--c1:#c9f135;--c2:#14ae5c"></b><b class="tx"></b></span><span><b>Brand C · Restock</b><small>Copy checked against the brief</small></span><span class="st" data-s="4">Bouncer: ADMIT</span></div>
+      <div class="qr"><span class="sk"><b class="h"></b><b class="hp" style="--c1:#b6a6ff;--c2:#5a3fe0"></b><b class="tx"></b></span><span><b>Brand A · Newsletter</b><small>Preflight, 7-point checklist</small></span><span class="st" data-s="5">Preflight: Ready</span></div>
+    </div>
+    <div class="wk-foot"><span>The studio produces. <b>You approve every email.</b></span><span>Brand names hidden; an example week.</span></div>
+  </div>
 </header>
+
+<section class="sec" id="get">
+  <div class="t rv"><span class="lab">Everything in the 12 weeks</span><h2>You, me, and <em>your real clients.</em></h2><p>Not a course to watch. We set the studio up on the client files you design in every week, and we keep going until it runs on all of them.</p></div>
+  <div class="bento">
+    <article class="bx rv" id="bxInstall">
+      <div class="hd"><span class="gi fig"><svg><use href="#i-fig"/></svg></span><span class="lab">This week</span></div>
+      <h3>A 1:1 install on your own client</h3>
+      <p>60 minutes on screen share. We connect Figma and your board, set up your pilot brand and design your first real brief, live, on the call.</p>
+      <div class="vis"><div class="mk"><div class="clk" id="iClk">00<small>minutes</small></div><div class="imail" id="iMail"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><i class="r5"></i><i class="r6"></i><span class="istamp" id="iStamp">ADMIT</span></div></div></div>
+    </article>
+    <article class="bx rv d1" id="bxCalls">
+      <div class="hd"><span class="gi voice"><svg><use href="#i-voice"/></svg></span><span class="lab">Weeks 3–4 and 7–8</span></div>
+      <h3>Two 60-minute follow-up calls</h3>
+      <p>Call 1: we open your rules files and turn every repeated note into a rule. Call 2: we run a real week together and plan the roll-out to every brand.</p>
+      <div class="vis" style="flex-direction:column"><div class="cal" id="cal"></div><div class="cal-key"><span><i></i>Follow-up call</span><span>Week 0 = your install</span></div></div>
+    </article>
+    <article class="bx s2 rv" id="bxMoves">
+      <div class="hd"><span class="gi tpl"><svg><use href="#i-tpl"/></svg></span><span class="lab">Every 2 weeks</span></div>
+      <h3>Six moves, each with a "done when"</h3>
+      <p>You can go faster. You never skip a "done when".</p>
+      <div class="vis"><ul class="mvs" id="mvs"><li><i></i>Map<small>1–2</small></li><li><i></i>Rules<small>3–4</small></li><li><i></i>Copy<small>5–6</small></li><li><i></i>Memory<small>7–8</small></li><li><i></i>Review<small>9–10</small></li><li><i></i>One a week<small>11–12</small></li></ul></div>
+    </article>
+    <article class="bx s4 rv d1" id="bxStudio">
+      <div class="hd"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span><span class="lab">The map you learn</span></div>
+      <h3>All nine stages, running on your brands</h3>
+      <div class="stats"><span><b>19</b>skills</span><span><b>9</b>stages</span><span><b>5</b>agents</span><span><b>1</b>human approves</span></div>
+      <div class="vis"><div class="nine9" id="nine9">
+        <div><em>01</em><b>Intake</b><small>Sorter · intake-sort</small></div>
+        <div><em>02</em><b>Brand</b><small>Librarian · rules-sweep</small></div>
+        <div><em>03</em><b>Library</b><small>Librarian · library-digest</small></div>
+        <div><em>04</em><b>Layers</b><small>Naming system</small></div>
+        <div><em>05</em><b>Atomic</b><small>Atomizer</small></div>
+        <div><em>06</em><b>Match + remix</b><small>Planner · precedent-picker</small></div>
+        <div><em>07</em><b>Build</b><small>Maker · figma-reshuffle-build</small></div>
+        <div><em>08</em><b>Review</b><small>Reviewer · copy-bouncer, preflight</small></div>
+        <div><em>09</em><b>Run</b><small>Studio lead · week-planner</small></div>
+      </div></div>
+    </article>
+    <article class="bx rv" id="bxDm">
+      <div class="hd"><span class="gi mail"><svg><use href="#i-mail"/></svg></span><span class="lab">Between calls</span></div>
+      <h3>Questions in Skool DMs</h3>
+      <p>Stuck on a rule, a brief or a build? Message me in Skool instead of waiting for the next call.</p>
+      <div class="vis"><div class="chat" id="chat"><div class="bub me">Your question<span class="ln" style="width:90%"></span><span class="ln" style="width:60%"></span></div><div class="typing"><i></i><i></i><i></i></div><div class="bub dg">My answer<span class="ln" style="width:95%"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:50%"></span></div></div></div>
+    </article>
+    <article class="bx rv d1" id="bxNew">
+      <div class="hd"><span class="gi spark"><svg><use href="#i-spark"/></svg></span><span class="lab">While you're in</span></div>
+      <h3>New skills at no extra cost</h3>
+      <p>When I build a new skill, it lands in your studio. Install it as it ships.</p>
+      <div class="vis"><div class="toasts" id="toasts">
+        <div class="toast"><span class="gi pal"><svg><use href="#i-pal"/></svg></span><span><b>lead-design</b><small>Designs for brands with no approved emails</small></span><span class="fr">$0</span></div>
+        <div class="toast"><span class="gi cam"><svg><use href="#i-cam"/></svg></span><span><b>photo-shoot</b><small>AI product photos from the store</small></span><span class="fr">$0</span></div>
+        <div class="toast"><span class="gi ad"><svg><use href="#i-ad"/></svg></span><span><b>static-ads</b><small>Ads on those photos</small></span><span class="fr">$0</span></div>
+      </div></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="prep">
+  <div class="t rv"><span class="lab">Before your install</span><h2>Seven things ready, <em>three things sent.</em></h2><p>That's all the homework. The more approved work you bring, the better your first week.</p></div>
+  <div class="prep">
+    <div class="pcard rv">
+      <span class="lab">Have these on your computer</span>
+      <h3>So we spend the hour building, not installing</h3>
+      <ul class="need" id="need">
+        <li><span class="gi spark"><svg><use href="#i-spark"/></svg></span>A paid Claude plan (Pro or Max)</li>
+        <li><span class="gi code"><svg><use href="#i-code"/></svg></span>Claude Code or the Claude desktop app, signed in</li>
+        <li><span class="gi fig"><svg><use href="#i-fig"/></svg></span>Edit access to one client's Figma file</li>
+        <li><span class="gi mail"><svg><use href="#i-mail"/></svg></span>Emailify in Figma, for export</li>
+        <li><span class="gi tpl"><svg><use href="#i-tpl"/></svg></span>That client's board in Asana, ClickUp or Monday</li>
+        <li><span class="gi ok"><svg><use href="#i-ok"/></svg></span>5 to 10 approved emails for that brand, in Figma</li>
+        <li><span class="gi asset"><svg><use href="#i-asset"/></svg></span>The brand's website</li>
+      </ul>
+    </div>
+    <div class="pcard rv d1">
+      <span class="lab">24 hours before the call</span>
+      <h3>Send me three things</h3>
+      <div class="three">
+        <div><span><b>The Figma link</b><small>with that client's approved emails</small></span></div>
+        <div><span><b>The client's website</b><small>the studio pulls brand style from it</small></span></div>
+        <div><span><b>One real brief</b><small>for an email due soon, in any format: a task, a doc, pasted text</small></span></div>
+      </div>
+      <p class="tip"><b>Pick your pilot brand well.</b> The client with the most approved emails and the steadiest weekly volume, not your hardest client. The studio learns from approved work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="t rv"><span class="lab">The install session</span><h2>Sixty minutes, <em>minute by minute.</em></h2></div>
+  <div class="mins rv" id="mins">
+    <div class="dial"><svg viewBox="0 0 180 180"><circle class="bg" cx="90" cy="90" r="80"/><circle class="fg" id="dialFg" cx="90" cy="90" r="80"/></svg><div class="num"><span><b id="dialN">0</b><small>of 60 min</small></span></div></div>
+    <div>
+      <div class="mhead"><span>Minute</span><span>What we do</span><span>You walk away with</span></div>
+      <div class="mrow" data-m="0"><em>0–5</em><b>Install the studio: two commands in Claude Code, or the skills in the Claude app</b><span>The studio running on your machine</span></div>
+      <div class="mrow" data-m="5"><em>5–15</em><b>Connect Figma and your board</b><span>The studio reads briefs and writes in your client's Figma</span></div>
+      <div class="mrow" data-m="15"><em>15–30</em><b>Set up your pilot brand: approved emails digested, brand style from the website, first rules sweep</b><span>A rules file and a library for that brand</span></div>
+      <div class="mrow" data-m="30"><em>30–50</em><b>Your real brief, end to end: intake, precedent, build in Figma, Copy Bouncer, review</b><span>Your first email, designed live on the call</span></div>
+      <div class="mrow" data-m="50"><em>50–60</em><b>Your first week plan, and how to ask for help</b><span>Dates for both follow-up calls and your Skool DM line</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="weeks">
+  <div class="t rv"><span class="lab">Week by week</span><h2>Two weeks per move. <em>One clear result each.</em></h2></div>
+</section>
 <main class="wrap">
   <div class="tl rv" id="tl"><i class="fill" id="fill"></i>
-    <div class="mv"><span class="n">0</span><small>This week</small><h3>Your 1:1 install</h3><p>60 minutes on screen share: the studio installed, Figma and your board connected, your pilot brand set up, and your first real brief designed live.</p><span class="call">1:1 call · 60 min</span></div>
-    <div class="mv"><span class="n">1</span><small>Weeks 1–2 · Map</small><h3>It knows everything you've shipped</h3><p>The pilot brand's library digested and sorted, and your real briefs run through it.</p></div>
-    <div class="mv"><span class="n">2</span><small>Weeks 3–4 · Rules</small><h3>"On brand" written down once</h3><p>Colours, type, rows, and every "they always send this back", as rules. Your second brand goes on.</p><span class="call">Follow-up call 1 · 60 min</span></div>
-    <div class="mv"><span class="n">3</span><small>Weeks 5–6 · Copy</small><h3>No more late-night proofreading</h3><p>Every email checked against the brief before you open it.</p></div>
-    <div class="mv"><span class="n">4</span><small>Weeks 7–8 · Memory</small><h3>What the client said, remembered</h3><p>Comments from Slack, email and the board land on the brief. Brands three and up.</p><span class="call">Follow-up call 2 · 60 min</span></div>
-    <div class="mv"><span class="n">5</span><small>Weeks 9–10 · Review</small><h3>A second look before anyone approves</h3><p>Preflight on every build, a review deck for the client, approvals written back to your board.</p></div>
-    <div class="mv" style="padding-bottom:0"><span class="n">6</span><small>Weeks 11–12 · One a week</small><h3>Every brand on the studio</h3><p>A Monday plan, a daily queue, and 15 minutes on Friday that turn the week's feedback into rules.</p></div>
+    <div class="mv"><span class="n">0</span><small>This week</small><h3>Your 1:1 install</h3><p>The studio installed, Figma and your board connected, your pilot brand set up, and your first real brief designed live.</p><span class="call">1:1 call · 60 min</span></div>
+    <div class="mv"><span class="n">1</span><small>Weeks 1–2 · Map</small><h3>It knows everything you've shipped</h3><p>The rest of the pilot brand's approved emails digested and the file sorted by brand, flow, section and year. Every new brief goes through intake; anything it flags gets fixed in the task, not in Figma.</p><div class="sk2"><code>library-digest</code><code>intake-sort</code></div>
+      <ul class="dw"><li>The pilot brand's library is digested and sorted</li><li>3 emails built and approved through the studio</li><li>You know where each brief stands without opening the board</li></ul></div>
+    <div class="mv"><span class="n">2</span><small>Weeks 3–4 · Rules</small><h3>"On brand" written down once</h3><p>Colours by role, type, components, row families and every "they always send this back", as rules. Rotation on: the hero differs from the 3 sends before and the 2 after. Your second brand goes on. Caught once, written once: "logo never on a model's face".</p><div class="sk2"><code>rules-sweep</code></div>
+      <ul class="dw"><li>Two brands with a rules file, hard and soft rules</li><li>Rotation rules on</li><li>At least 5 rules written from your own corrections</li></ul><span class="call">Follow-up call 1 · 60 min</span></div>
+    <div class="mv"><span class="n">3</span><small>Weeks 5–6 · Copy</small><h3>No more 11 PM proofreading</h3><p>Copy Bouncer reads the brief in whatever format the client sent, reads every text in the Figma frame, and stamps ADMIT, ADMIT WITH PATCHES or BOUNCE before you look at the design.</p><div class="sk2"><code>copy-bouncer</code></div>
+      <ul class="dw"><li>Every email gets a Copy Bouncer verdict before you open it</li><li>You've stopped reading briefs line by line yourself</li></ul></div>
+    <div class="mv"><span class="n">4</span><small>Weeks 7–8 · Memory</small><h3>What the client said 40 designs ago, remembered</h3><p>Comments from Slack, email and the board land on the brief as patch notes. A comment that applies to every send becomes a rule. Brands three and up, at your pace.</p>
+      <ul class="dw"><li>Client comments from every channel land on the brief</li><li>At least 3 brands on the studio</li></ul><span class="call">Follow-up call 2 · 60 min</span></div>
+    <div class="mv"><span class="n">5</span><small>Weeks 9–10 · Review</small><h3>A senior second look before anyone approves</h3><p>Preflight on every build with the 7-point pre-export checklist. A review deck for the client, every row labelled Observed, Inferred or Substituted. You approve, and it's written back to your board.</p><div class="sk2"><code>preflight</code><code>review-deck</code><code>approval-sync</code></div>
+      <ul class="dw"><li>Every email has a preflight verdict before you approve</li><li>Approvals sync back to your board automatically</li></ul></div>
+    <div class="mv" style="padding-bottom:0"><span class="n">6</span><small>Weeks 11–12 · One a week</small><h3>Every brand on the studio</h3><p>Monday the week planner lays out every brand: ready, waiting on the client, or needs you. Daily, the queue. Friday, 15 minutes that turn the week's feedback into rules.</p><div class="sk2"><code>week-planner</code></div>
+      <ul class="dw"><li>Every active brand on the studio</li><li>The Friday rule habit has run 2 weeks in a row</li><li>You can say how many brands you can take on without hiring</li></ul></div>
   </div>
   <aside class="offer rv d1" id="offer">
     <span class="lab">Email Studio · 12-week program</span>
     <h2>12 weeks, with me</h2>
+    <div class="riel" id="riel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="riel-l"><span>Install</span><span id="rielN"><b>Week 0</b> of 12</span><span>Week 12</span></div>
     <ul class="inc">
-      <li>A 1:1 install session on your own client</li>
-      <li>Two 60-minute follow-up calls</li>
+      <li>A 1:1 install session on your own client (60 min)</li>
+      <li>Two 60-minute follow-up calls, weeks 3–4 and 7–8</li>
       <li>Six moves, two weeks each, with a "done when" list</li>
+      <li>All nine stages rolled out to every brand you design for</li>
       <li>Questions between calls in Skool DMs</li>
       <li>New skills I build land in your studio at no extra cost</li>
     </ul>
@@ -87,16 +407,108 @@ h1 em,h2 em{font:italic 400 1.08em var(--serif);letter-spacing:-.02em}
     <p class="fine">One click, charged to the card you just used. No refunds and no guaranteed results: you get the calls, the moves and me.</p>
   </aside>
 </main>
+
+<section class="sec" id="w12">
+  <div class="gift" id="gift">
+    <div class="box" id="box"><div class="lid"></div><div class="rib"></div><div class="base"></div><div class="cnt"><span id="wkN">0</span><small>weeks</small></div></div>
+    <div>
+      <span class="lab">What week 12 is for</span>
+      <h2 style="margin-bottom:22px">Your hours, <em>back on the work that keeps clients.</em></h2>
+      <div class="outs">
+        <div class="out"><span class="gi asset"><svg><use href="#i-asset"/></svg></span><span><b>More brands, without hiring for every 4 to 6 new clients</b><small>The studio takes the volume. You decide how many brands you can take on.</small></span></div>
+        <div class="out"><span class="gi ok"><svg><use href="#i-ok"/></svg></span><span><b>Stop being the proofreader</b><small>Briefs, footers and "what did they say last time" are checked before you open the file.</small></span></div>
+        <div class="out"><span class="gi pal"><svg><use href="#i-pal"/></svg></span><span><b>Spend your time on the 10% that keeps clients</b><small>How it feels, which hero, the final yes. The studio produces; you art direct.</small></span></div>
+      </div>
+      <p class="gift-fine">This is what we work toward, not a promise. Results depend on your clients and the hours you put in.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="vs">
+  <div class="t rv"><span class="lab">Workshop, or workshop + 12 weeks</span><h2>The workshop shows you. <em>The 12 weeks put it on every client.</em></h2></div>
+  <div class="vs rv">
+    <div class="vs-r vs-h"><span></span><span>Workshop</span><span>+ 12 weeks</span></div>
+    <div class="vs-r"><span>Email Studio set up in your own Claude</span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+    <div class="vs-r"><span>Run live on one of your brands</span><span><i class="y"></i></span><span><i class="y"></i></span></div>
+    <div class="vs-r"><span>1:1 install on your own client file</span><span><i class="x"></i></span><span><i class="y"></i></span></div>
+    <div class="vs-r"><span>Two 60-minute follow-up calls</span><span><i class="x"></i></span><span><i class="y"></i></span></div>
+    <div class="vs-r"><span>Six moves with a "done when" list</span><span><i class="x"></i></span><span><i class="y"></i></span></div>
+    <div class="vs-r"><span>Rolled out to every brand you design for</span><span><i class="x"></i></span><span><i class="y"></i></span></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="t rv"><span class="lab">Before you click</span><h2>Questions, <em>answered.</em></h2></div>
+  <div class="faq rv">
+    <details><summary>Do you do the work for me?</summary><p>No. You install the studio and run it on your own clients. I'm with you on the 1:1 install, the two follow-up calls and in Skool DMs. A human approves every email: you.</p></details>
+    <details><summary>When is the 1:1 install?</summary><p>After you join you book your 60-minute install. Have the seven things ready and send me the three things at least 24 hours before the call.</p></details>
+    <details><summary>What do I need?</summary><p>A paid Claude plan (Pro or Max), Claude Code or the Claude desktop app, edit access to one client's Figma file, Emailify, that client's board in Asana, ClickUp or Monday, 5 to 10 approved emails and the brand's website.</p></details>
+    <details><summary>Can I go faster than two weeks per move?</summary><p>Yes. You can go faster; you never skip a "done when".</p></details>
+    <details><summary>How does the payment plan work?</summary><p>$1,197 in full, or 4 payments of $625, one a month, charged to the card you just used.</p></details>
+    <details><summary>Can I get more 1:1 time?</summary><p>Yes. Extra 1:1 calls are $250 an hour.</p></details>
+    <details><summary>Refunds and results?</summary><p>No refunds and no guaranteed results. You get the calls, the moves and me; what the studio does for your business depends on your clients and your work.</p></details>
+  </div>
+  <div class="close rv"><h2 style="margin-top:56px">Your seat is saved. <em>Want me with you after it?</em></h2><button class="btn btn-ink" type="button" id="toOffer">Add the 12 weeks <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><use href="#i-arrow"/></svg></button></div>
+</section>
+
+<div class="dock" id="dock"><span class="dl">12 weeks with Diego</span><b>$1,197</b><button type="button" id="dockGo">Add to my order</button></div>
 %%LEGAL%%
 <script>
 %%JS%%
-reveals();requestAnimationFrame(function(){$$('.uhead .rv,#offer').forEach(function(e){e.classList.add('shown')})});
+reveals();setTimeout(function(){$$('.uhead .rv').forEach(function(e){e.classList.add('shown')})},60);
 var SALES='%%SALES_URL%%',THANKS='%%THANKS_URL%%',PLAN='full',LINES={};
-// timeline line fills as you scroll, moves light up
-(function(){var tl=$('#tl'),fill=$('#fill'),mv=$$('.mv',tl);function f(){var r=tl.getBoundingClientRect(),mid=innerHeight*.6,h=Math.max(0,Math.min(r.height-16,mid-r.top));fill.style.height=h+'px';mv.forEach(function(m){m.classList.toggle('lit',m.getBoundingClientRect().top<mid)})}addEventListener('scroll',f,{passive:true});f()})();
+function toOffer(){var o=$('#offer');o.classList.add('shown');scrollTo({top:o.getBoundingClientRect().top+scrollY-80,behavior:'smooth'})}
+$('#toOffer').addEventListener('click',toOffer);$('#dockGo').addEventListener('click',toOffer);
+// timeline line fills as you scroll, moves light up, the offer rail follows
+(function(){var tl=$('#tl'),fill=$('#fill'),mv=$$('.mv',tl),ri=$$('#riel i'),WK=[0,2,4,6,8,10,12];
+  function f(){var r=tl.getBoundingClientRect(),mid=innerHeight*.6,h=Math.max(0,Math.min(r.height-16,mid-r.top));fill.style.height=h+'px';
+    var lit=-1;mv.forEach(function(m,i){var on=m.getBoundingClientRect().top<mid;m.classList.toggle('lit',on);if(on)lit=i});
+    var w=lit<0?-1:WK[lit];ri.forEach(function(x,i){x.classList.toggle('on',i<=w)});$('#rielN').innerHTML='<b>Week '+Math.max(0,w)+'</b> of 12'}
+  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+// dock: shows once you scroll past the hero, hides while the offer is on screen
+(function(){var d=$('#dock'),o=$('#offer'),seen=false;new IntersectionObserver(function(es){seen=es[0].isIntersecting;t()}).observe(o);
+  function t(){d.classList.toggle('on',scrollY>600&&!seen)}addEventListener('scroll',t,{passive:true});t()})();
+// hero: the week runs, statuses move through the stages
+(function(){var S=['','Intake','Precedent picked','Build in Figma','Bouncer: ADMIT','Preflight: Ready','You approved ✓'],D=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+  var st=$$('#queue .st'),days=$$('.wk-days div'),di=0;
+  function day(){var n=D[di%5];$('#wkClock').textContent=n;days.forEach(function(x){var k=+x.dataset.d;x.classList.toggle('on',k===0&&n==='Monday'||k===1&&n!=='Monday'&&n!=='Friday'||k===2&&n==='Friday')})}
+  day();if(RM)return;
+  scene($('#week'),async function(alive){await wait(1100);if(!alive())return;st.forEach(function(x){var s=+x.dataset.s;s=s>=6?1:s+1;x.dataset.s=s;x.textContent=S[s]});di++;day()})})();
+// bento: install, the first email assembles while the clock runs
+(function(){var rows=$$('#iMail i'),clk=$('#iClk'),stp=$('#iStamp');function set(m){clk.firstChild.nodeValue=(m<10?'0':'')+m}
+  if(RM){rows.forEach(function(r){r.classList.add('in')});stp.classList.add('in');set(60);return}
+  scene($('#bxInstall'),async function(alive){rows.forEach(function(r){r.classList.remove('in')});stp.classList.remove('in');
+    for(var m=0;m<=60;m+=2){if(!alive())return;set(m);var k=Math.floor((m-30)/3.4);rows.forEach(function(r,i){if(i<=k)r.classList.add('in')});await wait(90)}
+    stp.classList.add('in');await wait(2600)})})();
+// bento: 12 weeks, two calls
+(function(){var c=$('#cal');for(var i=0;i<12;i++){var d=document.createElement('div');d.textContent='W'+(i+1);if(i===2||i===6)d.className='call';c.appendChild(d)}
+  var ds=$$('div',c);if(RM){ds.forEach(function(d){d.classList.add('on')});return}
+  scene($('#bxCalls'),async function(alive){ds.forEach(function(d){d.classList.remove('on')});await wait(400);
+    for(var i=0;i<12;i++){if(!alive())return;ds[i].classList.add('on');await wait(i===2||i===6?1300:320)}await wait(1800)})})();
+// bento: six moves tick
+(function(){var li=$$('#mvs li');if(RM){li.forEach(function(l){l.classList.add('on')});return}
+  scene($('#bxMoves'),async function(alive){li.forEach(function(l){l.classList.remove('on')});await wait(300);for(var i=0;i<li.length;i++){if(!alive())return;li[i].classList.add('on');await wait(520)}await wait(1800)})})();
+// bento: nine stages sweep
+(function(){var t=$$('#nine9 div'),i=0;if(RM)return;scene($('#bxStudio'),async function(alive){t.forEach(function(x,j){x.classList.toggle('on',j===i)});i=(i+1)%t.length;await wait(800)})})();
+// bento: a DM and its answer
+(function(){var b=$$('#chat .bub'),ty=$('#chat .typing');if(RM){b.forEach(function(x){x.classList.add('in')});return}
+  scene($('#bxDm'),async function(alive){b.forEach(function(x){x.classList.remove('in')});ty.classList.remove('in');ty.style.display='';await wait(500);if(!alive())return;
+    b[0].classList.add('in');await wait(900);ty.classList.add('in');await wait(1500);ty.classList.remove('in');ty.style.display='none';b[1].classList.add('in');await wait(2600)})})();
+// bento: new skills land
+(function(){var t=$$('#toasts .toast'),n=0;function lay(){t.forEach(function(x,i){var k=(i-n+t.length)%t.length;x.style.transform='translateY('+(k*58)+'px) scale('+(1-k*.04)+')';x.style.opacity=k===t.length-1&&!RM?0:1;x.style.zIndex=10-k})}
+  lay();if(RM)return;scene($('#bxNew'),async function(alive){await wait(1800);if(!alive())return;n=(n+t.length-1)%t.length;lay()})})();
+// before the install: the checklist ticks
+once($('#need'),function(){$$('#need li').forEach(function(l,i){setTimeout(function(){l.classList.add('in')},RM?0:i*220)})},.3);
+// install: the dial runs the hour, rows light up
+(function(){var rows=$$('#mins .mrow'),fg=$('#dialFg'),n=$('#dialN'),C=502.65;function set(m){fg.style.strokeDashoffset=C*(1-m/60);n.textContent=m;rows.forEach(function(r){r.classList.toggle('on',m>=+r.dataset.m)})}
+  if(RM){set(60);return}set(0);
+  scene($('#mins'),async function(alive){for(var m=0;m<=60;m++){if(!alive())return;set(m);await wait(m%5?70:150)}await wait(2600);set(0);await wait(400)})})();
+// week 12: the box opens and counts the weeks
+once($('#gift'),function(g){$('#box').classList.add('open');g.classList.add('open');var k=0,t=setInterval(function(){k++;$('#wkN').textContent=k;if(k>=12)clearInterval(t)},RM?0:90)},.35);
+// one-click offer
 function setLine(){var l=LINES[PLAN]||LINES.full;if(l)$('#yes').value=l}
 $$('.plan').forEach(function(b){b.addEventListener('click',function(){PLAN=b.dataset.plan;$$('.plan').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
-  $('#yes').textContent=PLAN==='plan'?'Yes, add the 12 weeks (4 × $625)':'Yes, add the 12 weeks to my order';setLine()})});
+  $('#yes').textContent=PLAN==='plan'?'Yes, add the 12 weeks (4 × $625)':'Yes, add the 12 weeks to my order';$('#dock b').textContent=PLAN==='plan'?'4 × $625':'$1,197';setLine()})});
 var hasSdk=!!document.querySelector('meta[name="cf-page-token"]');
 if(!hasSdk){$('#yes').addEventListener('click',function(){var t=$('#otoErr');t.hidden=false;t.textContent='Preview only: the one-click offer runs on the live page.'});$('#no').addEventListener('click',function(){if(THANKS.indexOf('%%')<0)window.open(THANKS,'_blank')})}
 document.addEventListener('DOMContentLoaded',function(){if(!window.CfSdk)return;
