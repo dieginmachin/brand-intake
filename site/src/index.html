@@ -334,7 +334,7 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
     <h1 class="frase" id="frase">
       <span class="t">Give</span> <span class="t">Claude</span> <span class="t">a</span> <span class="t">brand's</span> <span class="gi asset" style="--r:-8deg"><svg><use href="#i-asset"/></svg></span> <span class="t">URL.</span>
       <span class="t">Get</span> <span class="t">back</span> <span class="t">the</span> <em class="t">whole</em> <span class="gi fig" style="--r:7deg"><svg><use href="#i-fig"/></svg></span> <em class="t">pitch.</em></h1>
-    <p class="lede rv">Five skills in a row. It learns the brand and you sign it at <b>100% understood</b>. Then it designs <b>5 emails</b>, shoots the products with AI, makes <b>10 ads</b> and builds the <b>Figma file</b> you present. Anything it can't confirm stays yellow.</p>
+    <p class="lede rv">Five skills in a row. It learns the brand and you sign it at <b>100% understood</b>. Then it shoots the products with AI, designs <b>5 emails</b> on those photos, makes <b>10 ads</b> and builds the <b>Figma file</b> you present. Anything it can't confirm stays yellow.</p>
     <div class="cta-row rv d1">
       <span class="cmd"><code><span class="p">/plugin</span> marketplace add dieginmachin/brand-intake</code><button class="cp" data-copy="/plugin marketplace add dieginmachin/brand-intake" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span>
       <a class="btn btn-ink" href="#install">How to install <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
@@ -515,11 +515,12 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
   <div class="next">
     <div class="nx a rv"><div class="art" id="art1"></div><span class="lab">Free · MIT</span><h3>Brand Intake</h3><p>All five skills: the intake, the emails, the photo shoot, the ads and the Figma dossier, plus the 249 layouts. Fork it, change it, run it on every lead.</p>
       <div class="cta-row" style="justify-content:flex-start"><a class="btn btn-ink" href="%%REPO_URL%%" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg>Get it on GitHub</a></div></div>
-    <div class="nx b rv d1"><div class="art" id="art2"></div><span class="soon"><span class="live"></span>the next step</span><h3 style="margin-top:12px">Email Studio</h3><p>They said yes. Now run the calendar: a crew of Claude agents designs every send in Figma from the brand's approved rows, and a Reviewer checks each one before you see it.</p>
-      <a class="btn btn-go" href="%%STUDIO_URL%%" style="align-self:flex-start">See the Studio <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+    <div class="nx b rv d1"><div class="art" id="art2"></div><span class="soon"><span class="live"></span>the whole studio · $100 workshop</span><h3 style="margin-top:12px">Email Studio</h3><p>Brand Intake is 2 of its 9 stages. They said yes? Now run the calendar: a crew of Claude agents designs every send in Figma from the brand's approved rows, and a Reviewer checks each one before you see it. We install it with you every two weeks.</p>
+      <a class="btn btn-go" href="#workshop" style="align-self:flex-start">See the workshop <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
+%%WORKSHOP%%
 <section class="sec w" id="faq" style="padding-top:0">
   <div class="head"><h2 class="rv" style="font-size:clamp(40px,5vw,64px)">Questions</h2></div>
   <div class="faq rv">
@@ -535,8 +536,8 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
   </div>
 </section>
 </main>
-<footer>Brand Intake · open source by Hall Of Templates · MIT</footer>
-<nav class="dock" id="dock"><a href="#made">What came back</a><a href="#crew">The crew</a><a href="#repo">The repo</a><a href="#install">Install</a></nav>
+%%LEGAL%%
+<nav class="dock" id="dock"><a href="#made">What came back</a><a href="#crew">The crew</a><a href="#install">Install</a><a href="#workshop" class="cd">Workshop $100 <span id="dockCd"></span></a></nav>
 <div class="peek" id="peek"></div>
 
 <script>
@@ -637,6 +638,6 @@ once($('#tree'),async function(t){var f=$$('.f',t);for(var i=0;i<f.length;i++){f
     var L=[['u','git clone %%REPO_URL%%.git'],['m','Cloning into \'brand-intake\'... done.'],['u','claude'],['u','/plugin marketplace add ./brand-intake'],['g','✓ marketplace brand-intake added'],['u','/plugin install brand-intake@brand-intake'],['g','✓ skill brand-intake installed'],['u','brand intake for fernhill.com'],['m','Figma connected ✓ · gate 1 of 4: reading the brand…']];
     for(var i=0;i<L.length;i++){if(!vivo())return;await type(L[i][0],L[i][1],vivo);await wait(L[i][0]==='u'?350:500)}await wait(2600)})})();
 /* dock hides on the next/footer */
-new IntersectionObserver(function(es){$('#dock').classList.toggle('away',es[0].isIntersecting)},{threshold:.2}).observe($('#next'));
+new IntersectionObserver(function(es){$('#dock').classList.toggle('away',es[0].isIntersecting)},{threshold:.2}).observe($('#workshop'));
 </script>
 </body>

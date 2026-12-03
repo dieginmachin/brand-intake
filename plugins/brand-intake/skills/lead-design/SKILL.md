@@ -8,17 +8,21 @@ description: "Designs a 5-email series (4 welcome + 1 seasonal or campaign send)
 Normal email work rebuilds a brand's approved rows. A brand with no library has none, so this skill swaps the source: **brand from the website, layouts from public references, nothing copied.** Output: one HTML board with 5 emails at 600 px, the same board in Figma, and a decision card per email.
 
 ```
-brand (intake phase 1) → 5 references as moves → series plan → 5 heroes → bodies → check → Figma
+brand (intake phase 1) → photo shoot (photo-shoot skill) → 5 references as moves → series plan → 5 heroes → bodies → check → Figma
 ```
 
 ## 1 · Brand first (never skip)
 Run `brand-intake` phase 1: palette, display + body type with an inbox fallback, button, logo, photo style, voice with quoted evidence, products with names, prices and image URLs (Shopify stores: `<site>/products.json`). Phase 2 (signed Brand Card) is not needed to *show* a design; it is needed before anything is *sent*.
 Collect per product: packshot URL, flavour colour (sample the pack or the product page), price, the brand's own line about it. Save packshots to `brands/<slug>/studio/img/`.
 
+**Then the photo shoot, before any design.** Run `photo-shoot` first and check its done list (`studio/shoots/` + `shoots/SHOTS.md`). Heroes and feature rows are built on those shots. Only if the person says to skip the shoot, use the store packshots and write "built on store packshots, shoot skipped" in every decision card.
+
 ## 2 · References: 5, named as moves
-Pick 5 emails from brands in the same category (candy, coffee, skincare…), from public libraries only:
+The bar: every reference must be **noticeably better than the brand's own emails and site** on something you can name (a bolder hero idea, type set into the photo, a warmer rhythm, a smarter offer block). First screenshot the brand's homepage (and any email of theirs you can find) as the baseline. Then search, from public libraries only:
 - **Email Love**: `emaillove.com/?s=<category>`. The full email is the thumbnail URL with `_thumbnail` → `_screenshot`.
+- **Pinterest**: `https://www.pinterest.com/search/pins/?q=<category>+email+design`, then `<category>+newsletter` and `<category>+email+layout`. Open the pin to get the full image.
 - The category leaders' own sites and newsletters you are subscribed to.
+Look at 15-20, keep 5. In `refs/REFS.md` write one line per kept reference: source URL, the move, why it beats the baseline, which email and slot it feeds. Drop any that isn't clearly better than the brand.
 - Milled blocks bots: don't bypass it. Really Good Emails search 404s.
 Save to `brands/<slug>/refs/online/`. For each, write the **move** ("one word repeated and fading as the hero", "a review card pinned onto the pack"), never the look, and which slot it fills. References never appear in the output: only their moves do.
 
@@ -54,11 +58,11 @@ Every row gets one label in the decision card:
 Reviews are empty yellow slots until the brand sends real ones. The verdict for a lead design is at best **Unverified**: good to show, not to send.
 
 ## 7 · Build, check, Figma
-1. One Python (or any) generator writes `studio/emails.html`: a dark board, 5 columns, each email 600 px wide, product photos from `img/` (or `shoots/` once the photo-shoot skill ran).
+1. One Python (or any) generator writes `studio/emails.html`: a dark board, 5 columns, each email 600 px wide, hero and feature photos from `shoots/` (store packshots from `img/` only for product cards).
 2. Check headless before anyone sees it: `"<chrome>" --headless=new --hide-scrollbars --window-size=3400,7000 --force-device-scale-factor=1 --screenshot=board.png file://…/emails.html`. Look for clipped text, overflowing lists, seams between sections.
 3. **Figma**: `create_new_file` in the team the person names (never the brand's own file). A page with thousands of SVG shapes times out in `generate_figma_design`, so render each section's background SVG to a 2x PNG (raster trick in `references/email-kit.md`) and keep text and buttons live. Serve the folder locally, add the capture script, open `…/emails-figma.html?r=1#figmacapture=<id>&figmaendpoint=<…>&figmadelay=3000`, poll until done. A new capture must reload the page (`?r=2`); changing only the hash does nothing.
 4. After capture: outline text arrives with no fill and no stroke. Find TEXT nodes with empty fills and set a stroke (`use_figma`: `strokes=[white]`, `strokeWeight=3`).
-Then hand the board to `photo-shoot` (better photos), `static-ads` and `brand-dossier`.
+Then hand the board to `static-ads` and `brand-dossier`.
 
 ## Never
 - Invent an offer, a code, reviews, ratings or results.

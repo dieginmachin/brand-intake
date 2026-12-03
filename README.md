@@ -5,8 +5,8 @@
 A free, open source Claude plugin. Give it a brand's URL; you get back a Figma file with:
 
 1. **A Brand Card** the brand signs line by line (colours, type, voice, products, assets, every value with its source)
-2. **5 on-brand emails** (4 welcome + 1 seasonal), type set inside the product photo in every hero, five different hero ideas, playful bodies, every row labelled Observed / Inferred / To confirm
-3. **An AI photo shoot** that keeps the real packaging (Pomelli, ~11 scene ideas × 4 variations)
+2. **An AI photo shoot** that keeps the real packaging (Pomelli, ~11 scene ideas × 4 variations, each composed from a real reference ad found on Pinterest or the Meta Ad Library)
+3. **5 on-brand emails built on those photos** (4 welcome + 1 seasonal), laid out from public references (Email Love, Pinterest) that are noticeably better than the brand's own, type set inside the photo in every hero, every row labelled Observed / Inferred / To confirm
 4. **10 static ads** (4:5) from the shoot, with the brand's own lines
 5. **A design dossier**: deck, emails at real size, photos & ads, and how every row was made, split into 4 Figma pages
 
@@ -14,11 +14,13 @@ A free, open source Claude plugin. Give it a brand's URL; you get back a Figma f
 /brand-run https://brand.com
 ```
 
+Order: intake → photo shoot → references + emails on the shoot → ads → Figma dossier. Photos come first, so the emails are never built on flat store packshots.
+
 | Skill | Agent | Writes |
 |---|---|---|
 | `brand-intake` | intake | `BRAND.md`, `VOICE.md`, `ASSETS.md`, `BRAND-CARD.html`, `INTAKE.json` |
-| `lead-design` | designer | `studio/emails.html` + a decision card per email |
-| `photo-shoot` | photographer | `studio/shoots/` + `SHOTS.md` |
+| `photo-shoot` | photographer | `refs/ads/`, `studio/shoots/` + `SHOTS.md` |
+| `lead-design` | designer | `refs/REFS.md`, `studio/emails.html` + a decision card per email |
 | `static-ads` | ad-maker | `studio/ads/` (`scripts/build_ads.py ads.json`) |
 | `brand-dossier` | presenter | `studio/dossier/` (`scripts/build_dossier.py strategy.json`) + the Figma file |
 

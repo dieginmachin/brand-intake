@@ -142,7 +142,7 @@
 
     <div id="intro" style="display:grid;gap:18px;justify-items:center">
       <h1 class="hero-h" id="hh"><span class="wd">One</span> <span class="gi asset" style="--r:-8deg"><svg><use href="#i-asset"/></svg></span> <span class="wd">URL</span> <span class="wd">in.</span><br><span class="wd">A</span> <span class="wd">whole</span> <span class="wd"><em>pitch</em></span> <span class="gi fig" style="--r:7deg"><svg><use href="#i-fig"/></svg></span> <span class="wd"><em>out.</em></span></h1>
-      <p class="sub fade f2">Free Claude skills that learn a brand from its website, then design <b>5 emails</b>, shoot its products with AI, make <b>10 ads</b> and hand you <b>a Figma file to present</b>. Nothing invented: what it can't confirm stays yellow.</p>
+      <p class="sub fade f2">Free Claude skills that learn a brand from its website, shoot its products with AI, design <b>5 emails</b> on those photos, make <b>10 ads</b> and hand you <b>a Figma file to present</b>. Nothing invented: what it can't confirm stays yellow.</p>
     </div>
 
     <form class="quiz fade f3" id="quiz" novalidate>
@@ -195,14 +195,15 @@
 %%SHOWCASE%%
 </section>
 </main>
+%%LEGAL%%
 
 <div class="ld" id="ld" aria-live="polite"><div class="grain"></div><div class="glow"></div>
   <div class="ldc" id="ldc">
     <div class="hi" id="hi"></div>
     <div class="card">
       <div class="step" data-s="0"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span><div><b>Intake · learning the brand</b><small>palette · type · voice · products</small></div><span class="st"></span><div class="vis" id="v0"></div></div>
-      <div class="step" data-s="1"><span class="gi mail"><svg><use href="#i-mail"/></svg></span><div><b>Designer · 5 emails</b><small>a different hero idea each</small></div><span class="st"></span><div class="vis" id="v1"></div></div>
-      <div class="step" data-s="2"><span class="gi cam"><svg><use href="#i-cam"/></svg></span><div><b>Photographer · the shoot</b><small>real pack, new scenes</small></div><span class="st"></span><div class="vis" id="v2"></div></div>
+      <div class="step" data-s="1"><span class="gi cam"><svg><use href="#i-cam"/></svg></span><div><b>Photographer · the shoot</b><small>real pack, new scenes</small></div><span class="st"></span><div class="vis" id="v1"></div></div>
+      <div class="step" data-s="2"><span class="gi mail"><svg><use href="#i-mail"/></svg></span><div><b>Designer · 5 emails</b><small>on those photos</small></div><span class="st"></span><div class="vis" id="v2"></div></div>
       <div class="step" data-s="3"><span class="gi ad"><svg><use href="#i-ad"/></svg></span><div><b>Ad maker · 10 ads</b><small>4:5, the brand's own lines</small></div><span class="st"></span><div class="vis" id="v3"></div></div>
       <div class="step" data-s="4"><span class="gi fig"><svg><use href="#i-fig"/></svg></span><div><b>Presenter · the Figma file</b><small>deck · emails · photos · dossier</small></div><span class="st"></span><div class="vis" id="v4"></div></div>
     </div>
@@ -262,8 +263,8 @@ async function play(x,y){
   for(var s=0;s<5;s++){
     steps[s].classList.add('on');var v=$('#v'+s);
     if(s===0)cols.forEach(function(c,i){var b=document.createElement('i');b.className='sw';b.style.background=c;b.style.animationDelay=(i*.09)+'s';v.appendChild(b)});
-    if(s===1)thumbs(v,mails,30,'top');
-    if(s===2)thumbs(v,SC.photos.filter(function(_,i){return i%4===0}).slice(0,9),30);
+    if(s===2)thumbs(v,mails,30,'top');
+    if(s===1)thumbs(v,SC.photos.filter(function(_,i){return i%4===0}).slice(0,9),30);
     if(s===3)thumbs(v,SC.ads.slice(0,9),30);
     if(s===4)['01 Presentation','02 Emails','03 Photos & ads','04 Dossier'].forEach(function(t,i){var b=document.createElement('span');b.className='fx';b.style.cssText='font:500 11px var(--sans);padding:6px 8px;border-radius:6px;background:#2c2c2c;align-self:center;opacity:0;animation:let .4s '+(i*.2)+'s forwards';b.textContent=t;v.appendChild(b)});
     meter([20,44,66,86,100][s]);await W(950);steps[s].classList.remove('on');steps[s].classList.add('done')}

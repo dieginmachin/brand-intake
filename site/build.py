@@ -23,11 +23,19 @@ URLS = {
         "NEXT_URL": "https://claude.ai/artifact/LmwQv1MHv9W6vY26dXhMU4",
         "REPO_URL": "https://github.com/dieginmachin/brand-intake",
         "STUDIO_URL": "https://www.halloftemplates.com/studio-founding",
+        # Email Studio workshop ($100, every 2 weeks, 25 seats). No checkout yet: set its URL here when it exists.
+        "WORKSHOP_URL": "#workshop",
+        # first close date, then every 14 days (Dec 8, 2026 23:59 Monterrey, same rhythm as Hub de Contenido): confirm with Diego
+        "WORKSHOP_CLOSE": "2026-12-09T05:59:59Z",
     },
     "cf": {
         "NEXT_URL": "https://www.halloftemplates.com/brand-intake-repo",
         "REPO_URL": "https://github.com/dieginmachin/brand-intake",
         "STUDIO_URL": "https://www.halloftemplates.com/studio-founding",
+        # Email Studio workshop ($100, every 2 weeks, 25 seats). No checkout yet: set its URL here when it exists.
+        "WORKSHOP_URL": "#workshop",
+        # first close date, then every 14 days (Dec 8, 2026 23:59 Monterrey, same rhythm as Hub de Contenido): confirm with Diego
+        "WORKSHOP_CLOSE": "2026-12-09T05:59:59Z",
     },
 }
 
@@ -72,6 +80,11 @@ def fill(name, mode, rows, sha=None):
         src = src.replace("%%FLOW%%", (ROOT / "src/flow.html").read_text())
         css += "\n" + (ROOT / "src/flow.css").read_text()
         js += "\n" + (ROOT / "src/flow.js").read_text()
+    for key, part in (("%%WORKSHOP%%", "workshop"), ("%%LEGAL%%", "legal")):  # Email Studio workshop (landing), legal footer (both)
+        if key in src:
+            src = src.replace(key, (ROOT / f"src/{part}.html").read_text())
+            css += "\n" + (ROOT / f"src/{part}.css").read_text()
+            js += "\n" + (ROOT / f"src/{part}.js").read_text()
     if "%%SHOWCASE%%" in src:  # the anonymised run + the crew, shared by both pages
         src = src.replace("%%SHOWCASE%%", (ROOT / "src/showcase.html").read_text())
         css += "\n" + (ROOT / "src/showcase.css").read_text()
