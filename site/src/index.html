@@ -1,7 +1,7 @@
-<title>Brand Intake · make Claude get the brand</title>
-<meta name="description" content="Free, open source Claude skill. Four gates before anyone designs: brand, understood at 100%, templates from Figma plus 249 layouts, inspiration as moves.">
+<title>Brand Intake · give Claude a URL, get back the whole pitch</title>
+<meta name="description" content="Free, open source Claude skills: learn a brand at 100%, then 5 on-brand emails, an AI product photo shoot, 10 static ads and a Figma file to present. One command.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@500;800;900&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
 %%CSS%%
 html{scroll-behavior:smooth}
@@ -306,12 +306,13 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
 .dock a:last-child{background:var(--ink);color:var(--paper)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dock,:root:not([data-theme="light"]) .hello{background:rgba(28,28,26,.7)}}
 @media(max-width:480px){.dock a{padding:9px 11px;font-size:13px}}
+@media(max-width:600px){#frase .gi.fig{display:none}}
 </style>
 <body>
 %%ICONS%%
 <div class="ld" id="ld"><div class="lin">
   <div style="position:relative;display:grid;place-items:center"><span class="ring"></span><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span></div>
-  <h3 id="ldh"></h3><p id="ldp">reading the brand · checking the templates</p><span class="pb"><i></i></span><span class="stp">UNDERSTOOD</span></div>
+  <h3 id="ldh"></h3><p id="ldp">reading the brand · building the pitch</p><span class="pb"><i></i></span><span class="stp">UNDERSTOOD</span></div>
   <button class="skip" id="ldskip" type="button">skip</button></div>
 
 <header class="top"><a class="logo" href="#"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span>Brand Intake</a>
@@ -329,11 +330,11 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
   <span class="fl hm" style="left:8%;top:52%;--r:8deg;animation-delay:-6s;filter:blur(7px)"><span class="gi voice" style="--z:84px"><svg><use href="#i-voice"/></svg></span></span>
   <span class="fl" style="right:8%;top:50%;--r:-9deg;animation-delay:-2s;filter:blur(4px)"><span class="gi spark" style="--z:54px"><svg><use href="#i-spark"/></svg></span></span>
   <div class="hin">
-    <span class="hello" id="hello"><span class="gi ok"><svg><use href="#i-ok"/></svg></span><span id="hellot">Free GitHub repo you can copy · MIT · Claude Code and the Claude app</span></span>
+    <span class="hello" id="hello"><span class="gi ok"><svg><use href="#i-ok"/></svg></span><span id="hellot">Free GitHub repo · 5 Claude skills · MIT · Claude Code and the Claude app</span></span>
     <h1 class="frase" id="frase">
-      <span class="t">Make</span> <span class="t">Claude</span> <em class="t">get</em> <span class="t">the</span> <span class="gi pal" style="--r:-8deg"><svg><use href="#i-pal"/></svg></span> <span class="t">brand</span>
-      <span class="t">before</span> <span class="t">it</span> <span class="t">designs</span> <span class="t">a</span> <span class="gi tpl" style="--r:7deg"><svg><use href="#i-tpl"/></svg></span> <span class="t">thing.</span></h1>
-    <p class="lede rv">Four gates, in order: the brand, a signed <b>understood at 100%</b>, the templates from its Figma plus 249 proven layouts, and the inspiration you love turned into moves. Then you design.</p>
+      <span class="t">Give</span> <span class="t">Claude</span> <span class="t">a</span> <span class="t">brand's</span> <span class="gi asset" style="--r:-8deg"><svg><use href="#i-asset"/></svg></span> <span class="t">URL.</span>
+      <span class="t">Get</span> <span class="t">back</span> <span class="t">the</span> <em class="t">whole</em> <span class="gi fig" style="--r:7deg"><svg><use href="#i-fig"/></svg></span> <em class="t">pitch.</em></h1>
+    <p class="lede rv">Five skills in a row. It learns the brand and you sign it at <b>100% understood</b>. Then it designs <b>5 emails</b>, shoots the products with AI, makes <b>10 ads</b> and builds the <b>Figma file</b> you present. Anything it can't confirm stays yellow.</p>
     <div class="cta-row rv d1">
       <span class="cmd"><code><span class="p">/plugin</span> marketplace add dieginmachin/brand-intake</code><button class="cp" data-copy="/plugin marketplace add dieginmachin/brand-intake" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span>
       <a class="btn btn-ink" href="#install">How to install <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
@@ -363,8 +364,12 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
   </div>
 </section>
 
+<section class="sec" id="made">
+%%SHOWCASE%%
+</section>
+
 <section class="sec w flowsec" id="flow">
-  <div class="head"><span class="lab rv">The whole process, on a loop</span><h2 class="rv">From a URL to <em>ready to design.</em></h2><p class="lede rv d1">Watch one brand go through. Each gate does its job, writes its file, and hands the brand on only when the last one is signed.</p></div>
+  <div class="head"><span class="lab rv">Skill 1, on a loop</span><h2 class="rv">From a URL to <em>understood.</em></h2><p class="lede rv d1">Nothing gets designed until the brand is signed. Watch one brand go through the intake: each gate writes its file and hands the brand on only when the last one is approved.</p></div>
   <div class="rv d1">%%FLOW%%</div>
 </section>
 
@@ -378,7 +383,7 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
 </section>
 
 <section class="sec w" id="how" style="padding-top:0">
-  <div class="head"><span class="lab rv">How it works</span><h2 class="rv">Four gates. <em>No skipping.</em></h2><p class="lede rv d1">Each gate writes a file you can read. The next one doesn't open until a human says yes to the last.</p></div>
+  <div class="head"><span class="lab rv">Skill 1 · Intake</span><h2 class="rv">Four gates. <em>No skipping.</em></h2><p class="lede rv d1">Each gate writes a file you can read. The next one doesn't open until a human says yes to the last. Then the Designer, Photographer, Ad maker and Presenter take it from there.</p></div>
   <div class="gates">
     <nav class="gnav" id="gnav">
       <a href="#g1" data-g="0"><span class="n">1</span><span><b>Brand</b><small>elements, words, assets</small></span></a>
@@ -423,12 +428,13 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
 <section class="sec w" id="figma">
   <div class="fig">
     <div class="rv"><span class="lab">Requirements</span><h2 style="font-size:clamp(44px,6vw,84px);line-height:.95;margin:14px 0 18px">Yes, it needs <em>Figma.</em></h2>
-      <p class="lede" style="margin:0 0 24px">The templates live there, so the intake reads them there. It connects through the official Figma MCP server, read only. It never edits a brand's file.</p>
+      <p class="lede" style="margin:0 0 24px">The brand's templates live there and the pitch lands there. It connects through the official Figma MCP server, reads the brand's file without touching it, and builds the pitch in a new file of yours.</p>
       <div class="needs">
         <div class="need"><span class="gi fig"><svg><use href="#i-fig"/></svg></span><div><b>Figma MCP connected <span class="tag req">required</span></b><span>Phase 3 reads approved emails; phase 1 pulls colour variables, logos and fonts.</span></div></div>
         <div class="need"><span class="gi code"><svg><use href="#i-code"/></svg></span><div><b>Claude Code or the Claude app <span class="tag req">required</span></b><span>Claude Code runs everything. The app works too: you attach the website extraction yourself.</span></div></div>
         <div class="need"><span class="gi asset"><svg><use href="#i-asset"/></svg></span><div><b>Node 18+ and Python 3 <span class="tag opt">Claude Code</span></b><span>For <code>npx dembrandt</code> and the four small scripts. No other dependencies.</span></div></div>
-        <div class="need"><span class="gi lock"><svg><use href="#i-lock"/></svg></span><div><b>No Figma yet?</b><span>Phases 1 and 2 still run from the website. Phase 3 stops and tells you what's blocked.</span></div></div>
+        <div class="need"><span class="gi cam"><svg><use href="#i-cam"/></svg></span><div><b>Pomelli, Google Labs <span class="tag opt">photo shoot</span></b><span>Free with a Google account. You run the shots in your browser; nothing downloads without your OK.</span></div></div>
+        <div class="need"><span class="gi lock"><svg><use href="#i-lock"/></svg></span><div><b>No Figma yet?</b><span>The intake, the emails and the ads still run from the website as HTML. Only the Figma file waits.</span></div></div>
       </div></div>
     <div class="canvas rv d1" id="canvas"><span class="ro"><span class="gi lock"><svg><use href="#i-lock"/></svg></span>read only</span><div class="readout" id="ro"></div>
       <div class="cur" id="cf" style="transform:translate(40px,60px)"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#7B61FF" stroke="#fff" stroke-width="1.5"/></svg><span style="background:#7B61FF">Claude</span></div></div>
@@ -445,7 +451,10 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
       <div class="ghbar"><span class="br">⎇ main</span><span class="ghb">Go to file</span><span class="ghb code" id="ghcode">&lt;&gt; Code ▾</span></div>
       <div class="ghf">
         <div><i>▰</i><span>.claude-plugin</span><small>marketplace for /plugin install</small></div>
-        <div><i>▰</i><span>plugins/brand-intake/skills/brand-intake</span><small>SKILL.md, 4 phases, scripts</small></div>
+        <div><i>▰</i><span>plugins/brand-intake/skills/brand-intake</span><small>the intake: 4 gates, scripts</small></div>
+        <div><i>▰</i><span>…/skills/lead-design · photo-shoot</span><small>5 emails · the AI shoot</small></div>
+        <div><i>▰</i><span>…/skills/static-ads · brand-dossier</span><small>10 ads · the Figma file</small></div>
+        <div><i>▰</i><span>…/agents · commands/brand-run</span><small>the crew, one command</small></div>
         <div><i>▰</i><span>…/data</span><small>catalog.json · 249 layouts</small></div>
         <div><i>▰</i><span>…/examples/fernhill</span><small>a full dry run</small></div>
         <div><i class="d">▤</i><span>README.md</span><small>install in 2 minutes</small></div>
@@ -469,13 +478,13 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
         <div class="stp2"><span class="n">1</span><div><b>Add the marketplace</b><span class="cmd"><code><span class="p">/plugin</span> marketplace add dieginmachin/brand-intake</code><button class="cp" data-copy="/plugin marketplace add dieginmachin/brand-intake" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span></div></div>
         <div class="stp2"><span class="n">2</span><div><b>Install the skill</b><span class="cmd"><code><span class="p">/plugin</span> install brand-intake@brand-intake</code><button class="cp" data-copy="/plugin install brand-intake@brand-intake" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span></div></div>
         <div class="stp2"><span class="n">3</span><div><b>Connect Figma</b><p>Add the official Figma MCP server in Claude Code and sign in. The skill checks the connection before phase 3.</p></div></div>
-        <div class="stp2"><span class="n">4</span><div><b>Run it on a brand</b><span class="cmd"><code>brand intake for fernhill.com, emails in Figma</code><button class="cp" data-copy="Run brand intake for <brand website>. Their emails are in Figma: <figma link>" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span></div></div>
+        <div class="stp2"><span class="n">4</span><div><b>Run it on a brand</b><span class="cmd"><code><span class="p">/brand-run</span> fernhill.com</code><button class="cp" data-copy="/brand-run <brand website>" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span></div></div>
       </div>
       <div class="steps" id="s-app" hidden>
-        <div class="stp2"><span class="n">1</span><div><b>Download the skill zip</b><p>From the repo's Releases page: <code>brand-intake.zip</code>.</p></div></div>
-        <div class="stp2"><span class="n">2</span><div><b>Upload it in Settings › Capabilities › Skills</b><p>Turn on the Figma connector in the same place.</p></div></div>
+        <div class="stp2"><span class="n">1</span><div><b>Download the 5 skill zips</b><p>From the repo's Releases page: <code>brand-intake</code>, <code>lead-design</code>, <code>photo-shoot</code>, <code>static-ads</code>, <code>brand-dossier</code>.</p></div></div>
+        <div class="stp2"><span class="n">2</span><div><b>Upload each in Settings › Capabilities › Skills</b><p>Turn on the Figma connector in the same place.</p></div></div>
         <div class="stp2"><span class="n">3</span><div><b>Attach the website extraction</b><p>The app can't run <code>npx</code>. Run <code>npx dembrandt &lt;url&gt; --save-output</code> once on your computer and attach the JSON.</p></div></div>
-        <div class="stp2"><span class="n">4</span><div><b>Say "brand intake"</b><p>It walks the four gates with you in the chat.</p></div></div>
+        <div class="stp2"><span class="n">4</span><div><b>Say "brand run" and paste the URL</b><p>It walks the intake with you, then designs the emails and the ads in the chat. The Figma file needs the Figma connector.</p></div></div>
       </div>
       <div class="steps" id="s-git" hidden>
         <div class="stp2"><span class="n">1</span><div><b>Copy the repo</b><span class="cmd"><code><span class="p">git</span> clone %%REPO_URL%%.git</code><button class="cp" data-copy="git clone %%REPO_URL%%.git" aria-label="Copy"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></span></div></div>
@@ -493,16 +502,20 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
       <div class="f">&nbsp;&nbsp;TEMPLATES.md <i>· coverage + picks</i></div>
       <div class="f">&nbsp;&nbsp;INSPO.md <i>· 6 moves mapped</i></div>
       <div class="f">&nbsp;&nbsp;INTAKE.json</div>
-      <span class="rd" id="rd">READY</span>
+      <div class="f">&nbsp;&nbsp;emails/ <i>· 5 × 600 px</i></div>
+      <div class="f">&nbsp;&nbsp;shoot/ <i>· the product photos</i></div>
+      <div class="f">&nbsp;&nbsp;ads/ <i>· 10 × 4:5</i></div>
+      <div class="f">&nbsp;&nbsp;dossier/ <i>· → Figma, 4 pages</i></div>
+      <span class="rd" id="rd">READY TO PITCH</span>
     </div>
   </div>
 </section>
 
 <section class="sec w" id="next" style="padding-top:0">
   <div class="next">
-    <div class="nx a rv"><div class="art" id="art1"></div><span class="lab">Free · MIT</span><h3>Brand Intake</h3><p>The four gates, the scripts, the Brand Card and the 249 layouts. Fork it, change it, use it on every client.</p>
+    <div class="nx a rv"><div class="art" id="art1"></div><span class="lab">Free · MIT</span><h3>Brand Intake</h3><p>All five skills: the intake, the emails, the photo shoot, the ads and the Figma dossier, plus the 249 layouts. Fork it, change it, run it on every lead.</p>
       <div class="cta-row" style="justify-content:flex-start"><a class="btn btn-ink" href="%%REPO_URL%%" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg>Get it on GitHub</a></div></div>
-    <div class="nx b rv d1"><div class="art" id="art2"></div><span class="soon"><span class="live"></span>the next step</span><h3 style="margin-top:12px">Email Studio</h3><p>Brand understood. Now a crew of Claude agents designs the emails in Figma from those approved rows, and a Reviewer checks every one before you see it.</p>
+    <div class="nx b rv d1"><div class="art" id="art2"></div><span class="soon"><span class="live"></span>the next step</span><h3 style="margin-top:12px">Email Studio</h3><p>They said yes. Now run the calendar: a crew of Claude agents designs every send in Figma from the brand's approved rows, and a Reviewer checks each one before you see it.</p>
       <a class="btn btn-go" href="%%STUDIO_URL%%" style="align-self:flex-start">See the Studio <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
@@ -515,12 +528,15 @@ footer{padding:60px var(--gut) 120px;text-align:center;color:var(--mute);font-si
     <details><summary>Do I need Figma?</summary><p>For the templates phase, yes: it reads the brand's approved emails there through the official Figma MCP server, read only. Phases 1 and 2 run from the website alone.</p></details>
     <details><summary>Are the 249 templates someone's client work?</summary><p>They're layouts: module stacks like "hero photo with title, story, 2x2 product grid, reviews, footer", with the email type, what it fits and a score. No brand names, copy, photos or Figma links ship in the repo.</p></details>
     <details><summary>Does it work in the Claude app?</summary><p>Yes. Upload the skill zip and turn on the Figma connector. The app can't run npx, so you attach the website extraction JSON once.</p></details>
-    <details><summary>Only emails?</summary><p>Phases 1, 2 and 4 work for any brand work. The template catalog and coverage map are email-first for now.</p></details>
+    <details><summary>Is the example a real brand?</summary><p>Yes: a Mexican chile-candy brand with no email library, run end to end. Its name and logo are hidden on this page and blurred on the packs; the designs, photos and ads are what came out.</p></details>
+    <details><summary>Where do the product photos come from?</summary><p>Pomelli, a free Google Labs tool. You give it the brand's real packshot plus a reference ad for the composition only; the pack stays exactly as it is and no text is added. You approve every download.</p></details>
+    <details><summary>Does it invent offers, codes or reviews?</summary><p>Never. Anything the brand hasn't confirmed (welcome offer, code, real reviews, shipping, prices) stays as a yellow placeholder, and every row in the dossier says whether it came from the site, was inferred, or is waiting on the brand.</p></details>
+    <details><summary>Only emails?</summary><p>Emails, static ads and product photos. The intake works for any brand work; the template catalog is email-first for now.</p></details>
   </div>
 </section>
 </main>
 <footer>Brand Intake · open source by Hall Of Templates · MIT</footer>
-<nav class="dock" id="dock"><a href="#flow">How it moves</a><a href="#lib">249 layouts</a><a href="#repo">The repo</a><a href="#install">Install</a></nav>
+<nav class="dock" id="dock"><a href="#made">What came back</a><a href="#crew">The crew</a><a href="#repo">The repo</a><a href="#install">Install</a></nav>
 <div class="peek" id="peek"></div>
 
 <script>

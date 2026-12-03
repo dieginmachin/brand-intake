@@ -1,8 +1,10 @@
 {
   "name": "brand-intake",
-  "version": "0.1.0",
-  "description": "Four gates before anyone designs for a brand: brand, understood at 100%, templates from Figma + 250 layouts, inspiration as moves. Needs the Figma MCP server.",
-  "author": { "name": "Diego Garza" },
+  "version": "0.2.0",
+  "description": "From a brand's URL to a Figma file: brand intake (four gates), 5 on-brand emails with type inside the photo, an AI photo shoot that keeps the real pack, 10 static ads and a design dossier. /brand-run <url>. Needs the Figma MCP server.",
+  "author": {
+    "name": "Diego Garza"
+  },
   "homepage": "https://www.halloftemplates.com/brand-intake-skill",
   "repository": "https://github.com/dieginmachin/brand-intake",
   "license": "MIT"

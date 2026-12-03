@@ -55,6 +55,9 @@ mark.ph{background:#fff3a6;color:#4b3c00;padding:0 .25em;border-radius:4px}
 .gi.fig{--g:linear-gradient(145deg,#3a3a3a,#0d0d0d)}
 .gi.tpl{--g:linear-gradient(145deg,#e4ff8a,#9ccc12)}.gi.tpl svg{stroke:#1d2a00}
 .gi.spark{--g:linear-gradient(145deg,#ffb8d2,#e0457f)}
+.gi.cam{--g:linear-gradient(145deg,#ffe08a,#f59e0b)}
+.gi.ad{--g:linear-gradient(145deg,#ff9b8a,#e5372b)}
+.gi.mail{--g:linear-gradient(145deg,#9fe7d2,#0f8f7a)}
 .gi.ok{--g:linear-gradient(145deg,#6be3a9,#11865a)}
 .gi.stamp{--g:linear-gradient(145deg,#2b2b29,#050505)}
 .gi.code{--g:linear-gradient(145deg,#4a4a48,#161615)}

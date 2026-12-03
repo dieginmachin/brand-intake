@@ -1,0 +1,24 @@
+{
+  "title": "Fernhill · static ads · 4:5",
+  "lang": "en",
+  "brand": {
+    "name": "FERNHILL",
+    "logo": "",
+    "font": "Montserrat",
+    "cta": "#2F6B4F",
+    "accent": "#E0703A",
+    "accent_deep": "#8A3A16"
+  },
+  "ads": [
+    {"layout": "sticker", "shot": "shoots/s1-1.jpg", "product": "Morning Blend", "lines": ["ONE CUP<br>LEADS TO TWO"], "cta": "SHOP NOW", "why": "The brand's About line as a sticker headline."},
+    {"layout": "band", "shot": "shoots/s2-1.jpg", "product": "Cold Brew", "lines": ["SLOW STEEPED,<br>NEVER BITTER"], "tag": "COLD BREW", "cta": "SEE PRODUCT", "why": "The product description, word for word, on a black band."},
+    {"layout": "bars", "shot": "shoots/s3-1.jpg", "product": "Dark Roast", "lines": ["BOLD,", "SMOOTH", "AND A LITTLE WILD."], "price": "[[$ price]]", "price_note": "250 G", "why": "Colour bars + the price as a stamp."},
+    {"layout": "claim", "shot": "shoots/s4-1.jpg", "product": "Morning Blend", "lines": ["YOUR NEW<br>MORNING<br>RITUAL"], "color": "#2F6B4F", "deep": "#173A2A", "cta": "GET YOURS", "why": "Homepage line + menu CTA."},
+    {"layout": "checklist", "shot": "shoots/s5-1.jpg", "product": "Bundle", "lines": ["BUILD YOUR BOX", "Pick your roasts", "Add [[3 or more]] bags", "Save [[% saving]]"], "cta": "BUILD YOUR BOX", "why": "Checklist offer card."},
+    {"layout": "split", "shot": "shoots/s6-1.jpg", "product": "Whole Bean", "lines": ["THE BAG.", "WHAT'S<br>INSIDE."], "tag": "WHOLE BEAN", "why": "The photo split in two, one phrase per half."},
+    {"layout": "question", "shot": "shoots/s7-1.jpg", "product": "Recipes", "lines": ["HOW DO<br>YOU TAKE<br>YOURS?"], "color": "#3A8FB7", "deep": "#1C4E66", "cta": "SEE RECIPES", "why": "The question from their homepage over a flat lay."},
+    {"layout": "review", "shot": "shoots/s1-2.jpg", "product": "Morning Blend", "lines": [], "cta": "SHOP NOW", "why": "A real review on top of the photo (waiting for the brand's reviews)."},
+    {"layout": "seasonal", "shot": "shoots/s8-1.jpg", "product": "Gift box", "eyebrow": "LIMITED EDITION", "lines": ["THE GIFT<br>THEY'LL OPEN FIRST"], "color": "#B8292F", "deep": "#5E0F12", "tag": "ORDER BY [[date]]", "why": "Seasonal edition + order-by date."},
+    {"layout": "lineup", "shot": "shoots/s9-1.jpg", "product": "Range", "lines": ["MEET<br>THE RANGE"], "color": "#7A5CC2", "deep": "#3B2A66", "tag": "[[N]] ROASTS", "cta": "SEE ALL", "why": "Line-up of three bags under the homepage title."}
+  ]
+}

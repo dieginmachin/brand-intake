@@ -3,14 +3,15 @@
 
   python3 -I build.py            -> pages/optin.html, pages/index.html   (preview: links between artifacts)
   python3 -I build.py --cf       -> cf/optin.html, cf/index.html         (ClickFunnels custom HTML: page token + SDK, all inline)
-  python3 -I build.py --cf --cdn=<sha>  -> same, but CSS/JS go to site/assets/ and load from jsDelivr @<sha>
+  python3 -I build.py --cf --cdn=<sha>  -> same, but CSS/JS go to site/assets/ and load from jsDelivr @<sha>, and so do the
+     showcase images in site/img/ (preview and plain --cf inline them as data URIs)
      (commit + push site/assets first, then build again with that commit's sha, then upload cf/*.html)
 
 Sources: src/optin.html, src/index.html, src/base.css, src/base.js, src/icons.svg.
 Layouts come from ../plugins/brand-intake/skills/brand-intake/data/catalog.json (public, anonymised).
 URLs live at the top of this file. No dependencies.
 """
-import json, re, sys
+import base64, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -50,7 +51,18 @@ def layouts():
     return [r + ["", ""] for r in SAMPLE * 32][:250], True
 
 
-def fill(name, mode, rows):
+def images(src, sha=None):
+    """%%IMG:showcase/emails/x.jpg%% -> data URI (preview, or CF without --cdn) or jsDelivr @sha (CF with --cdn).
+    %%IMGS:showcase/photos%% -> JSON list of every jpg in that folder, same rule."""
+    def one(rel):
+        if sha:
+            return f"https://cdn.jsdelivr.net/gh/dieginmachin/brand-intake@{sha}/site/img/{rel}"
+        return "data:image/jpeg;base64," + base64.b64encode((ROOT / "img" / rel).read_bytes()).decode()
+    src = re.sub(r"%%IMGS:([\w/.-]+)%%", lambda m: json.dumps([one(f"{m.group(1)}/{f.name}") for f in sorted((ROOT / "img" / m.group(1)).glob("*.jpg"))]), src)
+    return re.sub(r"%%IMG:([\w/.-]+)%%", lambda m: one(m.group(1)), src)
+
+
+def fill(name, mode, rows, sha=None):
     src = (ROOT / "src" / f"{name}.html").read_text()
     css = (ROOT / "src/base.css").read_text()
     js = (ROOT / "src/base.js").read_text()
@@ -60,7 +72,12 @@ def fill(name, mode, rows):
         src = src.replace("%%FLOW%%", (ROOT / "src/flow.html").read_text())
         css += "\n" + (ROOT / "src/flow.css").read_text()
         js += "\n" + (ROOT / "src/flow.js").read_text()
+    if "%%SHOWCASE%%" in src:  # the anonymised run + the crew, shared by both pages
+        src = src.replace("%%SHOWCASE%%", (ROOT / "src/showcase.html").read_text())
+        css += "\n" + (ROOT / "src/showcase.css").read_text()
+        js += "\n" + (ROOT / "src/showcase.js").read_text()
     src = src.replace("%%CSS%%", css).replace("%%JS%%", js).replace("%%ICONS%%", icons)
+    src = images(src, sha)
     slim = json.dumps([[r[0], r[1]] for r in rows], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     src = src.replace("%%LAYOUTS%%", slim).replace("%%CATALOG%%", data)
     urls = dict(URLS[mode])
@@ -122,7 +139,7 @@ def main():
     outdir = ROOT / ("cf" if cf else "pages")
     outdir.mkdir(exist_ok=True)
     for name in ("optin", "index"):
-        body = fill(name, mode, rows)
+        body = fill(name, mode, rows, sha)
         tok = tokens.get(name, {}).get("token") if cf else None
         if cf and not tok:
             print(f"WARNING {name}: no cf-page-token yet (create the page first, put the token in cf-pages.json)")

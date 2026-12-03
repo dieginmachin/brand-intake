@@ -1,8 +1,36 @@
 # Brand Intake
 
-**Make Claude get the brand before it designs a thing.**
+**Make Claude get the brand before it designs a thing. Then let it design.**
 
-A free, open source Claude skill with four gates. Each gate writes a file you can read, and the next one doesn't open until a human says yes to the last.
+A free, open source Claude plugin. Give it a brand's URL; you get back a Figma file with:
+
+1. **A Brand Card** the brand signs line by line (colours, type, voice, products, assets, every value with its source)
+2. **5 on-brand emails** (4 welcome + 1 seasonal), type set inside the product photo in every hero, five different hero ideas, playful bodies, every row labelled Observed / Inferred / To confirm
+3. **An AI photo shoot** that keeps the real packaging (Pomelli, ~11 scene ideas × 4 variations)
+4. **10 static ads** (4:5) from the shoot, with the brand's own lines
+5. **A design dossier**: deck, emails at real size, photos & ads, and how every row was made, split into 4 Figma pages
+
+```
+/brand-run https://brand.com
+```
+
+| Skill | Agent | Writes |
+|---|---|---|
+| `brand-intake` | intake | `BRAND.md`, `VOICE.md`, `ASSETS.md`, `BRAND-CARD.html`, `INTAKE.json` |
+| `lead-design` | designer | `studio/emails.html` + a decision card per email |
+| `photo-shoot` | photographer | `studio/shoots/` + `SHOTS.md` |
+| `static-ads` | ad-maker | `studio/ads/` (`scripts/build_ads.py ads.json`) |
+| `brand-dossier` | presenter | `studio/dossier/` (`scripts/build_dossier.py strategy.json`) + the Figma file |
+
+Nothing is invented: offers, codes, reviews, shipping and missing prices stay as yellow placeholders until the brand answers them. Nothing is sent to anyone.
+
+## What it produced
+
+First full run: a Mexican chile-candy brand (anonymised here), from its website only. 5 emails, 36 photo-shoot images in 11 scene ideas, 10 static ads and a 4-page Figma file, in one afternoon. Every hero put the type inside the photo; reviews, offer and shipping stayed yellow for the brand to fill.
+
+## The four intake gates
+
+Each gate writes a file you can read, and the next one doesn't open until a human says yes to the last.
 
 | Gate | What happens | Writes |
 |---|---|---|
@@ -20,14 +48,15 @@ A free, open source Claude skill with four gates. Each gate writes a file you ca
 /plugin marketplace add dieginmachin/brand-intake
 /plugin install brand-intake@brand-intake
 ```
-Then connect the official Figma MCP server and say: *"brand intake for fernhill.com, their emails are in Figma: &lt;link&gt;"*.
+Then connect the official Figma MCP server and run `/brand-run fernhill.com`, or one step at a time: *"brand intake for fernhill.com, their emails are in Figma: &lt;link&gt;"*.
 
-**Claude app**: download `brand-intake.zip` from Releases, upload it in Settings › Capabilities › Skills, and turn on the Figma connector. The app can't run `npx`, so run `npx dembrandt <url> --save-output` once and attach the JSON.
+**Claude app**: download the skill zips from Releases (`brand-intake.zip`, `lead-design.zip`, `photo-shoot.zip`, `static-ads.zip`, `brand-dossier.zip`), upload each in Settings › Capabilities › Skills, and turn on the Figma connector. The app can't run `npx`, so run `npx dembrandt <url> --save-output` once and attach the JSON.
 
 ## Requirements
 
 - **Figma MCP server (required for gate 3, used in gate 1).** Read only: the skill never edits a brand's file. Without Figma, gates 1 and 2 run from the website and gate 3 tells you it's blocked.
-- Node 18+ for `npx dembrandt` (Claude Code), Python 3 for the scripts. No other dependencies.
+- Node 18+ for `npx dembrandt` (Claude Code), Python 3 for the scripts, Chrome for headless renders. No other dependencies.
+- A Google account for Pomelli (labs.google.com/pomelli) for the photo shoot. You approve every download.
 
 ## The 249 layouts
 
@@ -40,6 +69,7 @@ python3 scripts/match_templates.py brands/<slug>/INTAKE.json --top 3
 ## Try it without a brand
 
 `examples/fernhill/` is a made-up brand. `python3 scripts/intake_status.py examples/fernhill` shows a 95% intake with one wrong field; `brand_card.py examples/fernhill` renders its card.
+`static-ads/examples/ads.example.json` and `brand-dossier/examples/strategy.example.json` show the shape of the ads and the dossier for the same made-up brand.
 
 ## Licence
 

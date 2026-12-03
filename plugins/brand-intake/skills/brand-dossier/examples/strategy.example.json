@@ -1,0 +1,54 @@
+{
+  "lang": "en",
+  "date": "December 2026",
+  "headline": "5 emails,<br>made for<br>Fernhill",
+  "intro": "Designed from fernhill.com: its products, its colours and the way it talks.",
+  "brand": {
+    "name": "FERNHILL",
+    "line": "Slow coffee,<br>fast mornings.",
+    "summary": "Everything comes from fernhill.com: a colour per roast, a chunky sans in caps, kraft bags with a fern mark, and a voice that talks to you like a neighbour.",
+    "font": "Montserrat",
+    "accent": "#E0703A",
+    "palette": [["#2F6B4F", "Morning Blend"], ["#E0703A", "Dark Roast"], ["#3A8FB7", "Cold Brew"], ["#C9A227", "Decaf"]],
+    "quotes": ["One cup leads to two", "Roasted on Tuesdays, gone by Friday"],
+    "type_note": "Body in 400 · CTA as a green pill",
+    "packshots": ["img/p1.jpg", "img/p2.jpg", "img/p3.jpg", "img/p4.jpg"]
+  },
+  "process": [
+    ["Brand", "Colours, type, products, prices and real lines from the site."],
+    ["References", "Emails from coffee brands that work, turned into moves, not copies."],
+    ["Order and rhythm", "A different hero in every email, no body block twice in a row."],
+    ["Design", "Type inside the photo in the hero; lists, icons and reviews in the body."],
+    ["Review", "Every row labelled: observed, inferred or to confirm."]
+  ],
+  "references": [
+    {"image": "refs/r1.jpg", "move": "Headline set inside the photo, low"},
+    {"image": "refs/r2.jpg", "move": "One word repeated behind the product"}
+  ],
+  "rules": [
+    ["A different hero per send", "Type inside the photo in all 5, with 5 different ideas."],
+    ["No repeated blocks", "No body module appears in two sends in a row."],
+    ["Their words first", "Real lines from the site in heroes and headlines."],
+    ["Nothing invented", "Offer, code, reviews, shipping and missing prices in yellow."]
+  ],
+  "emails": [
+    {"code": "WE-01", "name": "Welcome", "product": "Morning Blend", "image": "emails/e1.jpg",
+     "subject": "Welcome to your new morning", "preview": "One cup leads to two (here's the first).",
+     "goal": "Introduce the brand and get the first order.", "hero": "MORNING above the bag, RITUAL inside the photo.",
+     "move": "Headline inside the photo, low, on its own colour.", "photos": "Packshots + photo shoot",
+     "rows": [["Hero: MORNING / RITUAL with a roast sticker", "i"], ["Letter: 'Roasted on Tuesdays, gone by Friday'", "o"], ["2 polaroids", "i"], ["5 reasons, numbered", "i"], ["2 reviews with photo", "p"], ["First-order coupon", "p"], ["Trust row + footer", "p"]]},
+    {"code": "WE-02", "name": "Hero product", "product": "Cold Brew", "image": "emails/e2.jpg",
+     "subject": "Slow steeped, never bitter", "preview": "3 ways to drink it.", "goal": "Sell one product with its own line.",
+     "hero": "The product line in 3 colour bars + the price as a stamp.", "move": "Line in the photo + icon list.", "photos": "Photo shoot",
+     "rows": [["Hero: 3 bars + price", "o"], ["3 ways to drink it, zigzag", "i"], ["What's in the bag, icons", "o"], ["Strength ladder", "p"], ["Review", "p"]]}
+  ],
+  "photos": [
+    {"code": "S1", "product": "Morning Blend", "what": "Bag on a pile of beans in a basket", "images": ["shoots/s1-1.jpg", "shoots/s1-2.jpg"]},
+    {"code": "S2", "product": "Cold Brew", "what": "A hand pulling a can out of the box", "images": ["shoots/s2-1.jpg"]}
+  ],
+  "ads": [
+    {"image": "ads/ad-01.jpg", "why": "About line as a sticker headline"},
+    {"image": "ads/ad-02.jpg", "why": "Product description on a black band"}
+  ],
+  "pending": ["Welcome offer and code", "Real reviews (text, name, city) and rating", "Shipping times and cost", "Prices for every product", "Order-by date for the holidays", "Physical address for the footer"]
+}
