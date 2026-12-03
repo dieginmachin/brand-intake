@@ -31,6 +31,7 @@
 .form button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .3s var(--spring)}
 .form button:hover svg{transform:translateX(3px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .form{background:rgba(28,28,40,.72);border-color:rgba(255,255,255,.08)}}
+.oerr{margin:-8px 0 0;padding:10px 14px;border-radius:12px;background:#ffe4ea;color:#8a1030;font-size:14px}.form button:disabled{opacity:.7;cursor:wait}
 .fine{margin:-6px 0 0;font-size:13px;color:var(--ink2)}
 .checks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .ck{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:99px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);font:500 13px var(--sans);color:var(--ink2);box-shadow:0 0 0 1px var(--glass-line)}
@@ -153,6 +154,7 @@
       <input id="em" name="email" type="email" data-cf-element="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
       <button type="submit" id="go">Send me the skills <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
     </form>
+    <p class="oerr" id="oerr" role="alert" hidden></p>
     <p class="fine fade f3">One email with the download and how to add it to Claude. Unsubscribe anytime.</p>
     <div class="checks fade f4"><span class="ck"><span class="gi stamp"><svg><use href="#i-ok"/></svg></span>Free</span><span class="ck"><span class="gi mail"><svg><use href="#i-ok"/></svg></span>Nothing to code</span><span class="ck"><span class="gi fig"><svg><use href="#i-ok"/></svg></span>You approve every step</span></div>
   </div>
@@ -229,15 +231,36 @@ var CAPS=[['Step 1 · Brand','It reads the site. <em>You sign the Brand Card.</e
 var played=false,skip=false;
 function cap(i,name){var c=$('#cap');if(i<0){c.innerHTML='<small>Hi'+(name?', '+name.replace(/[<&>"]/g,''):'')+'</small><b>Here\'s what you just got. <em>One website in.</em></b>';return}
   if(i>4)return;c.innerHTML='<small>'+CAPS[i][0]+'</small><b>'+CAPS[i][1]+'</b>';$$('#dots i').forEach(function(d,j){d.classList.toggle('on',j<=i)})}
+// Sign-up: the contact goes to ClickFunnels (CfSdk.contact.submit) while the run plays, then the visitor moves on to the next step.
+var busy=false;
+function sdkReady(ms){return new Promise(function(res){var t0=Date.now();(function f(){if(window.CfSdk&&CfSdk.contact)return res(true);if(Date.now()-t0>ms)return res(false);setTimeout(f,120)})()})}
+function sendContact(email,name){
+  if(!document.querySelector('meta[name="cf-page-token"]'))return Promise.resolve({preview:true});
+  return sdkReady(8000).then(function(ok){if(!ok)return {ok:false,message:'The sign-up form did not load. Refresh the page and try again.'};
+    return CfSdk.contact.submit({email:email,first_name:name})})}
+function oerr(msg){var o=$('#oerr');o.textContent=msg||'';o.hidden=!msg}
 window.addEventListener('submit',function(e){
   if(e.target.id!=='optin')return;var f=e.target;
-  if(!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}
-  if(played)return; // second pass: the ClickFunnels SDK takes it and redirects to the next step
-  e.preventDefault();e.stopImmediatePropagation();
-  var name=$('#fn').value.trim();keep('bi-name',name);
-  var r=$('#go').getBoundingClientRect();play(r.left+r.width/2,r.top+r.height/2,name).then(function(){played=true;
-    if(window.CfSdk||document.querySelector('meta[name="cf-page-token"]')){f.requestSubmit?f.requestSubmit():f.submit()}
-    else{var a=$('#endgo');if(/claude\.ai/.test(NEXT)){a.target='_blank';a.rel='noopener'}}})
+  e.preventDefault();e.stopImmediatePropagation(); // we send the contact ourselves, below
+  if(busy)return;
+  if(!f.checkValidity()){f.reportValidity();return}
+  busy=true;oerr('');$('#go').disabled=true;
+  var name=$('#fn').value.trim(),email=$('#em').value.trim();keep('bi-name',name);
+  var req=sendContact(email,name);
+  var r=$('#go').getBoundingClientRect();
+  play(r.left+r.width/2,r.top+r.height/2,name).then(function(){return req}).then(function(res){
+    var a=$('#endgo');res=res||{};
+    if(res.ok===false||res.status==='failed'){ // close the loader and say what went wrong
+      var ld=$('#ld');ld.classList.remove('show');document.body.style.overflow='';busy=false;$('#go').disabled=false;
+      var fe=res.fields&&(res.fields.email||res.fields['first-name']);
+      oerr(fe||res.message||'Something went wrong. Please try again.');return}
+    var next=NEXT;
+    if(res.next_url){try{var u=new URL(res.next_url,location.href);if(u.origin!==location.origin||u.pathname!==location.pathname)next=u.href}catch(_){}}
+    a.href=next;
+    if(/claude\.ai/.test(next)){a.target='_blank';a.rel='noopener'}
+    $('#end').classList.add('on');var sk=$('#skip');if(sk)sk.remove();
+    if(res.status==='succeeded'&&next.indexOf('%%')<0)setTimeout(function(){location.assign(next)},4500);
+  });
 },true);
 async function play(x,y,name){
   var ld=$('#ld');ld.style.setProperty('--cx',x+'px');ld.style.setProperty('--cy',y+'px');ld.classList.add('show');document.body.style.overflow='hidden';
@@ -245,7 +268,6 @@ async function play(x,y,name){
   if(name)$('#endh').innerHTML='You\'re in, '+name.replace(/[<&>"]/g,'')+'.<br><em>Check your inbox.</em>';
   cap(-1,name);await wait(skip?0:900);
   await runStory($('#ld .rn'),{skip:function(){return skip},onStep:function(i){cap(i)},prompt:'Run Brand Intake on yourbrand.com'});
-  $('#end').classList.add('on');$('#skip').remove();await wait(skip?300:1600);
 }
 </script>
 </body>
