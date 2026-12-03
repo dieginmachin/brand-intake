@@ -1,0 +1,109 @@
+<title>One more thing · 12 weeks of Email Studio with Diego</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+%%CSS%%
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .9s var(--ease)}.rv.shown{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px var(--gut);background:var(--ink);color:var(--paper);font:500 14px var(--sans);text-align:center}
+.bar .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(201,241,53,.25)}
+.steps3{display:flex;justify-content:center;gap:8px;margin:28px auto 0;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.steps3 span{display:flex;align-items:center;gap:6px}.steps3 i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-style:normal;color:var(--ink)}
+.steps3 .ok i{background:var(--green);color:#fff}.steps3 .now{color:var(--ink)}.steps3 .now i{background:var(--ink);color:var(--paper)}
+.uhead{text-align:center;padding:clamp(40px,7vw,80px) var(--gut) 30px;max-width:900px;margin:0 auto}
+h1{font:600 clamp(38px,6vw,74px)/1 var(--sans);letter-spacing:-.05em;text-wrap:balance}
+h1 em,h2 em{font:italic 400 1.08em var(--serif);letter-spacing:-.02em}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:60ch;margin:18px auto 0}
+.wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);max-width:1160px;margin:30px auto 0;padding:0 var(--gut) 90px;align-items:start}
+.wrap>*{min-width:0}
+/* timeline that fills as you scroll */
+.tl{position:relative;padding-left:46px}
+.tl::before,.tl .fill{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+.tl .fill{background:linear-gradient(var(--lime),var(--green));bottom:auto;height:0;transition:height .2s linear}
+.mv{position:relative;padding:0 0 34px}
+.mv .n{position:absolute;left:-46px;top:0;width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 0 0 1px var(--line);font:600 13px var(--sans);transition:background .4s,color .4s,box-shadow .4s}
+.mv.lit .n{background:var(--ink);color:var(--paper);box-shadow:0 0 0 4px rgba(201,241,53,.5)}
+.mv small{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mv h3{font:600 22px/1.2 var(--sans);letter-spacing:-.02em;margin:4px 0 6px}
+.mv p{margin:0;color:var(--ink2);font-size:15.5px}
+.mv .call{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:var(--mint);color:#11653a;font:600 12.5px var(--sans)}
+/* offer card */
+.offer{position:sticky;top:70px;border-radius:28px;background:#0f0f0e;color:#f3f0e8;padding:clamp(22px,3vw,32px);box-shadow:var(--sh2);display:grid;gap:16px}
+.offer .lab{color:#8f897e}
+.offer h2{font:600 30px/1.08 var(--sans);letter-spacing:-.03em}
+.inc{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;color:#d8d2c6}
+.inc li{display:flex;gap:10px}.inc li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%231d2a00' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan{border:1.5px solid #3a3834;border-radius:16px;padding:14px;background:transparent;color:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.plan b{display:block;font:600 26px/1 var(--sans);letter-spacing:-.03em}.plan small{color:#b9b3a7;font-size:13px}
+.plan s{color:#6f6a61;font-size:13px}
+.plan.on{border-color:var(--lime);background:rgba(201,241,53,.08)}
+.yes{width:100%;border:0;border-radius:16px;background:var(--lime);color:#1d2a00;font:700 17px var(--sans);padding:18px;cursor:pointer;transition:transform .25s var(--spring)}
+.yes:hover{transform:translateY(-2px)}.yes:disabled{opacity:.6;cursor:wait}
+.no{width:100%;border:0;background:none;color:#8f897e;font:500 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.fine{margin:0;font-size:12.5px;color:#8f897e;text-align:center}
+.err{padding:12px;border-radius:12px;background:#3a1218;color:#ffb3c1;font-size:14px}
+#oto-shipping{display:none}
+#oto-shipping:has([data-cf-element="shipping"] *):not(:has([data-cf-element="shipping"][hidden])){display:block}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.offer{position:static}}
+</style>
+<body>
+%%ICONS%%
+<div class="bar"><span class="dot"></span>Your workshop seat is saved. One more thing before you go.</div>
+<div class="steps3"><span class="ok"><i>✓</i>Seat</span><span class="now"><i>2</i>12 weeks</span><span><i>3</i>Done</span></div>
+<header class="uhead">
+  <h1 class="rv">The workshop installs it. <em>Twelve weeks make it stick.</em></h1>
+  <p class="lede rv d1">Add the 12-week Email Studio program and I stay with you after the workshop: a 1:1 install on your own client, two follow-up calls, and one move every two weeks until every brand you design for runs on the studio.</p>
+</header>
+<main class="wrap">
+  <div class="tl rv" id="tl"><i class="fill" id="fill"></i>
+    <div class="mv"><span class="n">0</span><small>This week</small><h3>Your 1:1 install</h3><p>60 minutes on screen share: the studio installed, Figma and your board connected, your pilot brand set up, and your first real brief designed live.</p><span class="call">1:1 call · 60 min</span></div>
+    <div class="mv"><span class="n">1</span><small>Weeks 1–2 · Map</small><h3>It knows everything you've shipped</h3><p>The pilot brand's library digested and sorted, and your real briefs run through it.</p></div>
+    <div class="mv"><span class="n">2</span><small>Weeks 3–4 · Rules</small><h3>"On brand" written down once</h3><p>Colours, type, rows, and every "they always send this back", as rules. Your second brand goes on.</p><span class="call">Follow-up call 1 · 60 min</span></div>
+    <div class="mv"><span class="n">3</span><small>Weeks 5–6 · Copy</small><h3>No more late-night proofreading</h3><p>Every email checked against the brief before you open it.</p></div>
+    <div class="mv"><span class="n">4</span><small>Weeks 7–8 · Memory</small><h3>What the client said, remembered</h3><p>Comments from Slack, email and the board land on the brief. Brands three and up.</p><span class="call">Follow-up call 2 · 60 min</span></div>
+    <div class="mv"><span class="n">5</span><small>Weeks 9–10 · Review</small><h3>A second look before anyone approves</h3><p>Preflight on every build, a review deck for the client, approvals written back to your board.</p></div>
+    <div class="mv" style="padding-bottom:0"><span class="n">6</span><small>Weeks 11–12 · One a week</small><h3>Every brand on the studio</h3><p>A Monday plan, a daily queue, and 15 minutes on Friday that turn the week's feedback into rules.</p></div>
+  </div>
+  <aside class="offer rv d1" id="offer">
+    <span class="lab">Email Studio · 12-week program</span>
+    <h2>12 weeks, with me</h2>
+    <ul class="inc">
+      <li>A 1:1 install session on your own client</li>
+      <li>Two 60-minute follow-up calls</li>
+      <li>Six moves, two weeks each, with a "done when" list</li>
+      <li>Questions between calls in Skool DMs</li>
+      <li>New skills I build land in your studio at no extra cost</li>
+    </ul>
+    <div class="plans" role="radiogroup" aria-label="How to pay">
+      <button class="plan on" type="button" data-plan="full" role="radio" aria-checked="true"><b>$1,197</b><small>in full </small><s>$2,500</s></button>
+      <button class="plan" type="button" data-plan="plan" role="radio" aria-checked="false"><b>4 × $625</b><small>monthly</small></button>
+    </div>
+    <div id="otoErr" class="err" role="alert" hidden></div>
+    <section id="oto-shipping"><div data-cf-element="shipping"></div></section>
+    <button class="yes" data-cf-element="oto-accept" value="" id="yes" type="button">Yes, add the 12 weeks to my order</button>
+    <button class="no" data-cf-element="oto-decline" id="no" type="button">No thanks, just the workshop</button>
+    <p class="fine">One click, charged to the card you just used. No refunds and no guaranteed results: you get the calls, the moves and me.</p>
+  </aside>
+</main>
+%%LEGAL%%
+<script>
+%%JS%%
+reveals();requestAnimationFrame(function(){$$('.uhead .rv,#offer').forEach(function(e){e.classList.add('shown')})});
+var SALES='%%SALES_URL%%',THANKS='%%THANKS_URL%%',PLAN='full',LINES={};
+// timeline line fills as you scroll, moves light up
+(function(){var tl=$('#tl'),fill=$('#fill'),mv=$$('.mv',tl);function f(){var r=tl.getBoundingClientRect(),mid=innerHeight*.6,h=Math.max(0,Math.min(r.height-16,mid-r.top));fill.style.height=h+'px';mv.forEach(function(m){m.classList.toggle('lit',m.getBoundingClientRect().top<mid)})}addEventListener('scroll',f,{passive:true});f()})();
+function setLine(){var l=LINES[PLAN]||LINES.full;if(l)$('#yes').value=l}
+$$('.plan').forEach(function(b){b.addEventListener('click',function(){PLAN=b.dataset.plan;$$('.plan').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
+  $('#yes').textContent=PLAN==='plan'?'Yes, add the 12 weeks (4 × $625)':'Yes, add the 12 weeks to my order';setLine()})});
+var hasSdk=!!document.querySelector('meta[name="cf-page-token"]');
+if(!hasSdk){$('#yes').addEventListener('click',function(){var t=$('#otoErr');t.hidden=false;t.textContent='Preview only: the one-click offer runs on the live page.'});$('#no').addEventListener('click',function(){if(THANKS.indexOf('%%')<0)window.open(THANKS,'_blank')})}
+document.addEventListener('DOMContentLoaded',function(){if(!window.CfSdk)return;
+  CfSdk.products().then(function(r){var p=(r.products||[])[0],v=p&&p.variants.find(function(x){return x.prices.length});if(!v)return;
+    v.prices.forEach(function(pr){var plan=pr.payment_type==='payment_plan'||/625/.test(String(pr.amount));LINES[plan?'plan':'full']=v.id+'|'+pr.id});
+    if(!LINES.plan)$$('.plan')[1].style.display='none';setLine()});
+  CfSdk.checkout.onOtoOutcome(function(o){if(o.status==='unavailable'){location.assign(SALES);return}var t=$('#otoErr');t.hidden=false;t.textContent=(o.message||'The charge did not go through.')+' Your workshop seat is still saved.'});
+});
+</script>
+</body>

@@ -58,3 +58,41 @@ mark.ph{background:var(--y);color:#3d3200;padding:1px 6px;border-radius:5px}
 .dock a.cd span{font:400 11px var(--mono);opacity:.75;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.dock a.cd span{display:none}}
 @media(max-width:480px){.dock a:first-child{display:none}}
+
+/* v3: Openside "universe" heading, workshop = ticket + inline ClickFunnels checkout */
+.head.center{justify-items:center;text-align:center}
+.grey{color:var(--mute)}
+.uni .head h2{font:600 clamp(34px,4.6vw,60px)/1.02 var(--sans);letter-spacing:-.04em;max-width:900px}
+#workshop .head h2{font:600 clamp(38px,5.4vw,72px)/1 var(--sans);letter-spacing:-.045em}
+#workshop .head h2 em{font:italic 400 1.08em var(--serif)}
+.ws2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.ws2>*{min-width:0}
+.ws2 .ws-get{margin:0 0 22px;gap:14px}
+.ws2 .ws-get li{align-items:flex-start}
+.ws2 .ws-get b{display:block;font-size:16px}.ws2 .ws-get small{color:var(--mute);font-size:14px}
+.ws2 .ticket::before,.ws2 .ticket::after{top:96px}
+.ws2 .tk-note{text-align:left;font-size:13px}
+.ws2 .tk-note mark.ph{color:#3d3200}
+.co{position:sticky;top:20px;display:grid;gap:14px;padding:clamp(20px,3vw,30px);border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line),var(--sh2)}
+.co-h h3{font:600 28px/1.1 var(--sans);letter-spacing:-.03em;margin-top:8px}
+.co label{display:grid;gap:6px;font:500 13.5px var(--sans);color:var(--ink2)}
+.co input{font:500 16px var(--sans);color:var(--ink);padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);outline:0;transition:border-color .2s,box-shadow .2s}
+.co input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(18,17,16,.08)}
+.co-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-pay{display:grid;gap:8px}
+.co-nosdk{margin:0;padding:14px;border-radius:12px;border:1px dashed var(--line);font-size:13.5px;color:var(--mute)}
+.has-sdk .co-nosdk{display:none}
+#shipping-section{display:none}
+#shipping-section:has([data-cf-element="shipping"] *):not(:has([data-cf-element="shipping"][hidden])){display:block}
+#billing-section{display:none}
+#billing-section:has([data-cf-element="billing"] *):not(:has([data-cf-element="billing"][hidden])){display:block}
+.co-sum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-top:1px dashed var(--line);font-size:14.5px;color:var(--ink2)}
+.co-sum b{font:600 20px var(--sans);color:var(--ink)}
+.co-pay-btn{width:100%;font-size:17px;padding:17px 20px}
+.co-pay-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
+.co-pay-btn:disabled{opacity:.6;cursor:wait}
+.co-err{padding:12px 14px;border-radius:12px;background:#fde8ec;color:#a3203b;font-size:14px}
+.co-fine{display:flex;gap:8px;align-items:center;justify-content:center;margin:0;font-size:12.5px;color:var(--mute);text-align:center}
+.co-fine svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+@media(max-width:900px){.ws2{grid-template-columns:1fr}.co{position:static}}
+@media(max-width:420px){.co-row{grid-template-columns:1fr}}

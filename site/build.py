@@ -21,6 +21,9 @@ CF = ROOT / "cf-pages.json"  # written after the ClickFunnels pages exist
 URLS = {
     "preview": {
         "NEXT_URL": "https://claude.ai/artifact/LmwQv1MHv9W6vY26dXhMU4",
+        "SALES_URL": "https://claude.ai/artifact/LmwQv1MHv9W6vY26dXhMU4",
+        "THANKS_URL": "#",
+        "RELEASE_URL": "https://github.com/dieginmachin/brand-intake/releases/latest",
         "REPO_URL": "https://github.com/dieginmachin/brand-intake",
         "STUDIO_URL": "https://www.halloftemplates.com/studio-founding",
         # Email Studio workshop ($100, every 2 weeks, 25 seats). No checkout yet: set its URL here when it exists.
@@ -30,6 +33,9 @@ URLS = {
     },
     "cf": {
         "NEXT_URL": "https://www.halloftemplates.com/brand-intake-repo",
+        "SALES_URL": "https://www.halloftemplates.com/brand-intake-repo",
+        "THANKS_URL": "https://www.halloftemplates.com/brand-intake-welcome",
+        "RELEASE_URL": "https://github.com/dieginmachin/brand-intake/releases/latest",
         "REPO_URL": "https://github.com/dieginmachin/brand-intake",
         "STUDIO_URL": "https://www.halloftemplates.com/studio-founding",
         # Email Studio workshop ($100, every 2 weeks, 25 seats). No checkout yet: set its URL here when it exists.
@@ -38,6 +44,10 @@ URLS = {
         "WORKSHOP_CLOSE": "2026-12-09T05:59:59Z",
     },
 }
+
+RUN_MAILS = ["we-01-bienvenida", "we-02-producto", "we-03-bundle", "we-04-resenas", "nav-01-navidad"]
+RUN_PHOTOS = [[f"s{g}-{t}" for t in (1, 2, 3, 4)] for g in (1, 5, 9, 12)]  # one list per shot idea (4 takes)
+RUN_ADS = [f"ad-{i:02d}" for i in (1, 2, 3, 4, 5, 6)]
 
 SAMPLE = [  # generic fallback only when the catalog is missing (no client data)
     ["welcome", "HEADER › HERO-PHOTO-TITLE › TXT-STORY › USP-ICONS › PRODUCT-GRID-2x2 › CTA › FOOTER", "first email, brand story + bestsellers"],
@@ -80,6 +90,14 @@ def fill(name, mode, rows, sha=None):
         src = src.replace("%%FLOW%%", (ROOT / "src/flow.html").read_text())
         css += "\n" + (ROOT / "src/flow.css").read_text()
         js += "\n" + (ROOT / "src/flow.js").read_text()
+    if "%%RUN%%" in src:  # the run movie (opt-in loader, sales hero, how-it-works cards); every occurrence is its own window
+        src = src.replace("%%RUN%%", (ROOT / "src/run.html").read_text())
+        css += "\n" + (ROOT / "src/run.css").read_text()
+        js += "\n" + (ROOT / "src/run.js").read_text()
+    if "%%RUNIMG%%" in src:  # the images the run movie plays with (anonymised showcase)
+        src = src.replace("%%RUNIMG%%", "{mails:" + json.dumps(["%%IMG:showcase/emails/" + n + ".jpg%%" for n in RUN_MAILS])
+                          + ",photos:" + json.dumps([["%%IMG:showcase/photos/" + n + ".jpg%%" for n in g] for g in RUN_PHOTOS])
+                          + ",ads:" + json.dumps(["%%IMG:showcase/ads/" + n + ".jpg%%" for n in RUN_ADS]) + "}")
     for key, part in (("%%WORKSHOP%%", "workshop"), ("%%LEGAL%%", "legal")):  # Email Studio workshop (landing), legal footer (both)
         if key in src:
             src = src.replace(key, (ROOT / f"src/{part}.html").read_text())
@@ -141,6 +159,9 @@ def split_assets(name, html, sha):
     return html.replace("</body>", f'<script src="{base}/{name}.js"></script>\n</body>')
 
 
+PAGES = ("optin", "index", "upsell", "thanks")
+
+
 def main():
     cf = "--cf" in sys.argv
     sha = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--cdn=")), None)
@@ -151,7 +172,8 @@ def main():
     tokens = json.loads(CF.read_text()).get("pages", {}) if CF.exists() else {}
     outdir = ROOT / ("cf" if cf else "pages")
     outdir.mkdir(exist_ok=True)
-    for name in ("optin", "index"):
+    only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), PAGES)
+    for name in only:
         body = fill(name, mode, rows, sha)
         tok = tokens.get(name, {}).get("token") if cf else None
         if cf and not tok:

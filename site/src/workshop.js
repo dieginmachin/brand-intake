@@ -29,7 +29,19 @@
     seats.forEach(function(b){
       b.addEventListener('mouseenter',function(){if(!pick)tip.textContent='Seat '+b.dataset.n+' · available'});
       b.addEventListener('mouseleave',function(){if(!pick)tip.textContent='Pick a seat.'});
-      b.addEventListener('click',function(){pick=+b.dataset.n;seats.forEach(function(x){x.classList.toggle('pick',x===b)});tip.textContent='Seat '+pick+' picked. Finish below.';cta.firstChild.textContent='Save seat '+pick+' · $100 '})});
+      b.addEventListener('click',function(){pick=+b.dataset.n;seats.forEach(function(x){x.classList.toggle('pick',x===b)});tip.textContent='Seat '+pick+' picked. Finish the checkout.';cta.firstChild.textContent='Pay $100 and save seat '+pick+' ';var cs=$('#coSeat');if(cs)cs.textContent='seat '+pick;keep('bi-seat',pick)})});
     if(!RM)scene(box,async function(alive){await wait(4200);if(!alive()||(urg&&urg.classList.contains('closed')))return;seats.forEach(function(b,j){setTimeout(function(){if(b.classList.contains('pick'))return;b.classList.remove('ola');void b.offsetWidth;b.classList.add('ola')},j*45)})});
+  }
+  // checkout: put the workshop seat in the ClickFunnels cart, show errors in the form
+  var co=$('#co');
+  if(co){
+    var hasSdk=!!document.querySelector('meta[name="cf-page-token"]');co.classList.toggle('has-sdk',hasSdk);
+    if(!hasSdk)co.addEventListener('submit',function(e){e.preventDefault();var t=$('#coErr');t.hidden=false;t.textContent='Preview only: the live checkout runs on halloftemplates.com.'});
+    document.addEventListener('DOMContentLoaded',function(){if(!window.CfSdk)return;
+      CfSdk.products().then(function(r){var p=(r.products||[])[0],v=p&&p.variants.find(function(x){return x.prices.length}),pr=v&&v.prices[0];
+        if(pr)CfSdk.checkout.setQuantity(v.id,pr.id,1)});
+      var showErr=function(st){var t=$('#coErr'),es=((st&&st.errors)||[]).filter(function(x){return x.code!=='no_products'});t.hidden=!es.length;t.textContent=es.map(function(x){return x.message}).join(' ')};
+      CfSdk.checkout.onStateChange(showErr);CfSdk.checkout.onError(showErr);
+    });
   }
 })();

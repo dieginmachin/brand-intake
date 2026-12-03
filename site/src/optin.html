@@ -1,273 +1,130 @@
-<title>Brand Intake · one URL in, a whole pitch out</title>
-<meta name="description" content="Free, open source Claude skills: give it a brand's URL and get back 5 on-brand emails, an AI product photo shoot, 10 static ads and a Figma file to present.">
+<title>Brand Intake · give Claude a website, get the pitch back</title>
+<meta name="description" content="Free Claude skills: give it a brand's website and get back an AI product photo shoot, 5 on-brand emails, 10 static ads and a Figma file to present.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@500;800;900&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@900&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
 %%CSS%%
-/* ---- opt-in ---- */
-.stage{position:relative;min-height:100svh;display:grid;place-items:center;padding:96px var(--gut) 64px;isolation:isolate;overflow:hidden}
-.stage .sky{z-index:-1}
-.box{width:min(640px,100%);text-align:center;display:grid;justify-items:center;gap:18px}
-.hero-h{font-size:clamp(44px,7.4vw,80px);line-height:.98;letter-spacing:-.035em}
-.hero-h .gi{--s:.82em;vertical-align:-.08em;margin:0 .04em;transform:scale(0) rotate(-14deg);transition:transform .7s var(--spring)}
-.hero-h .wd{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(8px);transition:opacity .6s,transform .7s var(--ease),filter .6s}
-.on .hero-h .wd{opacity:1;transform:none;filter:none}
-.on .hero-h .gi{transform:scale(1) rotate(var(--r,-6deg))}
-.sub{font-size:clamp(16px,1.6vw,19px);color:var(--ink2);max-width:46ch;margin:0 auto;text-wrap:pretty}
-.fade{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.on .fade{opacity:1;transform:none}
-.on .f1{transition-delay:.55s}.on .f2{transition-delay:.75s}.on .f3{transition-delay:.95s}.on .f4{transition-delay:1.1s}
-/* glass quiz card */
-.quiz{width:min(560px,100%);border-radius:22px;padding:22px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 30px 60px -34px rgba(40,50,140,.45);text-align:left;position:relative;overflow:hidden}
-.qhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.qback{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);box-shadow:0 0 0 1px var(--glass-line),0 2px 6px rgba(15,23,42,.08);cursor:pointer;display:grid;place-items:center;flex:none;visibility:hidden}
-.qback svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;transform:rotate(180deg)}
-.qbar{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.qbar i{height:4px;border-radius:9px;background:rgba(18,17,16,.12);overflow:hidden;position:relative}
-.qbar i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.qbar i.on::after{transform:scaleX(1)}
-.qn{font:400 12px var(--mono);color:var(--ink2)}
-.q{display:none}.q.act{display:block;animation:qin .5s var(--ease)}
-@keyframes qin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-.q h2{font-size:clamp(25px,3.2vw,32px);line-height:1.08;margin:2px 0 16px;text-align:center}
-.q .hint{display:block;width:max-content;max-width:100%;margin:0 auto 10px;padding:6px 12px;border-radius:999px;background:var(--card);font:500 13px var(--sans);color:var(--ink2)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:0;background:var(--card);cursor:pointer;text-align:left;font:500 15.5px/1.2 var(--sans);box-shadow:0 0 0 1px var(--glass-line),inset 0 1px 0 #fff,0 2px 4px rgba(15,23,42,.06),0 8px 18px -10px rgba(29,78,216,.25);transition:transform .25s var(--spring),box-shadow .2s}
-.opt:hover{transform:translateY(-2px)}
-.opt.pick{box-shadow:0 0 0 2px var(--ink),0 10px 22px -12px rgba(18,17,16,.5)}
-.opt .gi{--s:34px;border-radius:10px}
-.opt.c{justify-content:center;font-weight:600}
-.fld{display:block;margin-bottom:10px}
-.fld input{width:100%;padding:15px 16px;border-radius:14px;border:0;background:var(--card);font:500 16px var(--sans);color:var(--ink);box-shadow:0 0 0 1px var(--glass-line),inset 0 1px 2px rgba(15,23,42,.06);outline:none;transition:box-shadow .2s}
-.fld input:focus{box-shadow:0 0 0 2px var(--purple),0 0 0 6px rgba(123,97,255,.18)}
-.go{width:100%;margin-top:4px}
-.skipq{display:block;margin:14px auto 0;background:none;border:0;font:500 14px var(--sans);color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.skipq:hover{color:var(--ink)}
-.flowwrap{max-width:1240px;margin:64px auto 0;padding-inline:var(--gut)}
-.flowwrap .t{text-align:center;display:grid;gap:10px;justify-items:center;margin-bottom:26px}
-.flowwrap h3{font-size:clamp(30px,4vw,48px);line-height:1}
-.go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .3s var(--spring)}
-.go:hover svg{transform:translateX(4px)}
-.fine{font-size:12.5px;color:var(--ink2);text-align:center;margin:12px 0 0}
-.checks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-/* floating blurred tiles at the edges */
-.fl{position:absolute;z-index:-1;animation:flo 10s ease-in-out infinite}
-.fl .gi{--s:var(--z)}
-@keyframes flo{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-18px) rotate(calc(var(--r) + 6deg))}}
-@media(max-width:700px){.fl.hm{display:none}.opts{grid-template-columns:1fr}}
-@media(max-width:480px){.arc{transform:scale(.72);margin-block:-10px -16px}}
-/* marquee of 249 layouts */
-.wall{padding:40px 0 110px;position:relative;overflow:hidden}
-.wall .t{text-align:center;display:grid;gap:10px;justify-items:center;margin-bottom:34px;padding-inline:var(--gut)}
-.wall h3{font-size:clamp(34px,5vw,58px);line-height:1}
-.big{font-variant-numeric:tabular-nums}
-.row{display:flex;gap:14px;width:max-content;padding:8px 0;animation:mq var(--t,60s) linear infinite}
-.row.rev{animation-direction:reverse}
-.row .sk{--sw:74px}
-@keyframes mq{to{transform:translateX(-50%)}}
-.wall .rows{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:980px;margin:56px auto 0;padding-inline:var(--gut)}
-.ph{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh)}
-.ph .gi{--s:36px;margin-bottom:12px}
-.ph b{display:block;font:400 23px/1.1 var(--serif)}
-.ph p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
-@media(max-width:820px){.phases{grid-template-columns:1fr 1fr}}
-/* ---- loader on submit ---- */
-.ld{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#0c0c0b;color:#f3f0e8;clip-path:circle(0 at var(--cx,50%) var(--cy,70%));transition:clip-path 1.1s cubic-bezier(.6,0,.2,1)}
-.ld.show{display:grid}.ld.open{clip-path:circle(150vmax at var(--cx,50%) var(--cy,70%))}
-.ld .grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.ld .glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(123,97,255,.35),transparent 60%);bottom:-40vmax;left:50%;transform:translateX(-50%);animation:rise 4s var(--ease) forwards}
-@keyframes rise{to{bottom:-20vmax}}
-.ldc{position:relative;width:min(520px,92vw);display:grid;gap:18px;justify-items:center;text-align:center}
-.ldc .hi{font:400 clamp(36px,6vw,56px)/1 var(--serif);letter-spacing:-.02em}
-.ldc .hi span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(10px);animation:let .6s var(--ease) forwards}
-@keyframes let{to{opacity:1;transform:none;filter:none}}
-.card{width:100%;background:#171716;border:1px solid #2a2926;border-radius:20px;padding:18px;text-align:left;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
-.step{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid #24231f;opacity:.35;transition:opacity .4s}
-.step:last-child{border:0}
-.step.on,.step.done{opacity:1}
-.step .gi{--s:30px;border-radius:9px}
-.step b{font:600 14.5px var(--sans);display:block}
-.step small{font:400 11.5px var(--mono);color:#8f897e}
-.step .st{width:22px;height:22px;border-radius:50%;border:2px solid #3a3934;position:relative}
-.step.on .st{border-color:#7b61ff;border-top-color:transparent;animation:spin .8s linear infinite}
-.step.done .st{border-color:#14ae5c;background:#14ae5c}
-.step.done .st::after{content:"";position:absolute;left:5px;top:3px;width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.vis{grid-column:2/4;display:flex;gap:6px;height:0;overflow:hidden;transition:height .4s var(--ease)}
-.step.on .vis{height:30px}
-.vis .sw{width:24px;height:24px;border-radius:7px;transform:scale(0);animation:pop .5s var(--spring) forwards}
-@keyframes pop{to{transform:scale(1)}}
-.vis .fx{font:400 22px/1 var(--serif);color:#f3f0e8}
-.vis .sk{--sw:20px;padding:2px;gap:1px;border-radius:4px}.vis .sk b{border-radius:1px}
-.meter{width:100%;display:flex;align-items:center;gap:12px;font:400 12px var(--mono);color:#8f897e}
-.meter .bar{flex:1;height:6px;border-radius:9px;background:#24231f;overflow:hidden}
-.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7b61ff,#c9f135);transition:width .5s var(--ease)}
-.meter b{color:#f3f0e8;font-weight:400;min-width:4ch;text-align:right}
-.stampx{position:absolute;left:50%;top:50%;padding:12px 22px;border:4px solid #c9f135;color:#c9f135;border-radius:12px;font:700 clamp(28px,5vw,46px)/1 var(--mono);letter-spacing:.08em;transform:translate(-50%,-50%) rotate(-12deg) scale(3);opacity:0;pointer-events:none;mix-blend-mode:screen}
-.stampx.hit{animation:stamp .55s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes stamp{60%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(.92)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
-.ldc.shake{animation:shake .35s}
-@keyframes shake{25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,2px)}75%{transform:translate(2px,3px)}}
-.skip{position:absolute;bottom:22px;right:22px;background:none;border:1px solid #3a3934;color:#8f897e;border-radius:999px;padding:8px 14px;font:400 12px var(--mono);cursor:pointer}
+/* ---- opt-in (Openside calm: soft blurred field, grain, one form) ---- */
+.field{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#e9eef3}
+.field b{position:absolute;border-radius:50%;filter:blur(70px);opacity:.9;animation:blob 18s ease-in-out infinite alternate}
+.field b:nth-child(1){width:60vmax;height:60vmax;left:-18vmax;top:-26vmax;background:#c9d8e6}
+.field b:nth-child(2){width:46vmax;height:46vmax;right:-14vmax;top:4vmax;background:#dfe3f3;animation-duration:22s}
+.field b:nth-child(3){width:50vmax;height:40vmax;left:20vmax;bottom:-24vmax;background:#f3ece2;animation-duration:26s}
+.field b:nth-child(4){width:22vmax;height:22vmax;right:18vmax;bottom:10vmax;background:#ffd9e2;opacity:.55;animation-duration:15s}
+@keyframes blob{to{transform:translate(4vmax,3vmax) scale(1.08)}}
+.grain{position:absolute;inset:-50%;opacity:.22;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .field{background:#12161c}:root:not([data-theme="light"]) .field b{opacity:.18}}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px var(--gut);font:600 15px var(--sans)}
+.top .lg{display:flex;align-items:center;gap:10px;text-decoration:none}
+.top .lg .gi{--s:28px}
+.top small{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.hero{position:relative;isolation:isolate;min-height:100svh;display:grid;place-items:center;padding:110px var(--gut) 56px;overflow:hidden}
+.hb{width:min(760px,100%);display:grid;justify-items:center;text-align:center;gap:22px}
+.mark{display:flex;gap:8px}.mark .gi{--s:46px;animation:bob 5s ease-in-out infinite}
+.mark .gi:nth-child(2){animation-delay:-1s}.mark .gi:nth-child(3){animation-delay:-2s}.mark .gi:nth-child(4){animation-delay:-3s}.mark .gi:nth-child(5){animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(var(--r,0deg))}}
+h1{font:600 clamp(40px,6.6vw,76px)/1.0 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+h1 em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.02em}
+.sub{margin:0;max-width:600px;font-size:clamp(16px,1.9vw,19px);line-height:1.5;color:var(--ink2)}
+.form{display:flex;gap:6px;width:min(600px,100%);padding:6px;border-radius:99px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(18,17,16,.08),0 24px 50px -28px rgba(18,17,16,.45)}
+.form input{flex:1;min-width:0;border:0;background:transparent;font:500 16px var(--sans);color:var(--ink);padding:12px 16px;outline:0}
+.form input+input{border-left:1px solid var(--line)}
+.form button{flex:none;border:0;border-radius:99px;background:var(--ink);color:var(--paper);font:600 15.5px var(--sans);padding:14px 22px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:transform .25s var(--spring)}
+.form button:hover{transform:translateY(-1px)}
+.form button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .form{background:rgba(28,28,26,.75)}}
+.fine{margin:-6px 0 0;font-size:13px;color:var(--mute)}
+.ticks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font:400 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.ticks span::before{content:"✓ ";color:var(--green)}
+.peek{position:relative;width:min(1100px,100%);margin:26px auto 0;height:clamp(220px,30vw,360px);-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
+.peek img{position:absolute;bottom:-60%;width:clamp(110px,15vw,190px);border-radius:12px;box-shadow:0 30px 60px -30px rgba(18,17,16,.55),0 0 0 1px rgba(18,17,16,.06);animation:peek 1.2s var(--ease) both}
+.peek img:nth-child(1){left:6%;transform:rotate(-8deg);animation-delay:.5s}
+.peek img:nth-child(2){left:24%;bottom:-48%;transform:rotate(-3deg);animation-delay:.6s}
+.peek img:nth-child(3){left:42.5%;bottom:-40%;z-index:2;animation-delay:.7s}
+.peek img:nth-child(4){left:61%;bottom:-48%;transform:rotate(3deg);animation-delay:.8s}
+.peek img:nth-child(5){left:79%;transform:rotate(8deg);animation-delay:.9s}
+@keyframes peek{from{opacity:0;translate:0 80px}}
+@media(max-width:640px){
+  .form{flex-direction:column;border-radius:22px;padding:8px}.form input+input{border-left:0;border-top:1px solid var(--line)}.form button{justify-content:center}
+  .peek img{width:30vw}.peek img:nth-child(1),.peek img:nth-child(5){display:none}.peek img:nth-child(2){left:4%}.peek img:nth-child(3){left:35%}.peek img:nth-child(4){left:66%}
+}
+
+/* ---- loader: the whole run, full screen, after submit ---- */
+.ld{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px var(--gut);background:#0f0f0e;color:#f3f0e8;opacity:0;visibility:hidden;clip-path:circle(0 at var(--cx,50%) var(--cy,50%));transition:clip-path .9s var(--ease),opacity .2s,visibility 0s .9s}
+.ld.show{opacity:1;visibility:visible;clip-path:circle(150vmax at var(--cx,50%) var(--cy,50%));transition:clip-path .9s var(--ease),opacity .2s}
+.ld-in{width:min(1040px,100%);display:grid;gap:18px;justify-items:center}
+.ld-cap{min-height:3.2em;text-align:center;display:grid;gap:6px;justify-items:center}
+.ld-cap small{font:400 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#c9f135}
+.ld-cap b{font:600 clamp(20px,3vw,32px)/1.15 var(--sans);letter-spacing:-.02em;animation:capin .5s var(--ease)}
+.ld-cap b em{font:italic 400 1.08em var(--serif)}
+@keyframes capin{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
+.ld .rn{max-width:min(1040px,calc((100svh - 230px) * 1.6))}
+.ld .dots5{display:flex;gap:8px}.ld .dots5 i{width:28px;height:4px;border-radius:9px;background:#2d2b27;transition:background .4s}.ld .dots5 i.on{background:#c9f135}
+.ld .skip{position:absolute;top:16px;right:18px;border:0;background:rgba(255,255,255,.08);color:#b9b3a7;border-radius:99px;padding:8px 14px;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.ld .end{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#0f0f0e;opacity:0;visibility:hidden;transition:opacity .6s}
+.ld .end.on{opacity:1;visibility:visible}
+.ld .end h2{font:600 clamp(32px,5vw,58px)/1.02 var(--sans);letter-spacing:-.04em;color:#f3f0e8}
+.ld .end h2 em{font:italic 400 1.08em var(--serif);color:#c9f135}
+.ld .end p{color:#b9b3a7;max-width:520px;margin:14px auto 0}
+.ld .end .go{margin-top:24px}
+@media (prefers-reduced-motion:reduce){.field b,.mark .gi,.peek img{animation:none}}
 </style>
 <body>
-%%ICONS%%
-<header class="top"><a class="logo" href="#"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span>Brand Intake</a>
-<span class="pill"><span class="live"></span>Open source · MIT</span></header>
-
 <main>
-<section class="stage" id="stage">
-  <div class="sky"><i class="sun"></i>
-    <i class="cl" style="width:520px;height:170px;top:22%;animation-duration:95s;animation-delay:-20s"></i>
-    <i class="cl" style="width:380px;height:130px;top:48%;animation-duration:120s;animation-delay:-70s"></i>
-    <i class="cl" style="width:640px;height:200px;top:66%;animation-duration:140s;animation-delay:-5s"></i>
-    <i class="dots"></i></div>
-  <span class="fl hm" style="left:6%;top:24%;--r:-12deg;animation-delay:-2s;filter:blur(3px)"><span class="gi pal" style="--z:64px"><svg><use href="#i-pal"/></svg></span></span>
-  <span class="fl hm" style="right:7%;top:20%;--r:10deg;animation-delay:-5s;filter:blur(1.5px)"><span class="gi tpl" style="--z:58px"><svg><use href="#i-tpl"/></svg></span></span>
-  <span class="fl hm" style="left:10%;bottom:16%;--r:8deg;animation-delay:-7s;filter:blur(6px)"><span class="gi voice" style="--z:76px"><svg><use href="#i-voice"/></svg></span></span>
-  <span class="fl" style="right:9%;bottom:20%;--r:-8deg;animation-delay:-1s;filter:blur(4px)"><span class="gi spark" style="--z:50px"><svg><use href="#i-spark"/></svg></span></span>
-
-  <div class="box" id="box">
-    <div class="arc fade" aria-hidden="true">
-      <span class="gi asset" style="--x:-210px;--y:44px;--z:34px;--r:-16deg;--b:2px;--d:.1s"><svg><use href="#i-asset"/></svg></span>
-      <span class="gi type"  style="--x:-140px;--y:22px;--z:44px;--r:-10deg;--b:.6px;--d:.18s"><svg><use href="#i-type"/></svg></span>
-      <span class="gi pal"   style="--x:-70px;--y:8px;--z:52px;--r:-5deg;--b:0px;--d:.26s"><svg><use href="#i-pal"/></svg></span>
-      <span class="gi stamp" style="--x:0px;--y:0px;--z:62px;--r:0deg;--b:0px;--d:.34s"><svg><use href="#i-stamp"/></svg></span>
-      <span class="gi tpl"   style="--x:70px;--y:8px;--z:52px;--r:5deg;--b:0px;--d:.42s"><svg><use href="#i-tpl"/></svg></span>
-      <span class="gi fig"   style="--x:140px;--y:22px;--z:44px;--r:10deg;--b:.6px;--d:.5s"><svg><use href="#i-fig"/></svg></span>
-      <span class="gi spark" style="--x:210px;--y:44px;--z:34px;--r:16deg;--b:2px;--d:.58s"><svg><use href="#i-spark"/></svg></span>
-    </div>
-    <div class="laurel fade f1"><svg><use href="#laurel"/></svg><span>Free GitHub repo<small>5 Claude skills you can copy · MIT</small></span><svg style="transform:scaleX(-1)"><use href="#laurel"/></svg></div>
-
-    <div id="intro" style="display:grid;gap:18px;justify-items:center">
-      <h1 class="hero-h" id="hh"><span class="wd">One</span> <span class="gi asset" style="--r:-8deg"><svg><use href="#i-asset"/></svg></span> <span class="wd">URL</span> <span class="wd">in.</span><br><span class="wd">A</span> <span class="wd">whole</span> <span class="wd"><em>pitch</em></span> <span class="gi fig" style="--r:7deg"><svg><use href="#i-fig"/></svg></span> <span class="wd"><em>out.</em></span></h1>
-      <p class="sub fade f2">Free Claude skills that learn a brand from its website, shoot its products with AI, design <b>5 emails</b> on those photos, make <b>10 ads</b> and hand you <b>a Figma file to present</b>. Nothing invented: what it can't confirm stays yellow.</p>
-    </div>
-
-    <form class="quiz fade f3" id="quiz" novalidate>
-      <div class="qhead" id="qhead" hidden><button class="qback" type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button><div class="qbar"><i></i><i></i><i></i><i></i><i></i></div><span class="qn" id="qn">1 / 5</span></div>
-
-      <div class="q act" data-q="0">
-        <h2>Do you design for brands in Figma?</h2>
-        <div class="opts"><button type="button" class="opt c" data-v="yes">Yes</button><button type="button" class="opt c" data-v="not yet">Not yet</button></div>
-        <button type="button" class="skipq" id="skipq">Skip the questions, just send me the repo</button>
-      </div>
-      <div class="q" data-q="1"><span class="hint">Let's set up your intake.</span>
-        <h2>What do you design for them?</h2>
-        <div class="opts">
-          <button type="button" class="opt" data-v="emails"><span class="gi tpl"><svg><use href="#i-tpl"/></svg></span>Emails</button>
-          <button type="button" class="opt" data-v="landing pages"><span class="gi asset"><svg><use href="#i-asset"/></svg></span>Landing pages</button>
-          <button type="button" class="opt" data-v="ads and social"><span class="gi spark"><svg><use href="#i-spark"/></svg></span>Ads and social</button>
-          <button type="button" class="opt" data-v="all of it"><span class="gi pal"><svg><use href="#i-pal"/></svg></span>All of it</button></div>
-      </div>
-      <div class="q" data-q="2">
-        <h2>How many brands are on your plate?</h2>
-        <div class="opts">
-          <button type="button" class="opt c" data-v="1">Just one</button><button type="button" class="opt c" data-v="2 to 5">2 to 5</button>
-          <button type="button" class="opt c" data-v="6 to 15">6 to 15</button><button type="button" class="opt c" data-v="16+">16 or more</button></div>
-      </div>
-      <div class="q" data-q="3">
-        <h2>What goes wrong first when AI designs for them?</h2>
-        <div class="opts">
-          <button type="button" class="opt" data-v="fonts"><span class="gi type"><svg><use href="#i-type"/></svg></span>Wrong fonts and colours</button>
-          <button type="button" class="opt" data-v="voice"><span class="gi voice"><svg><use href="#i-voice"/></svg></span>The copy sounds generic</button>
-          <button type="button" class="opt" data-v="layouts"><span class="gi tpl"><svg><use href="#i-tpl"/></svg></span>Layouts don't fit the brand</button>
-          <button type="button" class="opt" data-v="references"><span class="gi spark"><svg><use href="#i-spark"/></svg></span>References get copied, not adapted</button></div>
-      </div>
-      <div class="q" data-q="4" id="qname"><span class="hint">The repo is free. Two quick things.</span>
-        <h2>First, what should we call you?</h2>
-        <label class="fld"><input id="fn" name="first_name" data-cf-element="first-name" autocomplete="given-name" placeholder="First name" required></label>
-        <button class="btn btn-ink go" type="button" id="nextn">Next <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
-      </div>
-      <div class="q" data-q="5" id="qform">
-        <h2 id="qeh">Where do we send the repo?</h2>
-        <label class="fld"><input id="em" name="email" type="email" data-cf-element="email" autocomplete="email" placeholder="Email" required></label>
-        <button class="btn btn-ink go" type="submit" id="gosub">Send me the repo <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
-        <p class="fine">One email with the GitHub link and the install steps. Unsubscribe anytime.</p>
-      </div>
+<section class="hero" id="hero">
+  <div class="field"><b></b><b></b><b></b><b></b><div class="grain"></div></div>
+  <div class="top"><a class="lg" href="#"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span>Brand Intake</a><small>by The Hall Of Templates</small></div>
+  <div class="hb">
+    <div class="mark" aria-hidden="true"><span class="gi stamp" style="--r:-4deg"><svg><use href="#i-stamp"/></svg></span><span class="gi cam" style="--r:5deg"><svg><use href="#i-cam"/></svg></span><span class="gi mail" style="--r:-3deg"><svg><use href="#i-mail"/></svg></span><span class="gi ad" style="--r:4deg"><svg><use href="#i-ad"/></svg></span><span class="gi fig" style="--r:-5deg"><svg><use href="#i-fig"/></svg></span></div>
+    <h1>Give Claude a website.<br><em>Get the pitch back.</em></h1>
+    <p class="sub">Five free Claude skills. They learn a brand from its site, shoot its products with AI, design 5 emails on those photos, make 10 ads and lay it all out in a Figma file you can present.</p>
+    <form class="form" id="optin" novalidate>
+      <input id="fn" name="first_name" data-cf-element="first-name" autocomplete="given-name" placeholder="First name" aria-label="First name" required>
+      <input id="em" name="email" type="email" data-cf-element="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+      <button type="submit" id="go">Send me the skills <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
     </form>
-    <div class="checks fade f4"><span class="chk"><i></i>Free GitHub repo</span><span class="chk"><i></i>MIT: copy it, fork it</span><span class="chk"><i></i>One command: /brand-run</span></div>
+    <p class="fine">One email with the download and how to add it to Claude. Unsubscribe anytime.</p>
+    <div class="ticks"><span>Free</span><span>Works in the Claude app</span><span>Nothing to code</span></div>
   </div>
-</section>
-
-<section class="wall" id="wall">
-%%SHOWCASE%%
+  <div class="peek" aria-hidden="true"><img alt="" src="%%IMG:showcase/emails/we-02-producto.jpg%%"><img alt="" src="%%IMG:showcase/emails/we-03-bundle.jpg%%"><img alt="" src="%%IMG:showcase/emails/we-01-bienvenida.jpg%%"><img alt="" src="%%IMG:showcase/emails/we-04-resenas.jpg%%"><img alt="" src="%%IMG:showcase/emails/nav-01-navidad.jpg%%"></div>
 </section>
 </main>
 %%LEGAL%%
-
-<div class="ld" id="ld" aria-live="polite"><div class="grain"></div><div class="glow"></div>
-  <div class="ldc" id="ldc">
-    <div class="hi" id="hi"></div>
-    <div class="card">
-      <div class="step" data-s="0"><span class="gi stamp"><svg><use href="#i-stamp"/></svg></span><div><b>Intake · learning the brand</b><small>palette · type · voice · products</small></div><span class="st"></span><div class="vis" id="v0"></div></div>
-      <div class="step" data-s="1"><span class="gi cam"><svg><use href="#i-cam"/></svg></span><div><b>Photographer · the shoot</b><small>real pack, new scenes</small></div><span class="st"></span><div class="vis" id="v1"></div></div>
-      <div class="step" data-s="2"><span class="gi mail"><svg><use href="#i-mail"/></svg></span><div><b>Designer · 5 emails</b><small>on those photos</small></div><span class="st"></span><div class="vis" id="v2"></div></div>
-      <div class="step" data-s="3"><span class="gi ad"><svg><use href="#i-ad"/></svg></span><div><b>Ad maker · 10 ads</b><small>4:5, the brand's own lines</small></div><span class="st"></span><div class="vis" id="v3"></div></div>
-      <div class="step" data-s="4"><span class="gi fig"><svg><use href="#i-fig"/></svg></span><div><b>Presenter · the Figma file</b><small>deck · emails · photos · dossier</small></div><span class="st"></span><div class="vis" id="v4"></div></div>
-    </div>
-    <div class="meter"><span>built</span><span class="bar"><i id="mb"></i></span><b id="mp">0%</b></div>
-    <div class="stampx" id="stampx">READY TO PITCH</div>
-  </div>
+<div class="ld" id="ld" aria-live="polite">
   <button class="skip" id="skip" type="button">skip</button>
+  <div class="ld-in">
+    <div class="ld-cap" id="cap"><small>&nbsp;</small><b>&nbsp;</b></div>
+    %%RUN%%
+    <div class="dots5" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="end" id="end"><div><h2 id="endh">You're in.<br><em>Check your inbox.</em></h2><p>The skills are on their way. Next: how each one works, and how to install it in three clicks.</p><a class="btn btn-go go" id="endgo" href="%%NEXT_URL%%">See how it works <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4"><use href="#i-arrow"/></svg></a></div></div>
 </div>
-
+%%ICONS%%
 <script>
 %%JS%%
-var LAYOUTS=%%LAYOUTS%%;
+window.RUN=%%RUNIMG%%;
 var NEXT='%%NEXT_URL%%';
-var A={};
-// entrance
-requestAnimationFrame(function(){setTimeout(function(){$('#stage').classList.add('on');$$('#hh .wd').forEach(function(w,i){w.style.transitionDelay=(i*.09)+'s'})},80)});
-// quiz
-var cur=0,qs=$$('.q'),bars=$$('.qbar i');
-function show(n){qs.forEach(function(q){q.classList.toggle('act',+q.dataset.q===n)});cur=n;
-  $('#qhead').hidden=n===0;$('#back').style.visibility=n>0?'visible':'hidden';$('#qn').textContent=Math.min(n,5)+' / 5';
-  bars.forEach(function(b,i){b.classList.toggle('on',i<n)});
-  $('#intro').style.display=n===0?'grid':'none';
-  if(n===4)setTimeout(function(){$('#fn').focus({preventScroll:true})},300);
-  if(n===5){var nm=$('#fn').value.trim();$('#qeh').textContent=nm?('Where do we send the repo, '+nm+'?'):'Where do we send the repo?';setTimeout(function(){$('#em').focus({preventScroll:true})},300)}}
-function nameNext(){var f=$('#fn');if(!f.value.trim()){f.reportValidity();return}A.name=f.value.trim();keep('bi-answers',JSON.stringify(A));show(5)}
-$('#nextn').addEventListener('click',nameNext);
-$('#fn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nameNext()}});
-$('#skipq').addEventListener('click',function(){A.skipped='yes';keep('bi-answers',JSON.stringify(A));show(4)});
-$$('.opt').forEach(function(o){o.addEventListener('click',function(){var q=o.closest('.q');$$('.opt',q).forEach(function(x){x.classList.remove('pick')});o.classList.add('pick');A['q'+q.dataset.q]=o.dataset.v;keep('bi-answers',JSON.stringify(A));setTimeout(function(){show(+q.dataset.q+1)},260)})});
-$('#back').addEventListener('click',function(){show(Math.max(0,cur-1))});
-// loader on submit, then hand the submit to the ClickFunnels SDK (or go to NEXT when there is no SDK)
-var played=false;
+var CAPS=[['Step 1 · Brand','It reads the site. <em>You sign the Brand Card.</em>'],['Step 2 · Photo shoot','A reference from Pinterest, <em>the real pack in Pomelli.</em>'],['Step 3 · Emails','5 emails, <em>built on those photos.</em>'],['Step 4 · Ads','10 static ads <em>from the same shoot.</em>'],['Step 5 · Figma','A file you can <em>present tomorrow.</em>']];
+var played=false,skip=false;
+function cap(i,name){var c=$('#cap');if(i<0){c.innerHTML='<small>Hi'+(name?', '+name.replace(/[<&>"]/g,''):'')+'</small><b>Here\'s what you just got. <em>One website in.</em></b>';return}
+  if(i>4)return;c.innerHTML='<small>'+CAPS[i][0]+'</small><b>'+CAPS[i][1]+'</b>';$$('#dots i').forEach(function(d,j){d.classList.toggle('on',j<=i)})}
 window.addEventListener('submit',function(e){
-  if(e.target.id!=='quiz')return;
-  var f=e.target;if(cur!==5){e.preventDefault();e.stopImmediatePropagation();if(cur===4)nameNext();return}
+  if(e.target.id!=='optin')return;var f=e.target;
   if(!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}
-  if(played)return; // second pass: let the SDK take it
+  if(played)return; // second pass: the ClickFunnels SDK takes it and redirects to the next step
   e.preventDefault();e.stopImmediatePropagation();
-  A.name=$('#fn').value.trim();keep('bi-answers',JSON.stringify(A));store('bi-intro','optin');
-  var r=$('#gosub').getBoundingClientRect();play(r.left+r.width/2,r.top+r.height/2).then(function(){played=true;
+  var name=$('#fn').value.trim();keep('bi-name',name);
+  var r=$('#go').getBoundingClientRect();play(r.left+r.width/2,r.top+r.height/2,name).then(function(){played=true;
     if(window.CfSdk||document.querySelector('meta[name="cf-page-token"]')){f.requestSubmit?f.requestSubmit():f.submit()}
-    else if(/claude\.ai/.test(NEXT)){var a=document.createElement('a');a.href=NEXT;a.target='_blank';a.rel='noopener';a.className='btn btn-go';a.textContent='Open the repo page →';a.style.cssText='position:absolute;bottom:22px;left:50%;transform:translateX(-50%)';$('#ld').appendChild(a);$('#skip').remove()}
-    else if(NEXT.indexOf('%%')<0)location.href=NEXT})
+    else{var a=$('#endgo');if(/claude\.ai/.test(NEXT)){a.target='_blank';a.rel='noopener'}}})
 },true);
-async function play(x,y){
+async function play(x,y,name){
   var ld=$('#ld');ld.style.setProperty('--cx',x+'px');ld.style.setProperty('--cy',y+'px');ld.classList.add('show');document.body.style.overflow='hidden';
-  await wait(30);ld.classList.add('open');
-  var name=A.name||'friend',hi=$('#hi');('Hi, '+name+'.').split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?' ':c;s.style.animationDelay=(.5+i*.06)+'s';hi.appendChild(s)});
-  var skip=false;$('#skip').onclick=function(){skip=true};
-  var W=function(ms){return skip?Promise.resolve():wait(ms)};
-  await W(1300);
-  var steps=$$('.step'),mb=$('#mb'),mp=$('#mp'),pct=0;
-  function meter(to){var from=pct;pct=to;var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/600);mp.textContent=Math.round(from+(to-from)*k)+'%';if(k<1)requestAnimationFrame(f)})(t0);mb.style.width=to+'%'}
-  var cols=['#121110','#F4F1EA','#C9F135','#7B61FF','#0D99FF','#E8447A'],SC=window.SCX||{photos:[],ads:[]};
-  var mails=$$('#scMails img').map(function(i){return i.src});
-  function thumbs(v,list,h,fit){list.forEach(function(src,i){var b=document.createElement('img');b.src=src;b.alt='';b.style.cssText='height:'+h+'px;width:'+Math.round(h*.8)+'px;object-fit:cover;object-position:'+(fit||'center')+';border-radius:5px;opacity:0;animation:let .4s '+(i*.09)+'s forwards';v.appendChild(b)})}
-  for(var s=0;s<5;s++){
-    steps[s].classList.add('on');var v=$('#v'+s);
-    if(s===0)cols.forEach(function(c,i){var b=document.createElement('i');b.className='sw';b.style.background=c;b.style.animationDelay=(i*.09)+'s';v.appendChild(b)});
-    if(s===2)thumbs(v,mails,30,'top');
-    if(s===1)thumbs(v,SC.photos.filter(function(_,i){return i%4===0}).slice(0,9),30);
-    if(s===3)thumbs(v,SC.ads.slice(0,9),30);
-    if(s===4)['01 Presentation','02 Emails','03 Photos & ads','04 Dossier'].forEach(function(t,i){var b=document.createElement('span');b.className='fx';b.style.cssText='font:500 11px var(--sans);padding:6px 8px;border-radius:6px;background:#2c2c2c;align-self:center;opacity:0;animation:let .4s '+(i*.2)+'s forwards';b.textContent=t;v.appendChild(b)});
-    meter([20,44,66,86,100][s]);await W(950);steps[s].classList.remove('on');steps[s].classList.add('done')}
-  $('#stampx').classList.add('hit');setTimeout(function(){$('#ldc').classList.add('shake')},300);await W(1200)}
+  $('#skip').onclick=function(){skip=true};
+  if(name)$('#endh').innerHTML='You\'re in, '+name.replace(/[<&>"]/g,'')+'.<br><em>Check your inbox.</em>';
+  cap(-1,name);await wait(skip?0:900);
+  await runStory($('#ld .rn'),{skip:function(){return skip},onStep:function(i){cap(i)},prompt:'Run Brand Intake on yourbrand.com'});
+  $('#end').classList.add('on');$('#skip').remove();await wait(skip?300:1600);
+}
 </script>
 </body>
